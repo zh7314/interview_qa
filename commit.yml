@@ -2,127 +2,13 @@
 branches: {
   }
 fileChange:
-  /.gitattributes:
-    newFile: !uuid '11a0465f15cc52a5ecc8139b8839bfb9d7d3380b'
-    oldFile: null
-  /.gitignore:
-    newFile: !uuid '65ca5604ec66eced3fa4182be8f5a40e9ec6dd8b'
-    oldFile: null
-  /LICENSE:
-    newFile: !uuid '532985f998dd5b163c7f431a0534bf5e49808c95'
-    oldFile: !uuid '1915d8f9ecb9eac32fe8d6ecbba804ff7819a3fb'
-  /README.en.md:
-    newFile: null
-    oldFile: !uuid 'd78df2e070cc7e0c7de28b356e880b6203231673'
   /README.md:
-    newFile: !uuid 'f367f3d1b133b3df0b84e15b834627bdf5237918'
-    oldFile: !uuid '3c7d7ca0d42152879be8fc9c6c788615efded9a5'
+    newFile: !uuid '1fa574c33297f9e275e5c77b0765c61b03150ded'
+    oldFile: !uuid 'f367f3d1b133b3df0b84e15b834627bdf5237918'
   /SUMMARY.md:
-    newFile: !uuid '1cf2093ee9af13a50787b686fcab446c53302048'
-    oldFile: null
-  /book.json:
-    newFile: !uuid '084e0c7c7f43f93fbff28e47781cba371d74ac8a'
-    oldFile: null
-  /chapter_1:
-    newFile: !uuid '2365c6278ade33519348b07fbd53d225fdd9997f'
-    oldFile: null
-  /chapter_1/composer.md:
-    newFile: !uuid '2bc959131e7906285bd27a5c0b69ae8011c29cb1'
-    oldFile: null
-  /chapter_1/doing_what.md:
-    newFile: !uuid '87759ce36ab3a89724dfc8f02c724041756725fe'
-    oldFile: null
-  /chapter_1/mypackage.md:
-    newFile: !uuid '8facb3279e4ad47c72e5c8c1c242c78fed01a30e'
-    oldFile: null
-  /chapter_1/php_base.md:
-    newFile: !uuid 'baf98a151586e8f1b7e3d668e6c9f98518631c3c'
-    oldFile: null
-  /chapter_1/php_deploy.md:
-    newFile: !uuid 'ee0558a61c073aacb6d5c01e1ac695edbb95f787'
-    oldFile: null
-  /chapter_1/php_framework_components.md:
-    newFile: !uuid '7b90ac8623a0fe812f9a1d1a63f8274f27b8eaa9'
-    oldFile: null
-  /chapter_1/php_future.md:
-    newFile: !uuid '01efc07198d4b1b8cfe55dabeec52d6bbd23d106'
-    oldFile: null
-  /chapter_1/php_history.md:
-    newFile: !uuid '5923da47d1e88b22c07eca98a81b218bdd74c511'
-    oldFile: null
-  /chapter_1/php_quick_start.md:
-    newFile: !uuid '84d507bef2cc32e69916ff5f4c951130fef0aaa9'
-    oldFile: null
-  /chapter_1/php_skill.md:
-    newFile: !uuid '12de4c2e0308d0e67cad0fec7d7d6908104c1352'
-    oldFile: null
-  /chapter_1/php_spl.md:
-    newFile: !uuid 'e6ecbdef6fbf5778760e6400ac00d68426005128'
-    oldFile: null
-  /chapter_1/php_standard.md:
-    newFile: !uuid '821e5c7fc795b48e542e7fd82362b0050fcb97f4'
-    oldFile: null
-  /chapter_1/thinking_in_php.md:
-    newFile: !uuid 'e3400efaf134c0502891838a3dbe6015fea57ecc'
-    oldFile: null
-  /images:
-    newFile: !uuid '801e501528759d0eb4ab6a9b384bcddb6d7244df'
-    oldFile: null
-  /images/chapter_1:
-    newFile: !uuid '17a46fe1767ec8d1e73855091b2dbead65b6e1e6'
-    oldFile: null
-  /images/chapter_1/laravel1.png:
-    newFile: !uuid '244779a9de13356245e6a1b7fb494a3e2ba8b4b0'
-    oldFile: null
-  /images/chapter_1/phpstudy1.png:
-    newFile: !uuid '16c0e692a567211604a4cc4c8e956aa5ec7f71c2'
-    oldFile: null
-  /images/chapter_1/phpstudy2.png:
-    newFile: !uuid '61f6d26c613ab6774f6e08d85b39c2448778cad1'
-    oldFile: null
-  /images/chapter_1/phpstudy3.png:
-    newFile: !uuid '4cc12bc6ba3851fbfecd04529bba2ae1ca152cad'
-    oldFile: null
-  /images/chapter_1/programming.png:
-    newFile: !uuid '556b65605b1f713ef81fe1cf111ca0b6bf2fd637'
-    oldFile: null
-  /images/chapter_1/tiobe.png:
-    newFile: !uuid '542c852ab3b12441e4b4af6317a9a6e63ccccca9'
-    oldFile: null
-  /images/chapter_1/w3techs.png:
-    newFile: !uuid '3f8f64a0a2c29ba19f8be86636a249d8a9914ffe'
-    oldFile: null
-  /images/chapter_1/webframeworks.png:
-    newFile: !uuid '7642f50d78e949c2a7622880ff4a2cfc2b27c72c'
-    oldFile: null
-  /images/chapter_2:
-    newFile: !uuid '35d626c96d9bc640b5575406e7a052e605e20e9d'
-    oldFile: null
-  /images/chapter_2/techempower_benchmarks.png:
-    newFile: !uuid '41126c29ef130e6a47ec7c5d0333b1b304e1dfea'
-    oldFile: null
-  /images/chapter_3:
-    newFile: !uuid 'a9388da02b62df313920e592d9246ccf6e6a629a'
-    oldFile: null
-  /images/chapter_3/linux_communication.jpg:
-    newFile: !uuid 'cbf764395a314f374f1bbb5da2a95a0c6485801f'
-    oldFile: null
-  /images/chapter_4:
-    newFile: !uuid 'a9388da02b62df313920e592d9246ccf6e6a629a'
-    oldFile: null
-  /images/chapter_4/linux_communication.jpg:
-    newFile: !uuid 'cbf764395a314f374f1bbb5da2a95a0c6485801f'
-    oldFile: null
-  /images/chapter_5:
-    newFile: !uuid 'a9388da02b62df313920e592d9246ccf6e6a629a'
-    oldFile: null
-  /images/chapter_5/linux_communication.jpg:
-    newFile: !uuid 'cbf764395a314f374f1bbb5da2a95a0c6485801f'
-    oldFile: null
-  /images/php-logo.svg:
-    newFile: !uuid 'd4e0838a6cd316a8a9c5057f006b6413e405b27b'
-    oldFile: null
-gitCommitId: !uuid '4c29503a781c55f8c24ecc848f9873f8be779235'
+    newFile: !uuid '6671a4e7ba11d8291d1f15c15903891b28f0fa56'
+    oldFile: !uuid '1cf2093ee9af13a50787b686fcab446c53302048'
+gitCommitId: !uuid '2694038e42435ed1539d27960ed61b366a686f57'
 renames: {
   }
-revisionId: 3
+revisionId: 4
