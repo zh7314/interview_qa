@@ -1,5 +1,30 @@
-# 总体介绍
-本书主要是针对一些PHP的规范，`最佳实践的一些解决方案`，并不是PHP知识普及，需要一定PHP入门知识，属于中高级PHP必备的知识点
+## 总体介绍
+本书是一些常用的面试题，包括不限于PHP，GO，redis，mysql，elasticsearch，nginx，常用算法等
+
+## 使用说明
+采用gitbook编写，建议要自己导出html或者pdf，使用node版本`v10.24.1`，过新的版本会导致编译出错，多版本建议是用`nvm`
+
+GitBook生成PDF依赖`calibre`
+
+下载3.x版本，否则在gitbook pdf的过程中会卡住  
+打开3.48.0下载地址: https://download.calibre-ebook.com/3.48.0/
+
+如果还是不能导出pdf，就重启一下，可能是`环境变量`未重新加载
 
 
-采用gitbook编写，后需要会提供pdf版本
+```
+### 安装
+$ npm install gitbook-cli -g
+
+### 安装插件
+$ gitbook install
+
+### 以http服务访问
+$ gitbook serve
+
+### 编译成html方式发布
+$ gitbook build
+
+### 导出pdf
+$ gitbook pdf
+```

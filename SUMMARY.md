@@ -1,9 +1,7 @@
 ### 总体介绍
 
-本书编写时间 **2022年3月**开始
-
 * [本书介绍](README.md)
-* [第一章 基础篇]()
+* [第一章 PHP面试题]()
    * [php的历史](chapter_1/php_history.md)
    * [编程思想](chapter_1/thinking_in_php.md)
    * [快速入门](chapter_1/php_quick_start.md)
