@@ -1,5 +1,5 @@
 ## 总体介绍
-本书是一些常用的面试题，包括不限于PHP，GO，redis，mysql，elasticsearch，nginx，常用算法等
+本文是一些常用的面试题，包括不限于PHP，GO，redis，mysql，elasticsearch，nginx，常用算法等
 
 ## 使用说明
 采用gitbook编写，建议要自己导出html或者pdf，使用node版本`v10.24.1`，过新的版本会导致编译出错，多版本建议是用`nvm`
