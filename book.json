@@ -23,7 +23,8 @@
     },
     "links": {
         "sidebar": {
-            "博客主页": "https://www.cnblogs.com/zx-admin/",
+            "博客园": "https://www.cnblogs.com/zx-admin/",
+            "CSDN": "https://blog.csdn.net/zh7314",
             "gitee": "https://gitee.com/open-php",
             "github": "https://github.com/zh7314"
         }
