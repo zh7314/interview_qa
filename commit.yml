@@ -3,15 +3,9 @@ branches: {
   }
 fileChange:
   /book.json:
-    newFile: !uuid 'bb1cf090b9dba5ab6d84a37cdff41de11e0678a6'
-    oldFile: !uuid '084e0c7c7f43f93fbff28e47781cba371d74ac8a'
-  /chapter_1:
-    newFile: !uuid 'dfb7d06e244520fd997184ba62515005b466f3b5'
-    oldFile: !uuid '04d27bf914e8fd8a10a215ce93c3a18097abd14e'
-  /chapter_1/base.md:
-    newFile: !uuid '5ac9904f13d0f2bb7bf7f2690dda0fed10d55830'
-    oldFile: !uuid '141b3b04becc9e137c3b6bafac2ac1aec14c0791'
-gitCommitId: !uuid '6b0eb45ed810cec0b377b486845a2d8a80fc99a5'
+    newFile: !uuid '18776fa1ab5e056f5f2ba38a275ea6c1c06f8e68'
+    oldFile: !uuid 'bb1cf090b9dba5ab6d84a37cdff41de11e0678a6'
+gitCommitId: !uuid '179f33c88396685731b5ae6cc898470526915327'
 renames: {
   }
-revisionId: 7
+revisionId: 8
