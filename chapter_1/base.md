@@ -10,11 +10,13 @@
 ```
 
 ### include_once和require_once 分别返回什么错误级别
-include_once会系统警告并继续执行,require_once会发出系统警告但是会引致致命错误令脚本终止运行
+include_once会系统警告并继续执行   
+require_once会发出系统警告但是会引致致命错误令脚本终止运行
 
 ### 例举几个常用的魔术方法, 并说明作用? 
-魔术函数 
-|方法	|作用|
+魔术函数  
+
+| 方法 | 作用 |
 | ------------ | ------------ |
 |__construct()	|实例化类时自动调用|
 |__destruct()	|类对象使用结束时自动调用|
@@ -32,14 +34,15 @@ include_once会系统警告并继续执行,require_once会发出系统警告但�
 |__clone()	|当使用 clone 复制一个对象时自动调用|
 |__debugInfo()	|使用 var_dump() 打印对象信息时自动调用|
 
-魔术常量 
+魔术常量   
+
 |名字|	说明|
 | ------------ | ------------ |
-| `__LINE__`	|文件中的当前行号。|
-| `__FILE__`	|文件的完整路径和文件名。如果用在被包含文件中，则返回被包含的文件名。|
-| `__DIR__`	|文件所在的目录。如果用在被包括文件中，则返回被包括的文件所在的目录。它等价于 dirname(__FILE__)。除非是根目录，否则目录中名不包括末尾的斜杠。|
+| `__LINE__`|文件中的当前行号。|
+| `__FILE__`|文件的完整路径和文件名。如果用在被包含文件中，则返回被包含的文件名。|
+| `__DIR__`	|文件所在的目录。如果用在被包括文件中，则返回被包括的文件所在的目录。它等价于 dirname(`__FILE__`)。除非是根目录，否则目录中名不包括末尾的斜杠。|
 | `__FUNCTION__`	|当前函数的名称。匿名函数则为 {closure}。|
-| `__CLASS__`	|当前类的名称。类名包括其被声明的作用域（例如 Foo\Bar）。当用在 trait 方法中时，__CLASS__ 是调用 trait 方法的类的名字。|
+| `__CLASS__`	|当前类的名称。类名包括其被声明的作用域（例如 Foo\Bar）。当用在 trait 方法中时，`__CLASS__` 是调用 trait 方法的类的名字。|
 | `__TRAIT__`	|Trait 的名字。Trait 名包括其被声明的作用域（例如 Foo\Bar）。|
 | `__METHOD__`	|类的方法名。|
 | `__NAMESPACE__`	|当前命名空间的名称。|
@@ -53,18 +56,12 @@ __autoload — 尝试加载未定义的类
 function my_autoloader($class) {
     include 'classes/' . $class . '.class.php';
 }
-
 spl_autoload_register('my_autoloader');
-
 // 或者可以使用匿名函数
 spl_autoload_register(function ($class) {
     include 'classes/' . $class . '.class.php';
 });
 ```
-
-### 类静态方法和实例化类方法比较及优缺点
-
-
 
 ### 例如google,baidu等大型网站，当使用不同客户端（如手机和PC机）访问同样的URL时，呈现的页面却不相同，这是何原理？
 
@@ -124,10 +121,12 @@ echo date('Y-m-d H:i:s', strtotime('-1 day'));
 ```
 
 ### 如何用php的环境变量得到一个网页地址的内容？ip地址又要怎样得到？
+```php
+$_SERVSR['REQUEST_URI'] 
+$_SERVER['REMOTE_ADDR']
+```
 
-$_SERVSR[‘REQUEST_URI’] , $_SERVER[‘REMOTE_ADDR’]
-
-### 使用五种以上方式获取一个文件的扩展名
+### 获取一个文件的扩展名
 建议使用SPL标准库
 ```php
 $info = new SplFileInfo('foo.txt');
@@ -204,6 +203,7 @@ MVC(Model-View-Controller)介绍
 注意：php自身也是模版引擎
 
 ### 简述如何得到当前执行脚本路径，包括所得到参数。
+```
 访问http://temp.com/phpinfo.php?id=1
 echo $_SERVER['SCRIPT_URL']; //得到/phpinfo.php
 echo $_SERVER["SCRIPT_URI"]; //得到http://temp.com/phpinfo.php
@@ -211,6 +211,7 @@ echo $_SERVER["SCRIPT_FILENAME"]; //得到F:/www/Temp/phpinfo.php
 echo $_SERVER["REQUEST_URI"]; //得到/phpinfo.php?id=1
 echo $_SERVER["SCRIPT_NAME"]; //得到/phpinfo.php
 在框架里有封装的request的封装工具，一般在框架里不建议使用全局变量
+```
 
 ### 在PHP中，heredoc是一种特殊的字符串，它的结束标志必须__。
 结束标识符所在的行不能包含任何其它字符除”;”
@@ -305,16 +306,12 @@ $password = 'zzzzzzzzzzzzzzz';
 echo "<script src='http://www.a.com/cookie.php?password=$password'></script>";
 
 //www.a.com cookies代码内容
-
 <?php
 session_start();
 header('P3P: CP="CURa ADMa DEVa PSAo PSDo OUR BUS UNI PUR INT DEM STA PRE COM NAV OTC NOI DSP COR"'); 
 setcookie("zx", $_GET['password'], time()+3600, "/");
-
 //www.a.com index.php的代码内容
-
 var_dump($_COOKIE);
-
 ```
 
 ### 请将数组的值用`,`号分隔并合并成字符串输出。如何将一个以`,`隔开的字符串分割成数组？
@@ -380,10 +377,11 @@ Options FollowSymLinks php_admin_value safe_mode 1
 ### isset()和empty()的区别
 两者都是测试变量用的。但是isset()是测试变量是否被赋值，而empty()是测试一个已经被赋值的变量是否为空。  
 如果一个变量没被赋值就引用在php里是被允许的,但会有notice提示。如果一个变量被赋空值，$foo=''或者$foo=0或者$foo=false,那么empty($foo)返回真  
-isset($foo)也返回真，就是说赋空值不会注销一个变量。要注销一个变量，可以用 unset($foo)或者$foo=NULL。
+isset($foo)也返回真，就是说赋空值不会注销一个变量。  
+要注销一个变量，可以用 unset($foo)或者$foo=NULL。
 
 ### 使用哪些工具进行版本控制?
-cvs,svn,git;
+cvs ,svn ,git
 
 ### 请写一个函数验证电子邮件的格式是否正确 
 ```php
@@ -446,12 +444,12 @@ $$a = 'b';
 echo $whfbbs;
 ```
 
-### $this 和 –>& 引用 的意思和区别
+### $this 和 –>& 引用 的意思和区别 sadadsa
 $this即是实例化对象本身,类的伪对象c/c++类似,但是注意不是完全一样的
 &在c里面叫取地址符，但是php里面完全不是，官方原文是：
-
-	在 PHP 中引用意味着用不同的名字访问同一个变量内容。这并不像 C 的指针：例如你不能对他们做指针运算，他们并不是实际的内存地址…… 查看引用不是什么了解更多信息。 替代的是，引用是符号表别名。注意在PHP 中，变量名和变量内容是不一样的， 因此同样的内容可以有不同的名字。最接近的比喻是 Unix 的文件名和文件本身——变量名是目录条目，而变量内容则是文件本身。引用可以被看作是 Unix 文件系统中的硬链接。
-
+```
+在 PHP 中引用意味着用不同的名字访问同一个变量内容。这并不像 C 的指针：例如你不能对他们做指针运算，他们并不是实际的内存地址…… 查看引用不是什么了解更多信息。 替代的是，引用是符号表别名。注意在PHP 中，变量名和变量内容是不一样的， 因此同样的内容可以有不同的名字。最接近的比喻是 Unix 的文件名和文件本身——变量名是目录条目，而变量内容则是文件本身。引用可以被看作是 Unix 文件系统中的硬链接。
+```
 仅作为别名理解，足以
 还有比如
 
@@ -689,24 +687,31 @@ d. 控制文件下载。
 e. 使用不同主机分流。
 f. 使用浏览统计软件，了解访问量，有针对性的进行优化。
 
-46.判断一个数据是否是一个标准的json数据
+### 判断一个数据是否是一个标准的json数据
+```php
 function is_json($string) {
             json_decode($string);
             return (json_last_error() == JSON_ERROR_NONE);
         }
+```
 define ('JSON_ERROR_NONE', 0);
 
-JSON_ERROR_NONE	                    没有错误发生	
-JSON_ERROR_DEPTH	                到达了最大堆栈深度	
-JSON_ERROR_STATE_MISMATCH           无效或异常的 JSON	
-JSON_ERROR_CTRL_CHAR            	控制字符错误，可能是编码不对	
-JSON_ERROR_SYNTAX	                语法错误	
-JSON_ERROR_UTF8	                    异常的 UTF-8 字符，也许是因为不正确的编码。JSON_ERROR_RECURSION	            One or more recursive references in the value to be
-JSON_ERROR_INF_OR_NAN            	One or more NAN or INF values in the value to be 
-JSON_ERROR_UNSUPPORTED_TYPE	        指定的类型，值无法编码。JSON_ERROR_INVALID_PROPERTY_NAME	指定的属性名无法编码。
-JSON_ERROR_UTF16	                畸形的 UTF-16 字符，可能因为字符编码不正确。	
+|  名字 |  说明 |
+| ------------ | ------------ |
+|JSON_ERROR_NONE	 |                   没有错误发生|	
+|JSON_ERROR_DEPTH	|                到达了最大堆栈深度	|
+|JSON_ERROR_STATE_MISMATCH |          无效或异常的 JSON	|
+|JSON_ERROR_CTRL_CHAR     |       	控制字符错误，可能是编码不对|	
+|JSON_ERROR_SYNTAX	  |              语法错误|
+|JSON_ERROR_UTF8|  异常的 UTF-8 字符，也许是因为不正确的编码 |                 
+|JSON_ERROR_RECURSION|	 One or more recursive references in the value to be|
+|JSON_ERROR_INF_OR_NAN |  One or more NAN or INF values in the value to be| 
+|JSON_ERROR_UNSUPPORTED_TYPE|指定的类型，值无法编码。|                         
+|JSON_ERROR_INVALID_PROPERTY_NAME|	指定的属性名无法编码。|
+|JSON_ERROR_UTF16|	             畸形的 UTF-16 字符，可能因为字符编码不正确。|	
 
-47.写一个简单的行为控制函数
+### 写一个简单的行为控制函数
+```php
 //简单行为管理，如果请求此方法次数多于5次，就显示验证码 吧当前方法的name传进来,
 //有效时间是5分钟,$return=1是增加，$return=2就是只是返回$_COOKIE[$name]的值
 function behavior_function($function = __FUNCTION__, $class = __CLASS__, $return = 1) {
@@ -717,16 +722,19 @@ function behavior_function($function = __FUNCTION__, $class = __CLASS__, $return
 		return $_COOKIE[$name] > 5 ? true : false;
 	}
 }
+```
 
+### 三元运算
+```php
+($a==5) ? print '5':print 0;
+```
 
-48.三元运算
-($a==5) ? print ‘5’:print 0;
-
-49. PHP中的替代语法(冒号、endif、endwhile、endfor)
+###  PHP中的替代语法(冒号、endif、endwhile、endfor)
 
 PHP 提供了一些流程控制的替代语法，包括 if，while，for，foreach 和 switch。替代语法的基本形式是把左花括号（{）换成冒号（:），把右花括号（}）分别换成 endif;，endwhile;，endfor;，endforeach; 以及 endswitch;。
 
 Demo :
+```php
 if ($a == 5):
     echo "a equals 5";
 elseif ($a == 6):
@@ -734,10 +742,11 @@ elseif ($a == 6):
 else:
     echo "a is neither 5 nor 6";
 endif;
-
+```
 注意：不支持在同一个控制块内混合使用两种语法
 
-50.转钱的大写
+### 转钱的大写
+```php
 //数字转大写 此函数只有到分
 function cny($ns) {
     static $cnums = array("零", "壹", "贰", "叁", "肆", "伍", "陆", "柒", "捌", "玖"),
@@ -763,9 +772,9 @@ function _cny_map_unit($list, $units) {
     }
     return $xs;
 }
+```
 
-
-51.PHP支持的数据类型
+### PHP支持的数据类型
 
 四种标量类型：
 boolean （布尔型）
@@ -784,7 +793,7 @@ number
 callback
 
 
-52.请说明在php.ini中safe_mode开启之后对于PHP系统函数的影响?
+### 请说明在php.ini中safe_mode开启之后对于PHP系统函数的影响?
 
 safe_mode是唯一PHP_INI_SYSTEM属性，必须通过php.ini或httpd.conf来设置。要启用safe_mode，只需修改php.ini： safe_mode = On 或者修改httpd.conf，定义目录：
 Options FollowSymLinks php_admin_value safe_mode 1
@@ -793,17 +802,17 @@ Options FollowSymLinks php_admin_value safe_mode 1
 注意：如果在linux中启用了safe_mode，那么如果要在一个目录中创建一个目录，比如要在/upload中创建一个20081202，那么/upload目录所有者必须是apache的所有者
 
 
-53.zend optimizer是什么
+### zend optimizer是什么
 用优化代码的方法来提高php应用程序的执行速度，且可以解密Zend Guard加密过后代码，使之能够正常运行
 
-54.设计一个缓存系统。写出思路。画出图。考虑命中，生存期等多种要素
+### 设计一个缓存系统。写出思路。画出图。考虑命中，生存期等多种要素
 
 
-55.数据库中的事务是什么？
+### 数据库中的事务是什么？
 事务（transaction）是作为一个单元的一组有序的数据库操作。如果组中的所有操作都成功，则认为事务成功，即使只有一个操作失败，事务也不成功。如果所有操作完成,事务则提交，其修改将作用于所有其他数据库进程。如果一个操作失败，则事务将回滚，该事务所有操作的影响都将取消
 
-56.优化MYSQL数据库的方法
-
+### 优化MYSQL数据库的方法
+```
 1、选取最适用的字段属性,尽可能减少定义字段长度,尽量把字段设置NOT NULL,例如'省份,性别',最好设置为ENUM
 2、使用连接（JOIN）来代替子查询:
    a.删除没有任何订单客户:DELETE FROM customerinfo WHERE customerid NOT in(SELECT customerid FROM orderinfo)
@@ -868,40 +877,48 @@ Options FollowSymLinks php_admin_value safe_mode 1
    例子3:
    SELECT * FROM order WHERE title like "%good%";
    SELECT * FROM order WHERE title>="good" and name<"good";
+```
 
-
-57.在PHP中，heredoc是一种特殊的字符串，它的结束标志必须?
+### 在PHP中，heredoc是一种特殊的字符串，它的结束标志必须?
 heredoc的语法是用"<<<"加上自己定义成对的标签，在标签范围內的文字视为一个字符串
-定界符
-   例子:
+定界符   
+   例子:   
+```php
    $str = <<<EOT后
    my name is Jiang Qihui!
 EOT;
+```
+
+### InnoDB引擎中，如何开启一个排它的读写锁
+```
+lock tables test write; 
+```        
+经过测试启用另一个mysql回话都不能读和写test表，表明此答案是正确的(答案很简单，仅供回到，其他里面涉及的东西多的吓人)
+
+### 面向对象中，self与$this的区别是？
+this是指向当前对象的指针(姑且用C里面的指针来看吧),self是指向当前类的指针,parent是指向父类的指针(作者注，不能看做c的指针，只能看做类似别名的东西)   
+1.self可以访问本类中的静态属性和静态方法，可以访问父类中的静态属性和静态方法。用self时，可以不用实例化的  
+2.this可以调用本类中的方法和属性，也可以调用父类中的可以调的方法和属性，可以说除过静态和const常量，基本上其他都可以使用this联络   
+3.parent是指向父类的指针，一般我们使用parent来调用父类的构造函数   
 
 
-58.InnoDB引擎中，如何开启一个排它的读写锁
-lock tables test write;         //经过测试启用另一个mysql回话都不能读和写test表，表明此答案是正确的(答案很简单，仅供回到，其他里面涉及的东西多的吓人)
-
-59.面向对象中，self与$this的区别是？
-this是指向当前对象的指针(姑且用C里面的指针来看吧),self是指向当前类的指针,parent是指向父类的指针(作者注，不能看做c的指针，只能看做类似别名的东西)
-1.self可以访问本类中的静态属性和静态方法，可以访问父类中的静态属性和静态方法。用self时，可以不用实例化的
-2.this可以调用本类中的方法和属性，也可以调用父类中的可以调的方法和属性，可以说除过静态和const常量，基本上其他都可以使用this联络
-3.parent是指向父类的指针，一般我们使用parent来调用父类的构造函数
-
-
-60.求两个日期的差数，例如2007-2-5 ~ 2007-3-6 的日期差数
+### 求两个日期的差数，例如2007-2-5 ~ 2007-3-6 的日期差数
+```php
 $begin=strtotime('2007-2-5');
 $end=strtotime('2007-3-6');
 echo ($end-$begin)/(24*3600);
+```
 
-61.请简述数据库设计的范式及应用
-一般第3范式就足以，用于表结构的优化，这样做既可以避免应用程序过于复杂同时也避免了SQL语句过于庞大所造成系统效率低下。
-ANSWER：
-第一范式：若关系模式R的每一个属性是不可再分解的，再属于第一范式。
-第二范式：若R属于第一范式，且所有的非码属性都完全函数依赖于码属性，则为第二范式。
+
+### 请简述数据库设计的范式及应用
+一般第3范式就足以，用于表结构的优化，这样做既可以避免应用程序过于复杂同时也避免了SQL语句过于庞大所造成系统效率低下。  
+ANSWER：  
+第一范式：若关系模式R的每一个属性是不可再分解的，再属于第一范式。  
+第二范式：若R属于第一范式，且所有的非码属性都完全函数依赖于码属性，则为第二范式。  
 第三范式：若R属于第二范式，且所有的非码属性没有一个是传递函数依赖于候选码，则属于第三范式
 
-62. mysql建立索引
+###  mysql建立索引
+```
 (普通索引)->
    创建:CREATE INDEX <索引名> ON tablename (索引字段)
    修改:ALTER TABLE tablename ADD INDEX [索引名] (索引字段)
@@ -913,35 +930,38 @@ ANSWER：
    (主键)->
    它是唯一索引,一般在创建表是建立,格式为:
    CREATA TABLE tablename ([...],PRIMARY KEY[索引字段])
+```
 
-63.foo()和@foo()之间有什么区别?
-错误控制运算符 @
-@foo()控制错误输出  有些时候@无法完全一致错误显示，一定要设置错误显示级别
+### foo()和@foo()之间有什么区别?
+错误控制运算符 `@`  
+@foo()控制错误输出  有些时候`@`无法完全一致错误显示，一定要设置错误显示级别
 
 
-64.为了微信页面好看，将中文字符小于4的补充空格
+### 为了微信页面好看，将中文字符小于4的补充空格
+```php
 function cn_string_to_4($str) {
     if (mb_strlen($str, 'utf8') < 4) {
        return $str = $str . str_repeat('&nbsp;&nbsp;&nbsp;&nbsp;', (4 - mb_strlen($str, 'utf8')));
             }
             return $str;
         }
+```
 
+### context上下文 php版解释
 
-65.context上下文 php版解释
+context翻译为上下文其实不是很好，只是翻译理解大概的作用，对于开发来说，context是对定义的使用的变量，常量或者说是配置，  
+部分的函数功能除了缺省值之外，往往需要手动设置一些定义量来配合当前语境，来适配开发者想法的需求，这些可以适配其他方法或者函数的  
+定义量就是context，数据来源有可能是变量，也可能是数据流，这些函数是为了适应更多其他函数调用或者方便开发者使用操作函数，  
+让开发者配合当前语境来设置，比如stream_context_create 通过设置选项来让  file_get_contents实现更多需求的功能（php中例子）
+比如fopen操作多个数据流，返回值可以区分不同的打开的数据流,这个不是很确切但是足以说明问题  
 
-context翻译为上下文其实不是很好，只是翻译理解大概的作用，对于开发来说，context是对定义的使用的变量，常量或者说是配置，
-部分的函数功能除了缺省值之外，往往需要手动设置一些定义量来配合当前语境，来适配开发者想法的需求，这些可以适配其他方法或者函数的
-定义量就是context，数据来源有可能是变量，也可能是数据流，这些函数是为了适应更多其他函数调用或者方便开发者使用操作函数，
-让开发者配合当前语境来设置，比如stream_context_create 通过设置选项来让file_get_contents实现更多需求的功能（php中例子）
-比如fopen操作多个数据流，返回值可以区分不同的打开的数据流,这个不是很确切但是足以说明问题
-
-66.php变量和数组大小限制
+### php变量和数组大小限制
 php.ini 的memory_limit的大小就是php变量的大小
 
 
 
-67.php数组操作
+### php数组操作
+```php
 $people = array("Bill", "Steve", "Mark", "David");
 echo current(people)."<br>";//当前元素是Billechonext(people)."<br>";
 echo current(people)."<br>";//现在当前元素是Steveechoprev(people)."<br>";
@@ -950,8 +970,11 @@ echo current(people)."<br>";//目前的当前元素是Markechoreset(people)."<br
 echo next($people) . "<br>"; // Bill 的下一个元素是 Steve
 
 print_r (each($people)); // 返回当前元素的键名和键值（目前是 Steve），并向前移动内部指针
+```
 
-68.mysql替换制定的内容的 类似正则表达式的功能
+### mysql替换制定的内容的 类似正则表达式的功能
+
+```sql
 content= 'asnfojassozxpdsgdspdps神龙架谁骄傲的骄傲搜ID飞机扫'
 SELECT content FROM test WHERE id =1
 吧zx替换成ZZZZ
@@ -963,39 +986,40 @@ UPDATE test SET content =
 INSERT(content, INSTR(content,'ZZZZ')+LENGTH('ZZZZ'), INSTR(content,'神农架')- INSTR(content,'ZZZZ')-LENGTH('神农架'),'')
 WHERE id =1
 
-content  = 
-`INSERT`(str,pos,len,newstr)
+content  = `INSERT`(str,pos,len,newstr)
 str 需要替换的字段
 pos其实位置
 len 长度
 newstr 需要替换的字符
+```
+
+### PHP.ini中auto_prepend_file与auto_append_file的用法
+使用auto_prepend_file与auto_append_file在所有页面的顶部与底部require文件。  
+php.ini中有两项：  
+auto_prepend_file 在页面顶部加载文件  
+auto_append_file 在页面底部加载文件  
+使用这种方法可以不需要改动任何页面，当需要修改顶部或底部require文件时，只需要修改auto_prepend_file与auto_append_file的值即可。  
+例如：修改php.ini，修改auto_prepend_file与auto_append_file的值。  
+auto_prepend_file = "/home/fdipzone/header.php"  
+auto_append_file = "/home/fdipzone/footer.php"  
+
+这样就不需要修改代码，但是移植的时候一定要记得加上这个配置  
 
 
-69.PHP.ini中auto_prepend_file与auto_append_file的用法
-使用auto_prepend_file与auto_append_file在所有页面的顶部与底部require文件。
-php.ini中有两项：
-auto_prepend_file 在页面顶部加载文件
-auto_append_file 在页面底部加载文件
-使用这种方法可以不需要改动任何页面，当需要修改顶部或底部require文件时，只需要修改auto_prepend_file与auto_append_file的值即可。
-例如：修改php.ini，修改auto_prepend_file与auto_append_file的值。
-auto_prepend_file = "/home/fdipzone/header.php"
-auto_append_file = "/home/fdipzone/footer.php"
-
-这样就不需要修改代码，但是移植的时候一定要记得加上这个配置
-
-
-70.php吧字符串直接转换成数组处理
+### php吧字符串直接转换成数组处理
+```php
 $str ='123456';
 echo strlen($str) - 1;
 echo '<br>';
 echo $str{strlen($str) - 1};
 echo '<br>';
 echo $str[strlen($str) - 1];
-
+```
 以后处理即使很复杂的字符串，都可以很轻松的处理了
 
 
-71. windows 和linux mysql怎么导入大文件的sql文件，防止超时
+### windows 和linux mysql怎么导入大文件的sql文件，防止超时
+```
 C:\wamp\bin\mysql\mysql5.5.20\bin\mysql -u root -p --default-character-set=utf8 tt  < C:\22.sql
 上面是windows，请记住一定要设置编码格式 tt 是数据库名称
 
@@ -1004,6 +1028,7 @@ linux
 /usr/local/Comsenz/mysql/bin/mysqldump -uroot -p shopnc > /root/22.sql
 导入命令
 /usr/local/Comsenz/mysql/bin/mysql -uroot -proot@ tt < /root/22.sql
+```
 
 
 
@@ -1334,7 +1359,7 @@ bool(false)
 
 
 85. 数组运算符
-
+```php
 $a + $b	联合	$a 和 $b 的联合。
 $a == $b	相等	如果 $a 和 $b 具有相同的键／值对则为 TRUE。
 $a === $b	全等	如果 $a 和 $b 具有相同的键／值对并且顺序和类型都相同则为 TRUE。
@@ -1356,7 +1381,7 @@ var_dump($c);
 $a += $b; // Union of $a += $b is $a and $b
 echo "Union of \$a += \$b: \n";
 var_dump($a);
-
+```
 
 86. $a = in_array('01', array('1')) == var_dump('01' == 1);
 $a的值
@@ -1480,13 +1505,12 @@ $a的值
 完成三次握手，主机A与主机B开始传送数据
 
 130. ip怎么存数据库比较好 
-
 ip2long    long2ip
 
 131. linux下释放内存的命令 ，怎么样即可释放内存又影响主要业务程序来释放  
-
+```
 echo 3 > /proc/sys/vm/drop_caches
-
+```
 
 132. 有一个论坛 
 threads表记录主题以及标题等信息 
@@ -1497,8 +1521,6 @@ posts 表主键为 pid, 所属主题标记为tid
 现在数据量posts表达到了1亿, threads表2000万, 大约一个主题有5篇回复 
 请你设计一下分表, 将posts表和threads表进行mysql分表
 
-
-100.php7特性
-
+### 类静态方法和实例化类方法比较及优缺点
 
 

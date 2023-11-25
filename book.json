@@ -1,3 +1,31 @@
 {
-    "plugins": ["expandable-chapters"]
+    "author": "ZX",
+    "description": "包括不限于PHP，GO，redis，mysql，elasticsearch，nginx，常用算法等",
+    "plugins": [
+        "expandable-chapters",
+        "highlight",
+        "code",
+        "splitter",
+        "tbfed-pagefooter",
+        "emphasize",
+        "back-to-top-button",
+        "theme-api"
+    ],
+    "pluginsConfig": {
+        "tbfed-pagefooter": {
+            "copyright":"Copyright &copy ZX QQ: 903464207",
+            "modify_label": "该文章修订时间：",
+            "modify_format": "YYYY-MM-DD HH:mm:ss"
+        },
+        "theme-api": {
+            "theme": "light"
+        }
+    },
+    "links": {
+        "sidebar": {
+            "博客主页": "https://www.cnblogs.com/zx-admin/",
+            "gitee": "https://gitee.com/open-php",
+            "github": "https://github.com/zh7314"
+        }
+    }
 }
