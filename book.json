@@ -3,13 +3,13 @@
     "description": "包括不限于PHP，GO，redis，mysql，elasticsearch，nginx，常用算法等",
     "plugins": [
         "expandable-chapters",
-        "highlight",
-        "code",
         "splitter",
         "tbfed-pagefooter",
         "emphasize",
         "back-to-top-button",
-        "theme-api"
+        "theme-api",
+        "page-toc-button",
+        "popup"
     ],
     "pluginsConfig": {
         "tbfed-pagefooter": {

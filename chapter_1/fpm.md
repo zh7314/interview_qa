@@ -26,7 +26,7 @@ fpm是一个php的工作方式，请注意！
 5. ISAPI（Internet Server Application Program Interface）
 6. LSAPI
 
-### 强调一下，工作模式和php语言本身实现任何功能基本毫无影响，以上都是通过通信协议互相通信而已
+#### 强调一下，工作模式和php语言本身实现任何功能基本毫无影响，以上都是通过通信协议互相通信而已
 
 https://www.php.net/manual/zh/function.php-sapi-name.php   
 返回接口类型的小写字符串， 或者在失败时返回 false。

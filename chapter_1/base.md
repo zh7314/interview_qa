@@ -393,7 +393,7 @@ $pregEmail="/([a-z0-9]*[-_/.]?[a-z0-9]+)*@([a-z0-9]*[-_]?[a-z0-9]+)+[/.][a-z]{2,
 }
 ```
 
-### 请写出PHP5权限控制修饰符
+### 请写出PHP权限控制修饰符
 ```php
 public(公共)
 private(私用)
@@ -513,7 +513,8 @@ function zx($dir){
 ```
 
 ### instance of的作用, 经常在什么设计模式中使用
-instanceof函数是php5中新添的面向对象的函数。他主要的做用是 检测一个给定的对象是否属于（继承于）某个类（class）、某个类的子类、某个接口（interface）。若是是则返回true。反之返回false;  
+instance of函数是php5中新添的面向对象的函数。  
+他主要的做用是 检测一个给定的对象是否属于（继承于）某个类（class）、某个类的子类、某个接口（interface）。若是是则返回true。反之返回false;   
 一般用单例模式,但是其他的模式也会用到 
 
 ### 计算几天前，几个月前，固定日子多少时间前
@@ -646,16 +647,6 @@ function get_client_ip($type = 0) {
 }
 ```
 
-###  mysql varchar和char有什么区别
-char 长度是固定的，不管你存储的数据是多少他都会都固定的长度。
-而varchar则处可变长度但他要在总长度上加1字符，这个用来存储位置。
-
-char 固定长度，所以在处理速度上要比varchar快速很多，但是浪费存储空间，
-所以对存储不大，但在速度上有要求的可以使用char类型，反之可以用varchar类型来实例
-
-char (13)长度固定， 如'www.jb51.net' 存储需要空间 12个字符 
-varchar(13) 可变长 如'www.jb51.net' 需要存储空间 13字符
-
 ### 写代码来解决多进程/线程同时读写一个文件的问题
 PHP是不支持多线程的，可以使用php的flock加锁函数实现。
 ```php
@@ -668,30 +659,6 @@ PHP是不支持多线程的，可以使用php的flock加锁函数实现。
         }
         fclose($fp);
 ```
-
-### Mysql 的存储引擎,myisam和innodb的区别
-
-a. MyISAM类型不支持事务处理等高级处理，而InnoDB类型支持.  
-b. MyISAM类型的表强调的是性能，其执行数度比InnoDB类型更快.  
-c. InnoDB不支持FULLTEXT类型的索引.  
-d. InnoDB 中不保存表的具体行数，也就是说，  
-执行select count(*) from table时，InnoDB要扫描一遍整个表来计算有多少行，
-但是MyISAM只要简单的读出保存好的行数即可.  
-e. 对于AUTO_INCREMENT类型的字段，InnoDB中必须包含只有该字段的索引，但是在MyISAM表中，可以和其他字段一起建立联合索引。  
-f. DELETE FROM table时，InnoDB不会重新建立表，而是一行一行的删除。  
-g. LOAD TABLE FROM MASTER操作对InnoDB是不起作用的，解决方法是首先把InnoDB表改成MyISAM表，导入数据后再改成InnoDB表，
-但是对于使用的额外的InnoDB特性(例如外键)的表不适用.  
-h. MyISAM支持表锁，InnoDB支持行锁。
-
-
-### 对于大流量的网站,您采用什么样的方法来解决各页面访问量统计问题
-
-a. 确认服务器是否能支撑当前访问量。  
-b. 优化数据库访问。  
-c. 禁止外部访问链接（盗链）, 比如图片盗链。  
-d. 控制文件下载。  
-e. 使用不同主机分流。  
-f. 使用浏览统计软件，了解访问量，有针对性的进行优化。  
 
 ### 判断一个数据是否是一个标准的json数据
 ```php
@@ -808,83 +775,8 @@ Options FollowSymLinks php_admin_value safe_mode 1 重启apache后safe_mode就�
 默认情况下，所有操作文件的函数将只能操作与脚本UID相同的文件。  
 注意：如果在linux中启用了safe_mode，那么如果要在一个目录中创建一个目录，比如要在/upload中创建一个20081202，那么/upload目录所有者必须是apache的所有者
 
-
 ### zend optimizer是什么
 用优化代码的方法来提高php应用程序的执行速度，且可以解密Zend Guard加密过后代码，使之能够正常运行
-
-### 设计一个缓存系统。写出思路。画出图。考虑命中，生存期等多种要素
-
-
-### 数据库中的事务是什么？
-事务（transaction）是作为一个单元的一组有序的数据库操作。如果组中的所有操作都成功，则认为事务成功，即使只有一个操作失败，事务也不成功。如果所有操作完成,事务则提交，其修改将作用于所有其他数据库进程。如果一个操作失败，则事务将回滚，该事务所有操作的影响都将取消
-
-### 优化MYSQL数据库的方法
-```
-1、选取最适用的字段属性,尽可能减少定义字段长度,尽量把字段设置NOT NULL,例如'省份,性别',最好设置为ENUM
-2、使用连接（JOIN）来代替子查询:
-   a.删除没有任何订单客户:DELETE FROM customerinfo WHERE customerid NOT in(SELECT customerid FROM orderinfo)
-   b.提取所有没有订单客户:SELECT FROM customerinfo WHERE customerid NOT in(SELECT customerid FROM orderinfo)
-   c.提高b的速度优化:SELECT FROM customerinfo LEFT JOIN orderid customerinfo.customerid=orderinfo.customerid
-   WHERE orderinfo.customerid IS NULL
-3、使用联合(UNION)来代替手动创建的临时表
-   a.创建临时表:SELECT name FROM `nametest` UNION SELECT username FROM `nametest2`
-4、事务处理:
-   a.保证数据完整性,例如添加和修改同时,两者成立则都执行,一者失败都失败
-   mysql_query("BEGIN");
-   mysql_query("INSERT INTO customerinfo (name) VALUES ('$name1')";
-   mysql_query("SELECT * FROM `orderinfo` where customerid=".$id");
-   mysql_query("COMMIT");
-5、锁定表,优化事务处理:
-   a.我们用一个 SELECT 语句取出初始数据，通过一些计算，用 UPDATE 语句将新值更新到表中。
-     包含有 WRITE 关键字的 LOCK TABLE 语句可以保证在 UNLOCK TABLES 命令被执行之前，
-     不会有其它的访问来对 inventory 进行插入、更新或者删除的操作
-   mysql_query("LOCK TABLE customerinfo READ, orderinfo WRITE");
-   mysql_query("SELECT customerid FROM `customerinfo` where id=".$id);
-   mysql_query("UPDATE `orderinfo` SET ordertitle='$title' where customerid=".$id);
-   mysql_query("UNLOCK TABLES");
-6、使用外键,优化锁定表
-   a.把customerinfo里的customerid映射到orderinfo里的customerid,
-     任何一条没有合法的customerid的记录不会写到orderinfo里
-   CREATE TABLE customerinfo
-   (
-     customerid INT NOT NULL,
-     PRIMARY KEY(customerid)  
-   )TYPE = INNODB;
-   CREATE TABLE orderinfo
-   (
-     orderid INT NOT NULL,
-     customerid INT NOT NULL,
-     PRIMARY KEY(customerid,orderid),
-     FOREIGN KEY (customerid) REFERENCES customerinfo
-     (customerid) ON DELETE CASCADE   
-   )TYPE = INNODB;
-   注意:'ON DELETE CASCADE',该参数保证当customerinfo表中的一条记录删除的话同时也会删除order
-         表中的该用户的所有记录,注意使用外键要定义事务安全类型为INNODB;
-7、建立索引:
-   a.格式:
-   (普通索引)->
-   创建:CREATE INDEX <索引名> ON tablename (索引字段)
-   修改:ALTER TABLE tablename ADD INDEX [索引名] (索引字段)
-   创表指定索引:CREATE TABLE tablename([...],INDEX[索引名](索引字段)) 
-   (唯一索引)->
-   创建:CREATE UNIQUE <索引名> ON tablename (索引字段)
-   修改:ALTER TABLE tablename ADD UNIQUE [索引名] (索引字段)
-   创表指定索引:CREATE TABLE tablename([...],UNIQUE[索引名](索引字段)) 
-   (主键)->
-   它是唯一索引,一般在创建表是建立,格式为:
-   CREATA TABLE tablename ([...],PRIMARY KEY[索引字段])
-8、优化查询语句
-   a.最好在相同字段进行比较操作,在建立好的索引字段上尽量减少函数操作
-   例子1:
-   SELECT * FROM order WHERE YEAR(orderDate)<2008;(慢)
-   SELECT * FROM order WHERE orderDate<"2008-01-01";(快)
-   例子2:
-   SELECT * FROM order WHERE addtime/7<24;(慢)
-   SELECT * FROM order WHERE addtime<24*7;(快)
-   例子3:
-   SELECT * FROM order WHERE title like "%good%";
-   SELECT * FROM order WHERE title>="good" and name<"good";
-```
 
 ### 在PHP中，heredoc是一种特殊的字符串，作用是什么？
 heredoc的语法是用"<<<"加上自己定义成对的标签，在标签范围內的文字视为一个字符串
@@ -895,12 +787,6 @@ $str = <<<EOT
    my name is Jiang Qihui!
 EOT;
 ```
-
-### InnoDB引擎中，如何开启一个排它的读写锁
-```
-lock tables test write; 
-```        
-经过测试启用另一个mysql回话都不能读和写test表，表明此答案是正确的(答案很简单，其实里面涉及的东西多的吓人)
 
 ### 面向对象中，self与$this的区别是？
 this是指向当前对象的指针(姑且用C里面的指针来看吧),self是指向当前类的指针,parent是指向父类的指针(作者注，不能看做c的指针，只能看做类似别名的东西)   
@@ -914,29 +800,6 @@ this是指向当前对象的指针(姑且用C里面的指针来看吧),self是�
 $begin=strtotime('2007-2-5');
 $end=strtotime('2007-3-6');
 echo ($end-$begin)/(24*3600);
-```
-
-
-### 请简述数据库设计的范式及应用
-一般第3范式就足以，用于表结构的优化，这样做既可以避免应用程序过于复杂同时也避免了SQL语句过于庞大所造成系统效率低下。  
-ANSWER：  
-第一范式：若关系模式R的每一个属性是不可再分解的，再属于第一范式。  
-第二范式：若R属于第一范式，且所有的非码属性都完全函数依赖于码属性，则为第二范式。  
-第三范式：若R属于第二范式，且所有的非码属性没有一个是传递函数依赖于候选码，则属于第三范式
-
-###  mysql建立索引
-```
-(普通索引)->
-   创建:CREATE INDEX <索引名> ON tablename (索引字段)
-   修改:ALTER TABLE tablename ADD INDEX [索引名] (索引字段)
-   创表指定索引:CREATE TABLE tablename([...],INDEX[索引名](索引字段)) 
-   (唯一索引)->
-   创建:CREATE UNIQUE <索引名> ON tablename (索引字段)
-   修改:ALTER TABLE tablename ADD UNIQUE [索引名] (索引字段)
-   创表指定索引:CREATE TABLE tablename([...],UNIQUE[索引名](索引字段)) 
-   (主键)->
-   它是唯一索引,一般在创建表是建立,格式为:
-   CREATA TABLE tablename ([...],PRIMARY KEY[索引字段])
 ```
 
 ### foo()和@foo()之间有什么区别?
@@ -964,6 +827,7 @@ context翻译为上下文其实不是很好，只是翻译理解大概的作用�
 
 ### php变量和数组大小限制
 php.ini 的memory_limit的大小就是php变量的大小
+![image](../images/chapter_1/2.jpg)
 
 ### php数组操作
 ```php
@@ -977,26 +841,6 @@ echo next($people) . "<br>"; // Bill 的下一个元素是 Steve
 print_r (each($people)); // 返回当前元素的键名和键值（目前是 Steve），并向前移动内部指针
 ```
 
-### mysql替换制定的内容的 类似正则表达式的功能
-
-```sql
-content= 'asnfojassozxpdsgdspdps神龙架谁骄傲的骄傲搜ID飞机扫'
-SELECT content FROM test WHERE id =1
-吧zx替换成ZZZZ
-UPDATE test SET content = REPLACE(content,'zx','ZZZZ')   WHERE id =1
-content  =   asnfojassoZZZZpdsgdspdps神龙架谁骄傲的骄傲搜ID飞机扫
-
-吧ZZZZ到神龙架之间的内容替换成空
-UPDATE test SET content = 
-INSERT(content, INSTR(content,'ZZZZ')+LENGTH('ZZZZ'), INSTR(content,'神农架')- INSTR(content,'ZZZZ')-LENGTH('神农架'),'')
-WHERE id =1
-
-content  = `INSERT`(str,pos,len,newstr)
-str 需要替换的字段
-pos其实位置
-len 长度
-newstr 需要替换的字符
-```
 
 ### PHP.ini中auto_prepend_file与auto_append_file的用法
 使用auto_prepend_file与auto_append_file在所有页面的顶部与底部require文件。  
@@ -1021,22 +865,6 @@ echo '<br>';
 echo $str[strlen($str) - 1];
 ```
 以后处理即使很复杂的字符串，都可以很轻松的处理了
-
-
-### windows 和linux mysql怎么导入大文件的sql文件，防止超时
-```
-C:\wamp\bin\mysql\mysql5.5.20\bin\mysql -u root -p --default-character-set=utf8 tt  < C:\22.sql
-上面是windows，请记住一定要设置编码格式 tt 是数据库名称
-
-linux
-导出命令
-/usr/local/Comsenz/mysql/bin/mysqldump -uroot -p shopnc > /root/22.sql
-导入命令
-/usr/local/Comsenz/mysql/bin/mysql -uroot -proot@ tt < /root/22.sql
-```
-
-### php的内存回收机制
-这个根据不用版本不同，5.X和7.X会有写不同
 
 ### 支持的协议和封装协议
 file:// — 访问本地文件系统   
@@ -1086,60 +914,62 @@ get_defined_functions();//获取定义的方法
 
 
 ###  隐藏 PHP后缀
-统弱点的难度。在 php.ini 文件里设置 expose_php = off ，可以减少他们能获得的有用信息。
-一些简单的方法可以帮助隐藏 PHP，这样做可以提高攻击者发现系另一个策略就是让 web 服务器用 PHP 解析不同扩展名。无论是通过 .htaccess 文件还是 Apache 的配置文件，都可以设置能误导攻击者的文件扩展名：
-AddType application/x-httpd-php .asp .py .pl
+统弱点的难度。在 php.ini 文件里设置 expose_php = off ，可以减少他们能获得的有用信息。  
+一些简单的方法可以帮助隐藏 PHP，这样做可以提高攻击者发现系另一个策略就是让 web 服务器用 PHP 解析不同扩展名。无论是通过 .htaccess 文件还是 Apache 的配置文件，都可以设置能误导攻击者的文件扩展名：  
+AddType application/x-httpd-php .asp .py .pl   
 
-使用未知的扩展名作为 PHP 的扩展名
-AddType application/x-httpd-php .bop .foo .133t
+使用未知的扩展名作为 PHP 的扩展名  
+AddType application/x-httpd-php .bop .foo .133t   
 
-用 HTML 做 PHP 的文件后缀
-AddType application/x-httpd-php .htm .html
-可以看头部信息只要是php，仅做一部分防御作用
+用 HTML 做 PHP 的文件后缀   
+AddType application/x-httpd-php .htm .html     
+可以看头部信息只要是php，仅做一部分防御作用  
 
 
-78. 范围解析操作符 （::）
+###  范围解析操作符 （::）
 范围解析操作符（也可称作 Paamayim Nekudotayim）或者更简单地说是一对冒号，可以用于访问静态成员，类常量，还可以用于覆盖类中的属性和方法。
 
 
-79. 判断文件是否引用成功
+###  判断文件是否引用成功
+```php
 if (false === @include_once 'OpenID/RelyingParty.php') {
-    exit;
     exit('引用XX失败，请确保文件路径正确');
 }
+```
 
-80.单引号和双引号的区别在php语言中
-（上面已有解释，但是需要一个详细的理解）
-用单引号代替双引号来包含字符串，这样做会更快一些。因为PHP会在双引号包围的字符串中搜寻变量，单引号则不会，注意：只有echo能这么做，它是一种可以把多个字符串当作参数的“函数”(译注：PHP手册中说echo是语言结构，不是真正的函数，故把函数加上了双引号)。 
-PS：在单引号中，PHP不会自动搜寻变量、转义字符等，因此效率上快很多。而一般来说字符串是没有变量的，所以使用双引号会导致性能不佳。
+### 单引号和双引号的区别在php语言中
+（上面已有解释，但是需要一个详细的理解）  
+用单引号代替双引号来包含字符串，这样做会更快一些。因为PHP会在双引号包围的字符串中搜寻变量，单引号则不会，注意：只有echo能这么做，它是一种可以把多个字符串当作参数的“函数”(译注：PHP手册中说echo是语言结构，不是真正的函数，故把函数加上了双引号)。    
+PS：在单引号中，PHP不会自动搜寻变量、转义字符等，因此效率上快很多。而一般来说字符串是没有变量的，所以使用双引号会导致性能不佳。    
 
-PHP引号使用原则
-1.字符串的值用引号
-2.PHP中尽量用单引号,HTML代码全部用双引号
-3.在包含变量的时候,用双引号可以简化操作
-4.复杂的情况下用大括号包起来
-PHP引号还有一个用处就是，有的时候需要用php生成文本文件，换行符\n需要用双引号才能好使，单引号则会直接把\n当成字符输出。
+PHP引号使用原则     
+1.字符串的值用引号    
+2.PHP中尽量用单引号,HTML代码全部用双引号    
+3.在包含变量的时候,用双引号可以简化操作    
+4.复杂的情况下用大括号包起来    
+PHP引号还有一个用处就是，有的时候需要用php生成文本文件，换行符\n需要用双引号才能好使，单引号则会直接把\n当成字符输出。   
 
-在JavaScript中 单引号 和双引号没有区别，只要成对使用就行。
-我在JavaScript 中使用单引号大多是因为 Javascript 和 HTML 打交道比较多，输出 HTML 片段的时候不需要转义 HTML 中属性的引号。
+在JavaScript中 单引号 和双引号没有区别，只要成对使用就行。   
+我在JavaScript 中使用单引号大多是因为 Javascript 和 HTML 打交道比较多，输出 HTML 片段的时候不需要转义 HTML 中属性的引号。    
 
-81. nginx使用哪种网络协议? 
+### nginx使用哪种网络协议? 
 nginx是应用层 我觉得从下往上的话 传输层用的是tcp/ip 应用层用的是http 
 fastcgi负责调度进程
 
 
-82.用最少代码写一个求3值最大值的函数
+### 用最少代码写一个求3值最大值的函数
+```php
 Function max($a ,$b ,$c){
   Return $a>$b ?($a>$c?$a:$c):($b>$c?$b:$c);
 }
+```
 
-
-
-83. ip怎么存数据库比较好
+### ip怎么存数据库比较好
 保存成整型
 ip2long    long2ip
 
-84. 类型运算符，判断一个变量是否属于某个类
+### 类型运算符，判断一个变量是否属于某个类
+```php
 class MyClass
 {
 }
@@ -1153,9 +983,9 @@ var_dump($a instanceof NotMyClass);
 
 bool(true)
 bool(false)
+```
 
-
-85. 数组运算符
+### 数组运算符
 ```php
 $a + $b	联合	$a 和 $b 的联合。
 $a == $b	相等	如果 $a 和 $b 具有相同的键／值对则为 TRUE。
@@ -1180,136 +1010,129 @@ echo "Union of \$a += \$b: \n";
 var_dump($a);
 ```
 
-86. $a = in_array('01', array('1')) == var_dump('01' == 1);
+###  $a = in_array('01', array('1')) == var_dump('01' == 1);
 $a的值
 //$a true
 
-87.数组键名单引号，双引号，没有引号的区别
+###  数组键名单引号，双引号，没有引号的区别
 第一种：$array['key']此单引号键值模式可以直接被解析为一个数组即$array
 第二种：$array["key"]此双引号键值模式，先执行的是"key",判断是否有定义的PHP变量存在，在解析为数组即$array
 第三种：$array[key]此为无单双引号键值模式，会先分析局部作用于是否有key键值定义的常量存在，即使用define('key','val')，然后解析数组即$array
 
-88.写一段代码，实现php内部的通知机制，如当一个类的属性发生变化时，另外一个类就可以收到通知。
+
+### php支持 global $data = array(1,2,3);这样的语法吗？如果支持它怎样执行？如果不支持，任何实现这样的语法？
+不支持这种使用 global的
+
+### 有A,B两个模板文件，请实现一种机制，加载B模板时能让B继承内容A
 
 
-89.php支持 global $data = array(1,2,3);这样的语法吗？如果支持它怎样执行？如果不支持，任何实现这样的语法？
-
-90.有A,B两个模板文件，请实现一种机制，加载B模板时能让B继承内容A
+### 如何解决或者降低缓存服务的单点故障导致数据库的流量井喷。
 
 
-91.如何解决或者降低缓存服务的单点故障导致数据库的流量井喷。
-
-
-92.美图App上有上亿用户使用，为了深刻挖掘用户需求，需要设计一个日志手机系统，用于手机用户日常使用情况，请用知道的只是设计一套这样的日志手机系统。
-假设，用户每次操作，点击美图App都将发起请求。
+### 美图App上有上亿用户使用，为了深刻挖掘用户需求，需要设计一个日志手机系统，用于手机用户日常使用情况，请用知道的只是设计一套这样的日志手机系统。
+假设，用户每次操作，点击美图App都将发起请求。   
 请给出系统架构设计图，数据库存储方式，需要的机器量，以及能承载的QPS，尽可能详细的描述此系统的难点，解决方案。
 
-93. 数据库设计经验,为什么进行分表? 分库?
-一般多少数据量开始分表? 分库? 分库分表的目的? 什么是数据库垂直拆分? 水平拆分? 分区等等？可以举例说明
+
+###  web开发方面会遇到哪些缓存? 分别如何优化?
 
 
-94. web开发方面会遇到哪些缓存? 分别如何优化?
-
-
-95. 给你256M的内存,对10G的文件进行排序(文件每行1个数字),如何实现？
+###  给你256M的内存,对10G的文件进行排序(文件每行1个数字),如何实现？
 对10G的文件进行查找如何实现？
 统计10G文件每个关键字出现的次数如何实现？
 
 
-96. 假如你现在是12306火车订票的设计师,你该如何设计满足全国人民订票?（扯淡问题，没人可能设计这个玩意，淘宝手机架构师都不一定可以）
+### 假如你现在是12306火车订票的设计师,你该如何设计满足全国人民订票?（扯淡问题，没人可能设计这个玩意，淘宝手机架构师都不一定可以）
 
-97. 假如有1亿用户的访问量,你的服务器架构是怎样的? 用户信息的存储方案如何设计?（粗大上的问题）
+###  假如有1亿用户的访问量,你的服务器架构是怎样的? 用户信息的存储方案如何设计?（粗大上的问题）
 
-98. 如果你是技术组长,所带团队任务进度无法完成你该如何解决?
+###  如果你是技术组长,所带团队任务进度无法完成你该如何解决?
 如果在进度排满的前提下插入任务,你该如何保证总进度不延期?
 如果有的工程师今天预定任务没有完成,你该如何解决?
 
-99. 从你的经验方面谈一下如何构建高性能web站点? 需要哪些环节? 步骤? 每个步骤需要注意什么如何优化等?
+###  从你的经验方面谈一下如何构建高性能web站点? 需要哪些环节? 步骤? 每个步骤需要注意什么如何优化等?
 
-100.数据库主从分离技术的了解?
+### 数据库主从分离技术的了解?
 
-101. 如何处理多服务器共享session?
+###  如何处理多服务器共享session?
 
-102. 一个10G的表,你用php程序统计某个字段出现的次数,思路是?
+###  一个10G的表,你用php程序统计某个字段出现的次数,思路是?
 
-103. 会告诉你一个nginx日志例子,用你认为最佳的编程语言统计一下http响应时间超过1秒的前10个url?
+###  会告诉你一个nginx日志例子,用你认为最佳的编程语言统计一下http响应时间超过1秒的前10个url?
 
+###  给你一个mysql配置文件,用你认为最佳的编程语言解析该文件?
 
-104. 给你一个mysql配置文件,用你认为最佳的编程语言解析该文件?
+###  给你两个路径a和b,写一个算法或思路计算a和b差距几层并显示a和b的交集?
 
-105. 给你两个路径a和b,写一个算法或思路计算a和b差距几层并显示a和b的交集?
+###  给你一个url,在nginx配置一下rewrite指定到某个具体路径?
 
-106. 给你一个url,在nginx配置一下rewrite指定到某个具体路径?
-
-107. 一个php文件的解释过程是? 一般加速php有哪些? 提高php整体性能会用到哪些技术?
-
-
-108. chrome号称为多线程的,所以多线程和多进程的区别为?
-
-109. php在2011年底出现hash碰撞,hash碰撞原理为? 如何进行修复?（古老的问题）
-110. web不安全因素有哪些? 分别如何防范? 
+###  一个php文件的解释过程是? 一般加速php有哪些? 提高php整体性能会用到哪些技术?
 
 
-111. 假如两个单链表相交,写一个最优算法计算交点位置,说思路也可以?
+###  chrome号称为多线程的,所以多线程和多进程的区别为?
 
-112. nginx负载均衡有哪些? 如果其中一台服务器挂掉,报警机制如何实现?
-
-
-113. 不优化前提下,apache一般最大连接数为? nginx一般最大连接数为? mysql 每秒insert ? select ? update ? delete?
+###  php在2011年底出现hash碰撞,hash碰撞原理为? 如何进行修复?（古老的问题）
 
 
-114. mysql 数据类型有哪些 ? 分别占用多少存储空间 ?
-
-115. nginx设置缓存js、css、图片等信息,缓存的实现原理是?
+###  web不安全因素有哪些? 分别如何防范? 
 
 
-116. 如何提高缓存命中率? 如何对缓存进行颗粒化?
+###  假如两个单链表相交,写一个最优算法计算交点位置,说思路也可以?
 
-117. php的内存回收机制是?
+###  nginx负载均衡有哪些? 如果其中一台服务器挂掉,报警机制如何实现?
 
-118. 假设每天有百万级用户记录（包含用户名，登录时间等字段）流水，为了能快速检索出某个用户的最近登录时间，如何设计DB表用于储存用户，不用实际设计，写出思路即可。
+###  不优化前提下,apache一般最大连接数为? nginx一般最大连接数为? mysql 每秒insert ? select ? update ? delete?
 
-
-119. 你有八个球，其中一个球的质量比其他的质量稍重一点，但是外观都一样，你有一架天平用来比较这些球的重量，如果只称两次，如何找出质量重的那个球？
-
-120. 1元钱一瓶汽水，喝完后两个空瓶换一瓶汽水，问，你有30元，最多可以喝到几瓶汽水？
-
-121. 简述thinkphp基于角色的访问控制（RBAC）原理
-
-122. 简述主键，外键，索引的理解和他们之间的联系
-
-123. 用php实现一个双向队列
-
-124. curl中如何伪造浏览器信息及登录cookies信息？
-
-125. 现在有一个mysql 主库/丛库, 请问php mysql查询的时候怎么在php程序中实现主从分离?主从分离有什么好处配置主从数组文件,自己封转几个model函数,查询的加载slave配置实例化,破坏数据的操作加载master进行实例化优点:并发负载能力提高,利于数据维护和安全,提高可用性缺点:数据同步有些延迟
+###  nginx设置缓存js、css、图片等信息,缓存的实现原理是?
 
 
-126. 简述UCenter的单点登录机制 所谓单点登录，无非就是几个站点共用一个用户中心，实现同步登陆，同步退出。
+### 如何提高缓存命中率? 如何对缓存进行颗粒化?
+
+###  php的内存回收机制是?
+
+###  假设每天有百万级用户记录（包含用户名，登录时间等字段）流水，为了能快速检索出某个用户的最近登录时间，如何设计DB表用于储存用户，不用实际设计，写出思路即可。
+
+
+###  你有八个球，其中一个球的质量比其他的质量稍重一点，但是外观都一样，你有一架天平用来比较这些球的重量，如果只称两次，如何找出质量重的那个球？
+
+###  1元钱一瓶汽水，喝完后两个空瓶换一瓶汽水，问，你有30元，最多可以喝到几瓶汽水？
+
+###  简述基于角色的访问控制（RBAC）原理
+
+###  简述主键，外键，索引的理解和他们之间的联系
+
+###  用php实现一个双向队列
+
+###  curl中如何伪造浏览器信息及登录cookies信息？
+
+###  现在有一个mysql 主库/丛库, 请问php mysql查询的时候怎么在php程序中实现主从分离?主从分离有什么好处配置主从数组文件,自己封转几个model函数,查询的加载slave配置实例化,破坏数据的操作加载master进行实例化优点:并发负载能力提高,利于数据维护和安全,提高可用性缺点:数据同步有些延迟
+
+
+###  简述UCenter的单点登录机制 所谓单点登录，无非就是几个站点共用一个用户中心，实现同步登陆，同步退出。
 
 其实最终还是用户去登录，只是采用了ajax （javascript利用src异步跨域调用）用户不会发现。 而且利用了p3p头实现了，不同域名，单点登录(ucenter用的cookie) 
 缺点就是采用ajax 客服端请求 ，如果有10个以上应用，登录速度就慢下来了
 
-127. autoload函数原理
+###  autoload函数原理
 
-128. 接口和抽象类的区别
+###  接口和抽象类的区别
 
-129. http 三次握手
+###  http 三次握手
 
 第一次握手：主机A发送位码为syn＝1,随机产生seq number=1234567的数据包到服务器，主机B由SYN=1知道，A要求建立联机；
 第二次握手：主机B收到请求后要确认联机信息，向A发送ack number=(主机A的seq+1),syn=1,ack=1,随机产生seq=7654321的包
 第三次握手：主机A收到后检查ack number是否正确，即第一次发送的seq number+1,以及位码ack是否为1，若正确，主机A会再发送ack number=(主机B的seq+1),ack=1，主机B收到后确认seq值与ack=1则连接建立成功。
 完成三次握手，主机A与主机B开始传送数据
 
-130. ip怎么存数据库比较好 
+###  ip怎么存数据库比较好 
 ip2long    long2ip
 
-131. linux下释放内存的命令 ，怎么样即可释放内存又影响主要业务程序来释放  
+###  linux下释放内存的命令 ，怎么样即可释放内存又影响主要业务程序来释放  
 ```
 echo 3 > /proc/sys/vm/drop_caches
 ```
 
-132. 有一个论坛 
+###  有一个论坛 
 threads表记录主题以及标题等信息 
 posts表记录主题内容以及回复内容等信息 
 threads 表主键为 tid 
@@ -1319,5 +1142,33 @@ posts 表主键为 pid, 所属主题标记为tid
 请你设计一下分表, 将posts表和threads表进行mysql分表
 
 ### 类静态方法和实例化类方法比较及优缺点
+
+
+### 对于大流量的网站,您采用什么样的方法来解决各页面访问量统计问题
+
+a. 确认服务器是否能支撑当前访问量。  
+b. 优化数据库访问。  
+c. 禁止外部访问链接（盗链）, 比如图片盗链。  
+d. 控制文件下载。  
+e. 使用不同主机分流。  
+f. 使用浏览统计软件，了解访问量，有针对性的进行优化。  
+
+
+### php的内存回收机制
+这个根据不用版本不同，5.X和7.X会有写不同
+
+
+### 设计一个缓存系统。写出思路。画出图。考虑命中，生存期等多种要素
+
+
+### 写一段代码，实现php内部的通知机制，如当一个类的属性发生变化时，另外一个类就可以收到通知。
+
+
+
+
+
+
+
+
 
 
