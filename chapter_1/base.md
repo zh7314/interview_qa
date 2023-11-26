@@ -82,7 +82,7 @@ echo与print:
 echo和print 后面都可不用加(),如: echo ‘ok’; print ‘ok’;  
 运行速度echo稍快一些，因为echo并不返回值，print返回一个值int(1)。   
 结论：  
-1、一般用echo，除非三元运算时。$a=5; ($a==5) ? print ’5′: print 0;   
+1、一般用echo，除非三元运算时。```$a=5; ($a==5) ? print '5': print 0;  ```  
 2、echo 后一般不要跟()。  
 print_r是递归打印，主要用于输出数组对象。   
 print只能有一个参数，所以不能不能用”,”,而echo可以。  
@@ -199,11 +199,11 @@ MVC(Model-View-Controller)介绍
 
 
 ### 能够使HTML和PHP分离开使用的模板
-常用的模板引擎：smarty，Blade，Twig，Plates，现在用的较多的就是smarty，Blade，Twig
+常用的模板引擎：smarty，Blade，Twig，Plates，现在用的较多的就是smarty，Blade，Twig  
 注意：php自身也是模版引擎
 
 ### 简述如何得到当前执行脚本路径，包括所得到参数。
-```
+```php
 访问http://temp.com/phpinfo.php?id=1
 echo $_SERVER['SCRIPT_URL']; //得到/phpinfo.php
 echo $_SERVER["SCRIPT_URI"]; //得到http://temp.com/phpinfo.php
@@ -212,13 +212,6 @@ echo $_SERVER["REQUEST_URI"]; //得到/phpinfo.php?id=1
 echo $_SERVER["SCRIPT_NAME"]; //得到/phpinfo.php
 在框架里有封装的request的封装工具，一般在框架里不建议使用全局变量
 ```
-
-### 在PHP中，heredoc是一种特殊的字符串，它的结束标志必须__。
-结束标识符所在的行不能包含任何其它字符除”;”
-Heredoc
-echo <<<END
-This text is written to the screen as output and this $variable is parsed too. If you wanted you can have <span> HTML tags in here as well.</span> The END; remarks must be on a line of its own, and can’t contain any extra white space.
-END;
 
 ### 写出session的运行机制。
 session创建时，是否会在服务端记录一个cookie?cookie里面的内容是什么？   
@@ -317,10 +310,18 @@ var_dump($_COOKIE);
 ### 请将数组的值用`,`号分隔并合并成字符串输出。如何将一个以`,`隔开的字符串分割成数组？
 参考 implode.php 把数组变成字符串,这里 `,`也可以是其他符号比如`+`   
 要掌握implode和explode的用法。
+```php
+$arr = array('Hello','World!','Beautiful','Day!');
+echo implode(",",$arr);
+
+$str = "Hello,World";
+print_r (explode(",",$str));
+```
+
 
 ### 不用新变量直接交换现有两个变理的值
 ```php
-List($a,$b) = array($a ,$b) ;
+list($a,$b) = array($a ,$b) ;
 ```
 
 ### 表单中 get与post提交方法的区别?
@@ -393,10 +394,10 @@ $pregEmail="/([a-z0-9]*[-_/.]?[a-z0-9]+)*@([a-z0-9]*[-_]?[a-z0-9]+)+[/.][a-z]{2,
 ```
 
 ### 请写出PHP5权限控制修饰符
-```
+```php
 public(公共)
 private(私用)
-protected(继承) 
+protected(保护) 
 final
 static
 const
@@ -444,11 +445,16 @@ $$a = 'b';
 echo $whfbbs;
 ```
 
-### $this 和 –>& 引用 的意思和区别 sadadsa
+### $this 和 –>& 引用 的意思和区别  
 $this即是实例化对象本身,类的伪对象c/c++类似,但是注意不是完全一样的
 &在c里面叫取地址符，但是php里面完全不是，官方原文是：
+
 ```
-在 PHP 中引用意味着用不同的名字访问同一个变量内容。这并不像 C 的指针：例如你不能对他们做指针运算，他们并不是实际的内存地址…… 查看引用不是什么了解更多信息。 替代的是，引用是符号表别名。注意在PHP 中，变量名和变量内容是不一样的， 因此同样的内容可以有不同的名字。最接近的比喻是 Unix 的文件名和文件本身——变量名是目录条目，而变量内容则是文件本身。引用可以被看作是 Unix 文件系统中的硬链接。
+在 PHP 中引用意味着用不同的名字访问同一个变量内容。
+这并不像 C 的指针：例如你不能对他们做指针运算，他们并不是实际的内存地址，查看引用不是什么了解更多信息。 替代的是，引用是符号表别名。
+注意在PHP 中，变量名和变量内容是不一样的， 因此同样的内容可以有不同的名字。
+最接近的比喻是 Unix 的文件名和文件本身——变量名是目录条目，而变量内容则是文件本身。
+引用可以被看作是 Unix 文件系统中的硬链接。
 ```
 仅作为别名理解，足以
 还有比如
@@ -478,10 +484,10 @@ function functionName($param，&$error) {        }
 Warning:  Cannot modify header information - headers already sent in Unknown on line 0，也有可能是由这个引起的
 
 ###  `=`  `==`  `===` 的区别
-`=` 赋值 
-`==` 比较类型必须一致，先转换类型在比较    
-`===` 同时比较类型和数值，都一致才是true
-需要细细理解，因为php是弱语言类型，容易出现一些bug判断
+`=` 赋值   
+`==` 比较类型必须一致，先转换类型在比较     
+`===` 同时比较类型和数值，都一致才是true  
+需要细细理解，因为php是弱语言类型，容易出现一些bug判断  
 
 
 ### 遍历所有目录
@@ -507,8 +513,8 @@ function zx($dir){
 ```
 
 ### instance of的作用, 经常在什么设计模式中使用
-instanceof函数是php5中新添的面向对象的函数。他主要的做用是 检测一个给定的对象是否属于（继承于）某个类（class）、某个类的子类、某个接口（interface）。若是是则返回true。反之返回false;
-一般用半段,单例模式,但是其他的模式也会用到 
+instanceof函数是php5中新添的面向对象的函数。他主要的做用是 检测一个给定的对象是否属于（继承于）某个类（class）、某个类的子类、某个接口（interface）。若是是则返回true。反之返回false;  
+一般用单例模式,但是其他的模式也会用到 
 
 ### 计算几天前，几个月前，固定日子多少时间前
 ```php
@@ -665,27 +671,27 @@ PHP是不支持多线程的，可以使用php的flock加锁函数实现。
 
 ### Mysql 的存储引擎,myisam和innodb的区别
 
-a. MyISAM类型不支持事务处理等高级处理，而InnoDB类型支持.
-b. MyISAM类型的表强调的是性能，其执行数度比InnoDB类型更快.
-c. InnoDB不支持FULLTEXT类型的索引.
-d. InnoDB 中不保存表的具体行数，也就是说，
+a. MyISAM类型不支持事务处理等高级处理，而InnoDB类型支持.  
+b. MyISAM类型的表强调的是性能，其执行数度比InnoDB类型更快.  
+c. InnoDB不支持FULLTEXT类型的索引.  
+d. InnoDB 中不保存表的具体行数，也就是说，  
 执行select count(*) from table时，InnoDB要扫描一遍整个表来计算有多少行，
-但是MyISAM只要简单的读出保存好的行数即可.
-e. 对于AUTO_INCREMENT类型的字段，InnoDB中必须包含只有该字段的索引，但是在MyISAM表中，可以和其他字段一起建立联合索引。
-f. DELETE FROM table时，InnoDB不会重新建立表，而是一行一行的删除。
+但是MyISAM只要简单的读出保存好的行数即可.  
+e. 对于AUTO_INCREMENT类型的字段，InnoDB中必须包含只有该字段的索引，但是在MyISAM表中，可以和其他字段一起建立联合索引。  
+f. DELETE FROM table时，InnoDB不会重新建立表，而是一行一行的删除。  
 g. LOAD TABLE FROM MASTER操作对InnoDB是不起作用的，解决方法是首先把InnoDB表改成MyISAM表，导入数据后再改成InnoDB表，
-但是对于使用的额外的InnoDB特性(例如外键)的表不适用.
+但是对于使用的额外的InnoDB特性(例如外键)的表不适用.  
 h. MyISAM支持表锁，InnoDB支持行锁。
 
 
 ### 对于大流量的网站,您采用什么样的方法来解决各页面访问量统计问题
 
-a. 确认服务器是否能支撑当前访问量。
-b. 优化数据库访问。
-c. 禁止外部访问链接（盗链）, 比如图片盗链。
-d. 控制文件下载。
-e. 使用不同主机分流。
-f. 使用浏览统计软件，了解访问量，有针对性的进行优化。
+a. 确认服务器是否能支撑当前访问量。  
+b. 优化数据库访问。  
+c. 禁止外部访问链接（盗链）, 比如图片盗链。  
+d. 控制文件下载。  
+e. 使用不同主机分流。  
+f. 使用浏览统计软件，了解访问量，有针对性的进行优化。  
 
 ### 判断一个数据是否是一个标准的json数据
 ```php
@@ -693,8 +699,8 @@ function is_json($string) {
             json_decode($string);
             return (json_last_error() == JSON_ERROR_NONE);
         }
-```
 define ('JSON_ERROR_NONE', 0);
+```
 
 |  名字 |  说明 |
 | ------------ | ------------ |
@@ -776,29 +782,30 @@ function _cny_map_unit($list, $units) {
 
 ### PHP支持的数据类型
 
-四种标量类型：
-boolean （布尔型）
-integer （整型）
-float （浮点型, 也称作 double)
-string （字符串）
-两种复合类型：
-array （数组）
-object （对象）
-最后是两种特殊类型：
-resource　（资源）
-NULL　（NULL）
-为了确保代码的易读性，本手册还介绍了一些伪类型：
-mixed
-number
-callback
+四种标量类型：  
+boolean （布尔型）  
+integer （整型）  
+float （浮点型, 也称作 double)  
+string （字符串）  
+两种复合类型：  
+array （数组）  
+object （对象）  
+最后是两种特殊类型：  
+resource　（资源）  
+NULL　（NULL）  
+为了确保代码的易读性，本手册还介绍了一些伪类型：  
+mixed  
+number  
+callback  
 
 
 ### 请说明在php.ini中safe_mode开启之后对于PHP系统函数的影响?
 
-safe_mode是唯一PHP_INI_SYSTEM属性，必须通过php.ini或httpd.conf来设置。要启用safe_mode，只需修改php.ini： safe_mode = On 或者修改httpd.conf，定义目录：
-Options FollowSymLinks php_admin_value safe_mode 1
-重启apache后safe_mode就生效了。启动safe_mode，会对许多PHP函数进行限制，特别是和系统相关的文件打开、命令执行等函数。
-默认情况下，所有操作文件的函数将只能操作与脚本UID相同的文件。
+safe_mode是唯一PHP_INI_SYSTEM属性，必须通过php.ini或httpd.conf来设置。  
+要启用safe_mode，只需修改php.ini： safe_mode = On 或者修改httpd.conf，定义目录：
+Options FollowSymLinks php_admin_value safe_mode 1 重启apache后safe_mode就生效了。  
+启动safe_mode，会对许多PHP函数进行限制，特别是和系统相关的文件打开、命令执行等函数。
+默认情况下，所有操作文件的函数将只能操作与脚本UID相同的文件。  
 注意：如果在linux中启用了safe_mode，那么如果要在一个目录中创建一个目录，比如要在/upload中创建一个20081202，那么/upload目录所有者必须是apache的所有者
 
 
@@ -879,12 +886,12 @@ Options FollowSymLinks php_admin_value safe_mode 1
    SELECT * FROM order WHERE title>="good" and name<"good";
 ```
 
-### 在PHP中，heredoc是一种特殊的字符串，它的结束标志必须?
+### 在PHP中，heredoc是一种特殊的字符串，作用是什么？
 heredoc的语法是用"<<<"加上自己定义成对的标签，在标签范围內的文字视为一个字符串
-定界符   
-   例子:   
+定界符    
+例子:   
 ```php
-   $str = <<<EOT后
+$str = <<<EOT
    my name is Jiang Qihui!
 EOT;
 ```
@@ -893,7 +900,7 @@ EOT;
 ```
 lock tables test write; 
 ```        
-经过测试启用另一个mysql回话都不能读和写test表，表明此答案是正确的(答案很简单，仅供回到，其他里面涉及的东西多的吓人)
+经过测试启用另一个mysql回话都不能读和写test表，表明此答案是正确的(答案很简单，其实里面涉及的东西多的吓人)
 
 ### 面向对象中，self与$this的区别是？
 this是指向当前对象的指针(姑且用C里面的指针来看吧),self是指向当前类的指针,parent是指向父类的指针(作者注，不能看做c的指针，只能看做类似别名的东西)   
@@ -958,8 +965,6 @@ context翻译为上下文其实不是很好，只是翻译理解大概的作用�
 ### php变量和数组大小限制
 php.ini 的memory_limit的大小就是php变量的大小
 
-
-
 ### php数组操作
 ```php
 $people = array("Bill", "Steve", "Mark", "David");
@@ -996,7 +1001,7 @@ newstr 需要替换的字符
 ### PHP.ini中auto_prepend_file与auto_append_file的用法
 使用auto_prepend_file与auto_append_file在所有页面的顶部与底部require文件。  
 php.ini中有两项：  
-auto_prepend_file 在页面顶部加载文件  
+auto_prepend_file 在页面顶部加载文件   
 auto_append_file 在页面底部加载文件  
 使用这种方法可以不需要改动任何页面，当需要修改顶部或底部require文件时，只需要修改auto_prepend_file与auto_append_file的值即可。  
 例如：修改php.ini，修改auto_prepend_file与auto_append_file的值。  
@@ -1030,265 +1035,57 @@ linux
 /usr/local/Comsenz/mysql/bin/mysql -uroot -proot@ tt < /root/22.sql
 ```
 
-
-
-72.php代码优化，因为内容过多目前只引用博客的内容，精简列下几点
-http://www.cnblogs.com/zx-admin/p/4762961.html
-
-用单引号代替双引号来包含字符串，这样做会更快一些。因为PHP会在双引号包围的字符串中搜寻变量，单引号则不会，注意：只有echo能这么做，它是一种可以把多个字符串当作参数的“函数”(译注：PHP手册中说echo是语言结构，不是真正的函数，故把函数加上了双引号)。 
-PS：在单引号中，PHP不会自动搜寻变量、转义字符等，因此效率上快很多。而一般来说字符串是没有变量的，所以使用双引号会导致性能不佳。
-1、如果能将类的方法定义成static，就尽量定义成static，它的速度会提升将近4倍。
-PS：事实上，function、method、static method的速度不会有太大差异。具体可见“PHP函数的实现原理及性能分析【转载】”一文。
-2、row[′id′]的速度是row[′id′]的速度是row[id]的7倍。
-PS：不太懂，貌似差异只有后者会先判断id这个宏是否存在，如果不存在则自动转变为字符串。
-3、echo 比 print 快，并且使用echo的多重参数(译注：指用逗号而不是句点)代替字符串连接，比如echo str1,str1,str2。
-PS：如果使用echo str1.str1.str2 就会需要 PHP 引擎首先把所有的变量连接起来，然后在输出，而echo str1,str1,str2，PHP 引擎就会按照循序输出他们
-4、在执行for循环之前确定最大循环数，不要每循环一次都计算最大值，最好运用foreach代替。
-PS：像count、strlen这样的操作其实是O(1)的，因此不会带来太多消耗，当然避免每次循环都计算是比较好的策略。最好用foreach代替for，这个效率更高，如果考虑到 foreach(arrayasarrayasvar)每次拷贝的消耗，可以使用foreach(array as &array as &var)这样的引用。
-5、注销那些不用的变量尤其是大数组，以便释放内存。
-PS：如果没有记错的话，unset($array)不会立刻释放内存，但随时释放是个好习惯。
-6、尽量避免使用__get，__set，__autoload。
-7、require_once()代价昂贵。
-PS：require_once和include_once需要判重，因此效率上要低，但是5.2版本后效率问题已经基本解决。
-8、include文件时尽量使用绝对路径，因为它避免了PHP去include_path里查找文件的速度，解析操作系统路径所需的时间会更少。
-PS：支持，尽量少用iniset()来设置include_path。
-9、如果你想知道脚本开始执行(译注：即服务器端收到客户端请求)的时刻，使用SERVER[′REQUESTTIME′]要好于time()。PS：SERVER[′REQUESTTIME′]要好于time()。PS：_SERVER['REQUEST_TIME']保存了发起该请求时刻的时间戳，而time()则返回当前时刻的Unix时间戳。
-10、函数代替正则表达式完成相同功能。
-PS：这种函数是指strtok、strstr、strpos、str_replace、substr、explode、implode等等。
-11、str_replace函数比preg_replace函数快，但strtr函数的效率是str_replace函数的四倍。
-PS：字符串操作比正则替换要快。
-12、如果一个字符串替换函数，可接受数组或字符作为参数，并且参数长度不太长，那么可以考虑额外写一段替换代码，使得每次传递参数是一个字符，而不是只写一行代码接受数组作为查询和替换的参数。
-PS：需要考虑到内置函数和用户自定义函数的开销差异，恐怕这种做法得不偿失。
-13、使用选择分支语句(译注：即switch case)好于使用多个if，else if语句。
-PS：php中switch支持数值和字符串变量，比C的switch要好用，建议使用。
-14、用@屏蔽错误消息的做法非常低效，极其低效。
-PS：有什么替代方法吗？没有的话还是不得不用的……
-15、打开apache的mod_deflate模块，可以提高网页的浏览速度。
-16、数据库连接当使用完毕时应关掉，不要用长连接。
-PS：在连接之前，最好设置一下相应的超时机制，例如链接超时、读写超时、等待超时等。
-17、错误消息代价昂贵。
-18、在方法中递增局部变量，速度是最快的。几乎与在函数中调用局部变量的速度相当。
-19、递增一个全局变量要比递增一个局部变量慢2倍。
-20、递增一个对象属性(如：$this->prop++)要比递增一个局部变量慢3倍。
-21、递增一个未预定义的局部变量要比递增一个预定义的局部变量慢9至10倍。
-22、仅定义一个局部变量而没在函数中调用它，同样会减慢速度(其程度相当于递增一个局部变量)。PHP大概会检查看是否存在全局变量。
-23、方法调用看来与类中定义的方法的数量无关，因为我(在测试方法之前和之后都)添加了10个方法，但性能上没有变化。
-24、派生类中的方法运行起来要快于在基类中定义的同样的方法。
-25、调用带有一个参数的空函数，其花费的时间相当于执行7至8次的局部变量递增操作。类似的方法调用所花费的时间接近于15次的局部变量递增操作。
-26、Apache解析一个PHP脚本的时间要比解析一个静态HTML页面慢2至10倍。尽量多用静态HTML页面，少用脚本。
-27、除非脚本可以缓存，否则每次调用时都会重新编译一次。引入一套PHP缓存机制通常可以提升25%至100%的性能，以免除编译开销。
-28、尽量做缓存，可使用memcached。memcached是一款高性能的内存对象缓存系统，可用来加速动态Web应用程序，减轻数据库负载。对运算码 (OP code)的缓存很有用，使得脚本不必为每个请求做重新编译。
-29、当操作字符串并需要检验其长度是否满足某种要求时，你想当然地会使用strlen()函数。此函数执行起来相当快，因为它不做任何计算，只返回在zval 结构(C的内置数据结构，用于存储PHP变量)中存储的已知字符串长度。但是，由于strlen()是函数，多多少少会有些慢，因为函数调用会经过诸多步骤，如字母小写化(译注：指函数名小写化，PHP不区分函数名大小写)、哈希查找，会跟随被调用的函数一起执行。在某些情况下，你可以使用isset() 技巧加速执行你的代码。
-　　(举例如下)
-　　if (strlen(foo) < 5) { echo “Foo is too short”foo) < 5) { echo “Foo is too short”$ }
-　　(与下面的技巧做比较)
-　　if (!isset(foo{5})) { echo “Foo is too short”foo{5})) { echo “Foo is too short”$ }
-　　调用isset()恰巧比strlen()快，因为与后者不同的是，isset()作为一种语言结构，意味着它的执行不需要函数查找和字母小写化。也就是说，实际上在检验字符串长度的顶层代码中你没有花太多开销。
-PS：长见识了。
-30、当执行变量i的递增或递减时，i的递增或递减时，i++会比++i慢一些。这种差异是PHP特有的，并不适用于其他语言，所以请不要修改你的C或Java代码并指望它们能立即变快，没用的。++i慢一些。这种差异是PHP特有的，并不适用于其他语言，所以请不要修改你的C或Java代码并指望它们能立即变快，没用的。++i更快是因为它只需要3条指令(opcodes)，$i++则需要4条指令。后置递增实际上会产生一个临时变量，这个临时变量随后被递增。而前置递增直接在原值上递增。这是最优化处理的一种，正如Zend的PHP优化器所作的那样。牢记这个优化处理不失为一个好主意，因为并不是所有的指令优化器都会做同样的优化处理，并且存在大量没有装配指令优化器的互联网服务提供商(ISPs)和服务器。
-31、并不是事必面向对象(OOP)，面向对象往往开销很大，每个方法和对象调用都会消耗很多内存。
-32、并非要用类实现所有的数据结构，数组也很有用。
-33、不要把方法细分得过多，仔细想想你真正打算重用的是哪些代码?
-34、当你需要时，你总能把代码分解成方法。
-PS：分解成方法要适当，行数少使用频率高的方法尽量用直接写代码，可以减少函数堆栈开销；且方法嵌套不宜过深，否则大大影响PHP的运行效率。
-35、尽量采用大量的PHP内置函数。
-36、如果在代码中存在大量耗时的函数，你可以考虑用C扩展的方式实现它们。
-37、评估检验(profile)你的代码。检验器会告诉你，代码的哪些部分消耗了多少时间。Xdebug调试器包含了检验程序，评估检验总体上可以显示出代码的瓶颈。
-38、mod_zip可作为Apache模块，用来即时压缩你的数据，并可让数据传输量降低80%。
-39、在可以用 file_get_contents替代file、fopen、feof、fgets等系列方法的情况下，尽量用file_get_contents，因为他的效率高得多!但是要注意file_get_contents在打开一个URL文件时候的PHP版本问题;
-PS：这个要记住，尽量使用file_get_contents和file_put_contents，不需要自己判断文件句柄打开是否成功。
-40、尽量的少进行文件操作，虽然PHP的文件操作效率也不低的;
-41、优化Select SQL语句，在可能的情况下尽量少的进行Insert、Update操作(在update上，我被恶批过);
-42、尽可能的使用PHP内部函数(但是我却为了找个PHP里面不存在的函数，浪费了本可以写出一个自定义函数的时间，经验问题啊!);
-PS：内置函数比用户自定义函数效率高了将近一个数量级。
-43、循环内部不要声明变量，尤其是大变量：对象(这好像不只是PHP里面要注意的问题吧?);
-PS：这个必须的，变量过多或者过大时，每次重分配的开销就无法忽略。
-44、多维数组尽量不要循环嵌套赋值;
-45、在可以用PHP内部字符串操作函数的情况下，不要用正则表达式;
-46、foreach效率更高，尽量用foreach代替while和for循环;
-47、用单引号替代双引号引用字符串;
-PS：晕，这个不就是第一条吗？
-48、“用i+=1代替i=i+1。符合c/c++的习惯，效率还高”;
-49、对global变量，应该用完就unset()掉;
-
-
-i++和++i++和++i的区别，这个很多公司问代码优化最后的一个问题，问题是这种写法在php在opcode层面的时候是++i性能更好，但是whocare，实际上，在执行成编译之后0.1之后，性能是一样的，呵呵，因为php是c编写的，只不过是opcode的时候回多出一个临时变量，是php语言自身解析代码的做法和c语言不一样，但是最终是有那么十万分一毫秒的损失，但是但就一个临时变量就是更改代码习惯，想想不觉得蛋疼吗？你一个功能方法使用的临时变量不知道有多少，在或者有人会说代码性能就是这么多个十万分之一累加起来的，其实这种扣细节的人，只不过是压工资的理由而已，实际开发，whofuckingcare你个i++和++$i是怎么样写的，公司只关心你能不能完成某个功能模块，什么时间可以完成，我研究过很多开源cms的代码，实际中发现，完全都不是一回事，这些建议只有少一部分运用到实际开发中，开发更多是为了实现某种特殊目的而是做的，比如我需要实现很复杂的逻辑业务，或者我需要这个模块需要很好的性能，或者我需要做成接口，而这个时候往往和这些代码优化有屁关系
-php的口号就是快，粗，易，面试你的人非要吧写c/c++,或者java的习惯拖进php，也没办法，其实这个时候你完全可以说，你应该是找个java或者c/c++程序员来写php
-
-1. 短代码不等于快的代码
-很多人在写程序时希望将代码写的越简洁越好，但是越短的代码有时候反而需要更长的执行时间。
-2. 在写程序的时候更应该注重程序的扩展性，而不是追求速度。
-3. 在优化你的代码之前，先看看跟数据库有关的部分，因为大多数应用程序的瓶颈在数据库而不是代码。
-4. 微优化得不偿失
-什么叫做微优化？就像前面所说的将正则表达式部分的代码改用字符串函数代替。这样做有以下缺点：
-（1）花费时间较长
-（2）不会根本上解决性能问题
-（3）很有可能会破坏以前的代码从而产生未知的错误
-（4）付出大于回报
-
-还有关于代码结构的优化，也是重构的技巧
-1，功能性代码，重复使用最好做成公用型函数，不一定需要做成完整的类，就是提取公共代码
-2，常用静态常量，建议集中起来作为配置文件，全局使用
-引用官方文档的一句话，很多时候不需要自作聪明的去优化代码，因为编译器会帮你完整这部分工作
-作者注：php和c/c++完全不一样，不要以c/c++的理解去优化代码
-
-
-73. php的内存回收机制
+### php的内存回收机制
 这个根据不用版本不同，5.X和7.X会有写不同
 
+### 支持的协议和封装协议
+file:// — 访问本地文件系统   
+http:// — 访问 HTTP(s) 网址   
+ftp:// — 访问 FTP(s) URLs  
+php:// — 访问各个输入/输出流（I/O streams）  
+zlib:// — 压缩流   
+data:// — 数据（RFC 2397）  
+glob:// — 查找匹配的文件路径模式   
+phar:// — PHP 归档   
+ssh2:// — Secure Shell 2   
+rar:// — RAR   
+ogg:// — 音频流  
+expect:// — 处理交互式的流   
 
+常用的  
+php:// 访问各个输入/输出流    
+比如接受一些二进制的数据流 
 
-74. 支持的协议和封装协议
-file:// — 访问本地文件系统
-http:// — 访问 HTTP(s) 网址
-ftp:// — 访问 FTP(s) URLs
-php:// — 访问各个输入/输出流（I/O streams）
-zlib:// — 压缩流
-data:// — 数据（RFC 2397）
-glob:// — 查找匹配的文件路径模式
-phar:// — PHP 归档
-ssh2:// — Secure Shell 2
-rar:// — RAR
-ogg:// — 音频流
-expect:// — 处理交互式的流
+```php
+$data = urldecode(file_get_contents('php://input'));  
+```
 
-常用的
-php:// 访问各个输入/输出流 
-比如接受一些二进制的数据流 $data = urldecode(file_get_contents('php://input'));
-其实这个用处很大，可以好好研究，特别是各种语言对接API的时候
+其实这个用处很大，可以好好研究，特别是各种语言对接API的时候   
 
-php://input 是个可以访问请求的原始数据的只读流。 POST 请求的情况下，最好使用 php://input 来代替 $HTTP_RAW_POST_DATA，因为它不依赖于特定的 php.ini 指令。 而且，这样的情况下 $HTTP_RAW_POST_DATA 默认没有填充， 比激活 always_populate_raw_post_data 潜在需要更少的内存。 enctype="multipart/form-data" 的时候 php://input 是无效的
-php://output 
-php://output 是一个只写的数据流， 允许你以 print 和 echo 一样的方式 写入到输出缓冲区。
-php://fd 
-php://fd 允许直接访问指定的文件描述符。 例如 php://fd/3 引用了文件描述符 3。
+php://input 是个可以访问请求的原始数据的只读流。 POST 请求的情况下，最好使用 php://input 来代替 $HTTP_RAW_POST_DATA，因为它不依赖于特定的 php.ini 指令。 而且，这样的情况下 $HTTP_RAW_POST_DATA 默认没有填充， 比激活 always_populate_raw_post_data 潜在需要更少的内存。 enctype="multipart/form-data" 的时候 php://input 是无效的   
+php://output   
+php://output 是一个只写的数据流， 允许你以 print 和 echo 一样的方式 写入到输出缓冲区。   
+php://fd    
+php://fd 允许直接访问指定的文件描述符。 例如 php://fd/3 引用了文件描述符 3。   
 
-php://memory 和 php://temp 
-php://memory 和 php://temp 是一个类似文件 包装器的数据流，允许读写临时数据。 两者的唯一区别是 php://memory 总是把数据储存在内存中， 而 php://temp 会在内存量达到预定义的限制后（默认是 2MB）存入临时文件中。 临时文件位置的决定和 sys_get_temp_dir() 的方式一致。
-php://temp 的内存限制可通过添加 /maxmemory:NN 来控制，NN 是以字节为单位、保留在内存的最大数据量，超过则使用临时文件。
+php://memory 和 php://temp   
+php://memory 和 php://temp 是一个类似文件 包装器的数据流，允许读写临时数据。 两者的唯一区别是 php://memory 总是把数据储存在内存中， 而 php://temp 会在内存量达到预定义的限制后（默认是 2MB）存入临时文件中。 临时文件位置的决定和 sys_get_temp_dir() 的方式一致。  
+php://temp 的内存限制可通过添加 /maxmemory:NN 来控制，NN 是以字节为单位、保留在内存的最大数据量，超过则使用临时文件。   
 
-php://filter 
-php://filter 是一种元封装器， 设计用于数据流打开时的筛选过滤应用。 这对于一体式（all-in-one）的文件函数非常有用，类似 readfile()、 file() 和 file_get_contents()， 在数据流内容读取之前没有机会应用其他过滤器。
+php://filter    
+php://filter 是一种元封装器， 设计用于数据流打开时的筛选过滤应用。 这对于一体式（all-in-one）的文件函数非常有用，类似 readfile()、 file() 和 file_get_contents()， 在数据流内容读取之前没有机会应用其他过滤器。   
 
-php://filter 目标使用以下的参数作为它路径的一部分。 复合过滤链能够在一个路径上指定。详细使用这些参数可以参考具体范例。
+php://filter 目标使用以下的参数作为它路径的一部分。 复合过滤链能够在一个路径上指定。详细使用这些参数可以参考具体范例。   
 
-75.获取系统和用户定义的常量，方法，变量
-
+### 获取系统和用户定义的常量，方法，变量
+```php
 get_defined_constants();//获取定义的常量
 get_defined_vars();//获取定义的变量
 get_defined_functions();//获取定义的方法
+```
 
 
-76. php运行模式的比较 cgi fast-cgi  cli web模块模式 多线程
-参考博客地址：http://www.cnblogs.com/zx-admin/p/4082992.html
-http://www.cnblogs.com/zx-admin/p/5564984.html
-
-在说明多线程的题前，需要弄清楚以下几个问题
-1，ts 和 nts的区别
- Thread Safe和NoneThread Safe
-先说windows的，在php官网，在windows区域有在文件下在有
-http://windows.php.net/download#php-7.0
-文件名有很明显区分
-VC14 x86 Non Thread Safe (2016-May-25 23:02:14)
-VC14 x86 Thread Safe (2016-May-25 23:02:14)
-
-VC6与VC9的区别：
-VC6版本是使用Visual Studio 6编译器编译的，如果你的PHP是用Apache来架设的，那你就选择VC6版本。
-VC9版本是使用Visual Studio 2008编译器编译的，如果你的PHP是用IIS来架设的，那你就选择 VC9版本。
-VC9版本是针对IIS服务器的版本，没有对APACHE的支持，而VC6版本对IIS和apache都提供了支持
-
-Windows版的PHP从版本5.2.1开始有Thread Safe和NoneThread Safe之分。
-先从字面意思上理解，Thread Safe是线程安全，执行时会进行线程（Thread）安全检查，以防止有新要求就启动新线程的CGI执行方式而耗尽系统资源。Non Thread Safe是非线程安全，在执行时不进行线程（Thread）安全检查。
-Linux上的PHP同样有NTS和TS版本的区别,默认是NTS版本,configure时加上--enable-maintainer-zts则编译为TS版本.什么时候需要TS版本呢?比如你要使用pthreads这个多线程的PECL扩展时,或者PHP以MOD_PHP嵌入多线程运行下的Apache,比如Apache在Linux上提供的Event MPM就是一个多进程多线程的工作模型,Windows上Apache采用的WinNT MPM也是一个多线程模型,这时都需要TS版本的PHP.
-而如果以PHP-FPM(比如搭配Nginx或者Apache的mod_fastcgi)或者PHP-CGI(比如搭配Apache的mod_fcgid或者Win上的IIS)来运行PHP,则一般都不需要TS线程安全版本的PHP.这个在之前博客也说过
-
-2，运行模式 
-1）CGI（通用网关接口 / Common Gateway Interface）
-2）FastCGI（常驻型CGI / Long-Live CGI）
-3）CLI（命令行运行 / Command Line Interface）
-4）Web模块模式（Apache等Web服务器运行的模式）
-5）ISAPI（Internet Server Application Program Interface）
-备注：在PHP5.3以后，PHP不再有ISAPI模式，安装后也不再有php5isapi.dll这个文件。要在IIS6上使用高版本PHP，必须安装FastCGI 扩展，然后使IIS6支持FastCGI。
-为什么要说运行模式呢？因为在有些扩展并发的时候，有些扩展只能在cli下运行，其实不是
-3，php多线程
- 目前常用的扩展有pcnlt，POSIX ，pthreads，这三个比较多，但是与其说是多线程其实多进程，在并发的时候会巨急消耗内存所以用的时候，请注意，比如pcnlt，
-
-真的多线程只有pthreads，但是本人没有确认过，参看http://zyan.cc/pthreads/，因为我现在的测试环境是nts的，所有测试就必须重新在做一个新环境
-所以来不及测试，后续更新测试结果，还有一个问题就是php-fpm去管理php的内存带来的php并发效果不错，但是php-fpm会有一个坏处就是执行完之后，不会主动把内存
-还给系统而是吧资源依然控制在php-fpm，所以为什么php第一次运行慢，第二次速度就上来了，这个就带来一个问题关于php-fpm分配内存的选择
-dm有三种分配方式dynamic ，static，demand，光这个调优就得一片文章来讲，所以pcnlt在服务器正式环境使用 最好是吧内存弄大一些，而且并发数也不要多
-不然很容易内存消耗过多，导致错误，这里还有一个地方值得注意的是，当php以静态模块在apache下运行的时候内存消耗是怎么样的，会及时还给系统吗？，和php-fpm管理内存对比也是值得注意的，这测试也是有必要去做的
-
-如果实际项目需要使用建议使用 workerman swoole 
-
-1、cgi (Common Gateway Interface)
-          CGI即通用网关接口(Common Gateway Interface)，它是一段程序, 通俗的讲CGI就象是一座桥，把网页和WEB服务器中的执行程序连接起来，它把HTML接收的指令传递给服务器的执行程序，再把服务器执行程序的结果返还给HTML页。CGI 的跨平台性能极佳，几乎可以在任何操作系统上实现。 CGI已经是比较老的模式了，这几年都很少用了。
-          每有一个用户请求，都会先要创建cgi的子进程，然后处理请求，处理完后结束这个子进程，这就是fork-and-execute模式。 当用户请求数量非常多时，会大量挤占系统的资源如内存，CPU时间等，造成效能低下。所以用cgi方式的服务器有多少连接请求就会有多少cgi子进程，子进程反复加载是cgi性能低下的主要原因。
-          如果不想把 PHP 嵌入到服务器端软件（如 Apache）作为一个模块安装的话，可以选择以 CGI 的模式安装。或者把 PHP 用于不同的 CGI 封装以便为代码创建安全的 chroot 和 setuid 环境。这样每个客户机请求一个php文件，Web服务器就调用php.exe（win下是php.exe,linux是php）去解释这个文件，然后再把解释的结果以网页的形式返回给客户机。 这种安装方式通常会把 PHP 的可执行文件安装到 web 服务器的 cgi-bin 目录。CERT 建议书 
-    CA-96.11 建议不要把任何的解释器放到 cgi-bin 目录。
-         这种方式的好处是把web server和具体的程序处理独立开来，结构清晰，可控性强，同时缺点就是如果在高访问需求的情况下，cgi的进程fork就会成为很大的服务器负担，想 象一下数百个并发请求导致服务器fork出数百个进程就明白了。这也是为什么cgi一直背负性能低下，高资源消耗的恶名的原因。
-    CGI模式安装：
-         CGI已经是比较老的模式了，这几年都很少用了,所以我们只是为了测试。
-         安装CGI模式需要注释掉
-         LoadModule php5_module modules/libphp5.so 这行。如果不注释这行会一直走到handler模式。也就是模块模式。
-         然后在httpd.conf增加action：
-         Action application/x-httpd-php /cgi-bin/
-         如果在/cgi-bin/目录找不到php-cgi.可自行从php的bin里面cp一个。
-         然后重启apache,再打开测试页面发现Server API变成：CGI/FastCGI。说明成功切换为cgi模式。
-    问题：
-    1)  如果cgi程序放在/usr/local/httpd/cgi-bin/里无法执行，遇到403或500错误的话
-    打开apache错误日志 有如下提示： Permission denied: exec of
-    可以检查cgi程序的属性，按Linux contexts文件 里定义的，/usr/local/httpd/cgi-bin/里必须是httpd_sys_script_exec_t 属性。  通过ls -Z查看，如果不是则通过如下命令更改：     chcon -t httpd_sys_script_exec_t /var/www/cgi-bin/*.cgi     如果是虚拟主机里的cgi，则参考问题2使之能正常使用普通的功能后，再通过chcon设置cgi文件的context为        
-
-    httpd_sys_script_exec_t即可。chcon -R -t httpd_sys_script_exec_t cgi-bin/
-    2) apache错误提示：.... malformed header from script. Bad header=
-    根据提示说明有header有问题，查看文件输出的第一句话是什么，应该类似于如下     
-    Content-type: text/plain; charset=iso-8859-1\n\n     
-    或者Content-type:text/html\n\n   
-    注意：声明好Content-type后要输出两个空行。
-    3）apache错误提示： Exec format error
-    脚本解释器设置错误。脚本第一行应该以'#!解释器路径'的形式, 填写脚本解释器的路径，如果是PERL程序，常见的路径为:     #!/usr/bin/perl 或 #!/usr/local/bin/perl           如果是PHP程序，不需要填写解释器路径，系统会自动找到PHP。
-2、fast-cgi模式
-            fast-cgi 是cgi的升级版本，FastCGI 像是一个常驻 (long-live) 型的 CGI，它可以一直执行着，只要激活后，不会每次都要花费时间去 fork 一次 (这是 CGI 最为人诟病的 fork-and-execute 模式)。
-    FastCGI的工作原理是：
-    (1)、Web Server启动时载入FastCGI进程管理器【PHP的FastCGI进程管理器是PHP-FPM(php-FastCGI Process Manager)】（IIS ISAPI或Apache Module);
-    (2)、FastCGI进程管理器自身初始化，启动多个CGI解释器进程 (在任务管理器中可见多个php-cgi.exe)并等待来自Web Server的连接。
-    (3)、当客户端请求到达Web Server时，FastCGI进程管理器选择并连接到一个CGI解释器。Web server将CGI环境变量和标准输入发送到FastCGI子进程php-cgi。
-    (4)、FastCGI子进程完成处理后将标准输出和错误信息从同一连接返回Web Server。当FastCGI子进程关闭连接时，请求便告处理完成。FastCGI子进程接着等待并处理来自FastCGI进程管理器（运行在 WebServer中）的下一个连接。在正常的CGI模式中，php-cgi.exe在此便退出了。
-    在CGI模式中，你可以想象 CGI通常有多慢。每一个Web请求PHP都必须重新解析php.ini、重新载入全部dll扩展并重初始化全部数据结构。使用FastCGI，所有这些都只在进程启动时发生一次。一个额外的好处是，持续数据库连接(Persistent database connection)可以工作。
-    Fastcgi的优点：
-    1）从稳定性上看, fastcgi是以独立的进程池运行来cgi,单独一个进程死掉,系统可以很轻易的丢弃,然后重新分 配新的进程来运行逻辑.
-    2）从安全性上看,Fastcgi支持分布式运算. fastcgi和宿主的server完全独立, fastcgi怎么down也不会把server搞垮.
-    3）从性能上看, fastcgi把动态逻辑的处理从server中分离出来, 大负荷的IO处理还是留给宿主server, 这样宿主server可以一心一意作IO,对于一个普通的动态网页来说, 逻辑处理可能只有一小部分, 大量的图片等静态 
-    FastCGI缺点：说完了好处，也来说说缺点。从我的实际使用来看，用FastCGI模式更适合生产环境的服务器。但对于开发用机器来说就不太合适。因为当使用 Zend Studio调试程序时，由于 FastCGI会认为 PHP进程超时，从而在页面返回 500错误。这一点让人非常恼火，所以我在开发机器上还是换回了 ISAPI模式。
-
-3、cli模式
-    cli是php的命令行运行模式，大家经常会使用它，但是可能并没有注意到（例如：我们在linux下经常使用 "php -m"查找PHP安装了那些扩展就是PHP命令行运行模式；有兴趣的同学可以输入php -h去深入研究该运行模式）
-
-4、模块模式
-           模块模式是以mod_php5模块的形式集成，此时mod_php5模块的作用是接收Apache传递过来的PHP文件请求，并处理这些请求，然后将处理后的结果返回给Apache。如果我们在Apache启动前在其配置文件中配置好了PHP模块（mod_php5）， PHP模块通过注册apache2的ap_hook_post_config挂钩，在Apache启动的时候启动此模块以接受PHP文件的请求。
-        除了这种启动时的加载方式，Apache的模块可以在运行的时候动态装载，这意味着对服务器可以进行功能扩展而不需要重新对源代码进行编译，甚至根本不需要停止服务器。我们所需要做的仅仅是给服务器发送信号HUP或者AP_SIG_GRACEFUL通知服务器重新载入模块。但是在动态加载之前，我们需要将模块编译成为动态链接库。此时的动态加载就是加载动态链接库。 Apache中对动态链接库的处理是通过模块mod_so来完成的，因此mod_so模块不能被动态加载，它只能被静态编译进Apache的核心。这意味着它是随着Apache一起启动的。
-    Apache是如何加载模块的呢？我们以前面提到的mod_php5模块为例。首先我们需要在Apache的配置文件httpd.conf中添加一行：
-    该运行模式是我们以前在windows环境下使用apache服务器经常使用的，而在模块化(DLL)中，PHP是与Web服务器一起启动并运行的。（是apache在CGI的基础上进行的一种扩展，加快PHP的运行效率）
-        LoadModule php5_module modules/mod_php5.so  
-    这里我们使用了LoadModule命令，该命令的第一个参数是模块的名称，名称可以在模块实现的源码中找到。第二个选项是该模块所处的路径。如果需要在服务器运行时加载模块，可以通过发送信号HUP或者AP_SIG_GRACEFUL给服务器，一旦接受到该信号，Apache将重新装载模块，而不需要重新启动服务器。
-5、php 在nginx 中运行模式(nginx+PHP-FPM )
-    使用FastCGI方式现在常见的有两种stack：ligthttpd+spawn-fcgi;另外一种是nginx+PHP-FPM(也可以用spawn-fcgi)。
-    A、如上面所说该两种结构都采用FastCGI对PHP支持，因此HTTPServer完全解放出来，可以更好地进行响应和并发处理。因此lighttpd和nginx都有small, but powerful和efficient的美誉。
-    B、该两者还可以分出一个好坏来，spawn-fcgi由于是lighttpd的一部分，因此安装了lighttpd一般就会使用spawn-fcgi对php支持，但是目前有用户说ligttpd的spwan-fcgi在高并发访问的时候，会出现上面说的内存泄漏甚至自动重启fastcgi。即：PHP脚本处理器当机，这个时候如果用户访问的话，可能就会出现白页(即PHP不能被解析或者出错)。
-    另一个：首先nginx不像lighttpd本身含带了fastcgi(spawn-fcgi)，因此它完全是轻量级的，必须借助第三方的FastCGI处理器才可以对PHP进行解析，因此其实这样看来nginx是非常灵活的，它可以和任何第三方提供解析的处理器实现连接从而实现对PHP的解析(在nginx.conf中很容易设置)。nginx可以使用spwan-fcgi(需要一同安装lighttpd，但是需要为nginx避开端口，一些较早的blog有这方面安装的教程)，但是由于spawn-fcgi具有上面所述的用户逐渐发现的缺陷，现在慢慢减少使用nginx+spawn-fcgi组合了。
-    C、由于spawn-fcgi的缺陷，现在出现了新的第三方(目前还是，听说正在努力不久将来加入到PHP core中)的PHP的FastCGI处理器，叫做PHP-FPM(具体可以google)。它和spawn-fcgi比较起来有如下优点：
-    由于它是作为PHP的patch补丁来开发的，安装的时候需要和php源码一起编译，也就是说编译到php core中了，因此在性能方面要优秀一些；
-    同时它在处理高并发方面也优于spawn-fcgi，至少不会自动重启fastcgi处理器。具体采用的算法和设计可以google了解。
-    因此，如上所说由于nginx的轻量和灵活性，因此目前性能优越，越来越多人逐渐使用这个组合：nginx+PHP/PHP-FPM
-总结：
-    目前在HTTPServer这块基本可以看到有三种stack比较流行：
-    （1）Apache+mod_php5
-    （2）lighttp+spawn-fcgi
-    （3）nginx+PHP-FPM
-    三者后两者性能可能稍优，但是Apache由于有丰富的模块和功能，目前来说仍旧是老大。有人测试nginx+PHP-FPM在高并发情况下可能会达到Apache+mod_php5的5~10倍，现在nginx+PHP-FPM使用的人越来越多。
-
-77. 隐藏 PHP
+###  隐藏 PHP后缀
 统弱点的难度。在 php.ini 文件里设置 expose_php = off ，可以减少他们能获得的有用信息。
 一些简单的方法可以帮助隐藏 PHP，这样做可以提高攻击者发现系另一个策略就是让 web 服务器用 PHP 解析不同扩展名。无论是通过 .htaccess 文件还是 Apache 的配置文件，都可以设置能误导攻击者的文件扩展名：
 AddType application/x-httpd-php .asp .py .pl
