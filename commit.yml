@@ -2,40 +2,28 @@
 branches: {
   }
 fileChange:
-  /SUMMARY.md:
-    newFile: !uuid 'f35e2a833c0461ce139aaba3ca0b51993118067e'
-    oldFile: !uuid '005bd3e5c4abfea5ca5a48a495270fb2a9a60d41'
+  /book.json:
+    newFile: !uuid 'e7cd507e0ce746579fb91989e8ae0ef11b051440'
+    oldFile: !uuid '18776fa1ab5e056f5f2ba38a275ea6c1c06f8e68'
   /chapter_1:
-    newFile: !uuid '26e926049d34946a7dd079205f14cce121164785'
-    oldFile: !uuid 'dfb7d06e244520fd997184ba62515005b466f3b5'
+    newFile: !uuid '4cedf6cb8a65fcb4b644f3bad866683b99d6830e'
+    oldFile: !uuid '26e926049d34946a7dd079205f14cce121164785'
   /chapter_1/base.md:
-    newFile: !uuid '16dab21474eee89ce4bb8f313652ad1130f4dcb0'
-    oldFile: !uuid '5ac9904f13d0f2bb7bf7f2690dda0fed10d55830'
+    newFile: !uuid 'aac3417f82575799a84a8a20b01effbf0753c5a2'
+    oldFile: !uuid '16dab21474eee89ce4bb8f313652ad1130f4dcb0'
   /chapter_1/code_optimization.md:
-    newFile: !uuid '2e64b6e9fd2ddfd24060f3f2d20dfb7b0d69ed38'
-    oldFile: null
+    newFile: !uuid '2d48bf7a605fdf215c7c3985e57c71fed4117895'
+    oldFile: !uuid '2e64b6e9fd2ddfd24060f3f2d20dfb7b0d69ed38'
   /chapter_1/fpm.md:
-    newFile: !uuid 'cf58a00e3ecd54a14589e5954b8ea63b53ece515'
-    oldFile: null
-  /chapter_1/generator.md:
-    newFile: !uuid 'af38675dc6f01550250b16fd9a123f11bb097d73'
-    oldFile: null
-  /chapter_1/operating_mode.md:
-    newFile: !uuid '84ee38382dffd12b6154011da41cdd3ee397388e'
-    oldFile: null
-  /images:
-    newFile: !uuid '985a5dd1f0f681815b6aa0f139d262f7b3226041'
-    oldFile: !uuid 'b80c134073bff8380acf6f3a5e2a2f3d40bf76ea'
-  /images/chapter_1:
-    newFile: !uuid 'fe046d5ef4574689904e164d4ce1340b361916d6'
-    oldFile: !uuid '52334b525d56d24c3a3c09220819da04374150b0'
-  /images/chapter_1/1.png:
-    newFile: !uuid '55982cc31103d86d051d4a174a0d505c7b2132ba'
-    oldFile: null
-  /images/chapter_1/laravel1.png:
-    newFile: null
-    oldFile: !uuid '244779a9de13356245e6a1b7fb494a3e2ba8b4b0'
-gitCommitId: !uuid 'f53a611f48c1e56a9fe5c52e2b1fca41afa9c15d'
+    newFile: !uuid 'a1deacdbe5ce207cff3e216499f4de17a11c4298'
+    oldFile: !uuid 'cf58a00e3ecd54a14589e5954b8ea63b53ece515'
+  /chapter_2:
+    newFile: !uuid '7fa0d4837b2f2acd7090da15f93f54464d4a8f03'
+    oldFile: !uuid 'bdbb9267e6f3537fef8627c462c193c1b6fe1109'
+  /chapter_2/base.md:
+    newFile: !uuid '6359329c41a21eb55e55a6a9aa7d57c954e7df52'
+    oldFile: !uuid '2bc959131e7906285bd27a5c0b69ae8011c29cb1'
+gitCommitId: !uuid 'e32b285b66828485127abc2443c993868f92c227'
 renames: {
   }
-revisionId: 9
+revisionId: 10
