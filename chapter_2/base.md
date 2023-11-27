@@ -6,9 +6,9 @@
 |MRG_MYISAM	|YES	|相同MyISAM表的集合	|NO	|NO	|NO|
 |CSV	|YES	|CSV存储引擎	|NO	|NO	|NO|
 |FEDERATED	|NO	|联合MySQL存储引擎	|null	|	null|null|
-|PERFORMANCE_SCHEMA	|YES	|Performance Schema	|NO	|NO|	|NO|
+|PERFORMANCE_SCHEMA	|YES	|Performance Schema	|NO	|NO|NO|
 |MyISAM	|YES	|MyISAM 存储引擎	|NO	|NO	|NO|
-|InnoDB	|DEFAULT	|支持事务、行级锁定和外键|	|YES	|YES	|YES|
+|InnoDB	|DEFAULT	|支持事务、行级锁定和外键|	YES	|YES	|YES|
 |BLACKHOLE	|YES	|/dev/null 存储引擎（写入的任何内容都会消失）	|NO	|NO	|NO|
 |ARCHIVE	|YES	|存档存储引擎|NO	|NO	|NO|
 
