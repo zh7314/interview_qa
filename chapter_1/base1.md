@@ -338,7 +338,9 @@ d、Get 方式提交数据，会带来安全问题，比如一个登陆页面，
 
 在B/S应用程序中，前台与后台的数据交互，都是通过HTML中Form表单完成的。Form提供了两种数据传输的方式——get和post。虽然它们都是数据的提交方式，但是在实际传输时确有很大的不同，并且可能会对数据产生严重的影响。虽然为了方便的得到变量值，Web容器已经屏蔽了二者的一些差异，但是了解二者的差异在以后的编程也会很有帮助的。
 
-Form中的get和post方法，在数据传输过程中分别对应了HTTP协议中的GET和POST方法。二者主要区别如下：
+Form中的get和post方法，在数据传输过程中分别对应了HTTP协议中的GET和POST方法。   
+
+二者主要区别如下：  
 
 a、Get是用来从服务器上获得数据，而Post是用来向服务器上传递数据。
 b、Get将表单中数据的按照variable=value的形式，添加到action所指向的URL后面，并且两者使用”?”连接，而各个变量之间使用”&”连接；Post是将表单中的数据放在form的数据体中，按照变量和值相对应的方式，传递到action所指向URL。
@@ -491,6 +493,7 @@ Warning:  Cannot modify header information - headers already sent in Unknown on 
 
 
 ### 遍历所有目录
+建议使用SPL的库来实现
 ```php
 function zx($dir){
     if(is_dir($dir)){
@@ -952,11 +955,6 @@ PHP引号还有一个用处就是，有的时候需要用php生成文本文件�
 在JavaScript中 单引号 和双引号没有区别，只要成对使用就行。   
 我在JavaScript 中使用单引号大多是因为 Javascript 和 HTML 打交道比较多，输出 HTML 片段的时候不需要转义 HTML 中属性的引号。    
 
-### nginx使用哪种网络协议? 
-nginx是应用层 我觉得从下往上的话 传输层用的是tcp/ip 应用层用的是http 
-fastcgi负责调度进程
-
-
 ### 用最少代码写一个求3值最大值的函数
 ```php
 Function max($a ,$b ,$c){
@@ -966,7 +964,8 @@ Function max($a ,$b ,$c){
 
 ### ip怎么存数据库比较好
 保存成整型
-ip2long    long2ip
+ip2long    long2ip   
+存字符串 char 定长更好，检索的时候还能更直观
 
 ### 类型运算符，判断一个变量是否属于某个类
 ```php
@@ -1038,124 +1037,444 @@ $a的值
 |  php -i | PHP信息  |
 
 
-
 ### php支持 global $data = array(1,2,3);这样的语法吗？如果支持它怎样执行？如果不支持，任何实现这样的语法？
 不支持这种使用,要先申明的，后赋值
 ```php
 global $data ;
 $data = array(1,2,3);
-
+//获取数据
 $GLOBALS["data"] = array(1,2,3);
 ```
 
-###  一个php文件的解释过程是? 一般加速php有哪些? 提高php整体性能会用到哪些技术?
+### 查看变量引用计数器
+```php
+$var1 = 'Hello World';
+$var2 = '';
 
-### 有A,B两个模板文件，请实现一种机制，加载B模板时能让B继承内容A
+$var2 =&$var1;
+
+debug_zval_dump($var1);
+debug_zval_dump($var2);
+```
+
+### 深复制浅复制问题
+```php
+class zx{
+    public  $r ='44444444<br>';
+    public function __construct() {
+    }
+    public function ccccc() {
+        echo $this->r;
+    }
+}
+
+$rr = new zx();
+//$ee = $rr;      1
+//$ee =&$rr;      2
+$ee = clone $rr;  //3
+
+$ee->r ='33333<br>';
+
+$ee->ccccc();
+$rr->ccccc();
+```
+1和2的运行结果是  33333<br>33333<br>
+3的结果是33333<br>44444444<br>
+只有在使用clone的时候才是真的裂变2个内存空间，不然都是使用的同一段内存
 
 
-### 如何解决或者降低缓存服务的单点故障导致数据库的流量井喷。
+### php 5.6，7.0静态方法调用和new调用方法性能差距
+详细参考：https://www.cnblogs.com/zx-admin/p/9228142.html   
+```php
 
+class staticTest {
+    public function test() {
+        $i = 0;
+        $i++;
+    }
+    public static function testStatic() {
+        $i = 0;
+        $i++;
+    }
+}
 
-### 美图App上有上亿用户使用，为了深刻挖掘用户需求，需要设计一个日志手机系统，用于手机用户日常使用情况，请用知道的只是设计一套这样的日志手机系统。
-假设，用户每次操作，点击美图App都将发起请求。   
-请给出系统架构设计图，数据库存储方式，需要的机器量，以及能承载的QPS，尽可能详细的描述此系统的难点，解决方案。
+//echo memory_get_usage() . "<br>";
+$start1 = microtime(true);
+for ($i = 0; $i < 10000000; $i++) {
+    $test = new staticTest();
+    $test->test();
+}
+echo (microtime(true) - $start1) . "<br>";
+//echo memory_get_usage() . "<br>";
+$start2 = microtime(true);
+for ($i = 0; $i < 10000000; $i++) {
+    staticTest::testStatic();
+}
+echo microtime(true) - $start2 . "<br>";
+//echo memory_get_usage();
+
+php5.6
+第一次
+2.5889999866486
+1.6800000667572
+第二次
+2.6199998855591
+1.6879999637604
+
+php7.0 
+第一次
+1.2450001239777
+0.45600008964539
+第二次
+1.2539999485016
+0.45499992370605
+
+php7.1
+第一次
+1.0169999599457
+0.43400001525879
+第二次
+1.0220000743866
+0.38700008392334
+
+php7.2
+第一次
+0.94099998474121
+0.38700008392334
+第二次
+0.97200012207031
+0.38899993896484
+第三次
+0.95099997520447
+0.38699984550476
+
+在php7以后，性能差距也不算大了，但是还是静态调用好
+```
+
+### try catch finally性能怎么样
+环境windows10 php8，没开jit 和opcache   
+```php
+$start = microtime(true);
+
+for ($i = 0; $i < 50000; $i++) {
+    echo 'exception1';
+}
+
+echo '<br>' . __LINE__ . "行，执行的时间为" . (microtime(true) - $start) . " seconds<br>";
+/*
+ * 9行，执行的时间为0.0081369876861572 seconds
+ * 9行，执行的时间为0.015490055084229 seconds
+ * 9行，执行的时间为0.016555070877075 seconds
+ * 9行，执行的时间为0.01918888092041 seconds
+ */
+
+for ($i = 0; $i < 50000; $i++) {
+    try {
+        throw new Exception("exception2");
+    } catch (Exception $e) {
+        echo $e->getMessage();
+    }
+}
+
+echo '<br>' . __LINE__ . "行，执行的时间为" . (microtime(true) - $start) . " seconds<br>";
+/*
+ * 26行，执行的时间为0.044734001159668 seconds
+ * 26行，执行的时间为0.051358938217163 seconds
+ * 26行，执行的时间为0.04113507270813 seconds
+ * 26行，执行的时间为0.049375057220459 seconds
+ * 26行，执行的时间为0.038452863693237 seconds
+ */
+for ($i = 0; $i < 50000; $i++) {
+    try {
+        throw new Exception("exception2");
+    } catch (Exception $e) {
+//        echo $e->getMessage();
+    }
+}
+echo '<br>' . __LINE__ . "行，执行的时间为" . (microtime(true) - $start) . " seconds<br>";
+/*
+ * 44行，执行的时间为0.019383192062378 seconds
+ * 44行，执行的时间为0.01354193687439 seconds
+ * 44行，执行的时间为0.018233060836792 seconds
+ * 44行，执行的时间为0.021934032440186 seconds
+ * 44行，执行的时间为0.016831874847412 seconds
+ */
+
+for ($i = 0; $i < 50000; $i++) {
+    try {
+        echo 'exception3';
+    } catch (Exception $e) {
+        echo $e->getMessage();
+    }
+}
+echo '<br>' . __LINE__ . "行，执行的时间为" . (microtime(true) - $start) . " seconds<br>";
+/*
+ * 62行，执行的时间为0.023373126983643 seconds
+ * 62行，执行的时间为0.014019012451172 seconds
+ * 62行，执行的时间为0.019998073577881 seconds
+ * 62行，执行的时间为0.012282848358154 seconds
+ * 62行，执行的时间为0.021692991256714 seconds
+ */
+for ($i = 0; $i < 50000; $i++) {
+    try {
+        throw new Exception("exception2");
+    } catch (Exception $e) {
+        echo $e->getMessage();
+    } finally {
+        echo "exception5";
+    }
+}
+echo '<br>' . __LINE__ . "行，执行的时间为" . (microtime(true) - $start) . " seconds<br>";
+/*
+ * 82行，执行的时间为0.05253005027771 seconds
+ * 82行，执行的时间为0.056346893310547 seconds
+ * 82行，执行的时间为0.048244953155518 seconds
+ * 82行，执行的时间为0.062366962432861 seconds
+ * 82行，执行的时间为0.067360877990723 seconds
+ */
+```
+结论：
+执行五万次，使用try catch的性能确实不如直接输出，时间消耗是直接输出的大概2倍到2.5倍，但是注意是连续执行五万次，单次执行基本毫无性能损耗，如果你追求极致高性能，可以尝试自己在异常发生前自己返回   
+
+不使用try catch，但是普通项目直接使用是完全没问题的   
+
+但是finally 会比 try catch额外在多消耗一点性能
+
+### crontab和php脚本不一致导致权限问题
+```shell
+SHELL=/bin/bash
+PATH=/sbin:/bin:/usr/sbin:/usr/bin
+MAILTO=root
+HOME=/
+
+# For details see man 4 crontabs
+
+# Example of job definition:
+# .---------------- minute (0 - 59)
+# |  .------------- hour (0 - 23)
+# |  |  .---------- day of month (1 - 31)
+# |  |  |  .------- month (1 - 12) OR jan,feb,mar,apr ...
+# |  |  |  |  .---- day of week (0 - 6) (Sunday=0 or 7) OR sun,mon,tue,wed,thu,fri,sat
+# |  |  |  |  |
+# *  *  *  *  * user-name command to be executed
+
+执行计划任务容易遇到的问题，比如用户权限不够，执行脚本的用户权限，和执行业务逻辑的权限不一致，导致文件不可读写等等请一定要弄清楚之后再弄，不让无穷无尽的麻烦
+
+例如添加一个新的或编辑已有的，使用：
+crontab -e
+注意，这里是这样设置是你当前的登陆用户设置的，如果是你root，设置就是root用户跑这个计划任务，注意！
+如果你需要指定用户
+crontab -e -u 用户名
+
+比如你要给你的php用户www或者nobody  名字是举例，通常这些用户都是nologin的不能登陆系统的用户
+其他选项
+
+-e：编辑该用户的计时器设置；
+-l：列出该用户的计时器设置；
+-r：删除该用户的计时器设置；
+-u <用户名称>：指定要设定计时器的用户名称。
+```
+执行时间的规则
+```
+minute   hour   day   month   week   command     顺序：分 时 日 月 周
+其中：
+
+minute： 表示分钟，可以是从0到59之间的任何整数。
+hour：表示小时，可以是从0到23之间的任何整数。
+day：表示日期，可以是从1到31之间的任何整数。
+month：表示月份，可以是从1到12之间的任何整数。
+week：表示星期几，可以是从0到7之间的任何整数，这里的0或7代表星期日。
+command：要执行的命令，可以是系统命令，也可以是自己编写的脚本文件。
+在以上各个字段中，还可以使用以下特殊字符：
+
+星号（*）：代表所有可能的值，例如month字段如果是星号，则表示在满足其它字段的制约条件后每月都执行该命令操作。
+逗号（,）：可以用逗号隔开的值指定一个列表范围，例如，“1,2,5,7,8,9”
+中杠（-）：可以用整数之间的中杠表示一个整数范围，例如“2-6”表示“2,3,4,5,6”
+正斜线（/）：可以用正斜线指定时间的间隔频率，例如“0-23/2”表示每两小时执行一次。同时正斜线可以和星号一起使用，例如*/10，如果用在minute字段，表示每十分钟执行一次
+```
+laravel的计划任务脚本添加
+```
+SHELL=/bin/bash
+PATH=/sbin:/bin:/usr/sbin:/usr/bin
+MAILTO=root
+HOME=/
+
+* * * * * /usr/bin/php /usr/local/nginx/html/artisan schedule:run >> /dev/null 2>&1
+
+如果你是用当前用户root添加的时候，在使用log日志函数的时候就会出现root修改了storage下面logs日志的权限，导致日志文件不可写，所以蛋疼了
+
+正确的做法是
+crontab -e -u www
+```
 
 ###  接口和抽象类的区别
+1.接口是通过 interface 关键字来定义的, 抽象类是通过abstract关键字来定义的。  
+2.对接口的使用方式是通过关键字implements来实现的，而对于抽象类的操作是使用类继承的关键字extends实现的，使用时要特别注意。   
+3.接口没有成员属性，抽象类有成员属性,但是可以声明类常量，抽象类可以写普通方法,抽象方法和接口一样不能有方法体，只能有方法名,接口方法只能是public function定义而且不能有方法体。   
+4.接口没有构造函数，抽象类可以有构造函数   
+5.接口中的方法都是public类型，而抽象类中的方法可以使用private、protected或public来修饰。   
+6.一个类可以同时实现多个接口，但是只能实现一个抽象类。   
 
-###  web开发方面会遇到哪些缓存? 分别如何优化?
+### 封装、继承和多态
+封装的概念
 
+广义的封装：类和函数的定义过程本身就是封装的体现，封装，可以理解成打包，然后隐藏对象的属性和实现细节，仅对外访问接口
 
-###  给你256M的内存,对10G的文件进行排序(文件每行1个数字),如何实现？
-对10G的文件进行查找如何实现？
-统计10G文件每个关键字出现的次数如何实现？
+狭义的封装：类中一些不希望被外界直接访问的属性和特征，不对外公开，隐藏细节。
 
+封装其实就是属性私有化。封装的好处：可以提高数据的安全性
 
-###  假如有1亿用户的访问量,你的服务器架构是怎样的? 用户信息的存储方案如何设计?（粗大上的问题）
+继承   
 
-###  如果你是技术组长,所带团队任务进度无法完成你该如何解决?
-如果在进度排满的前提下插入任务,你该如何保证总进度不延期?
-如果有的工程师今天预定任务没有完成,你该如何解决?
+子类可以继承父类的所有成员变量和成员方法，包括构造方法。当子类被创建时， PHP 会先在子类中查找构造方法。如果子类中有自己的构造方法，则PHP会先调用子类中的方法。如果子类中没有自己的构造方法，则 PHP会调用父类中的构造方法，这就是继承。  
 
-###  从你的经验方面谈一下如何构建高性能web站点? 需要哪些环节? 步骤? 每个步骤需要注意什么如何优化等?
+继承(Inheritance)是OOP 中最为重要的特性与概念。父类拥有其子类的公共属性和方法。子类除了拥有父类具有的公共属性和方法外，还拥有自己独有的属性和方法。  
 
-###  简述基于角色的访问控制（RBAC）原理
+PHP 使用关键字 extends 来确认子类和父类，实现子类对父类的继承
 
-###  如何处理多服务器共享session?
-
-###  一个10G的表,你用php程序统计某个字段出现的次数,思路是?
-
-###  会告诉你一个nginx日志例子,用你认为最佳的编程语言统计一下http响应时间超过1秒的前10个url?
-
-###  给你一个mysql配置文件,用你认为最佳的编程语言解析该文件?
-
-###  给你两个路径a和b,写一个算法或思路计算a和b差距几层并显示a和b的交集?
-
-###  给你一个url,在nginx配置一下rewrite指定到某个具体路径?
-
-###  php在2011年底出现hash碰撞,hash碰撞原理为? 如何进行修复?（古老的问题）
-
-###  web不安全因素有哪些? 分别如何防范? 
-
-###  假如两个单链表相交,写一个最优算法计算交点位置,说思路也可以?
-
-### 如何提高缓存命中率? 如何对缓存进行颗粒化?
-
-###  假设每天有百万级用户记录（包含用户名，登录时间等字段）流水，为了能快速检索出某个用户的最近登录时间，如何设计DB表用于储存用户，不用实际设计，写出思路即可。
-
-
-###  你有八个球，其中一个球的质量比其他的质量稍重一点，但是外观都一样，你有一架天平用来比较这些球的重量，如果只称两次，如何找出质量重的那个球？
-
-###  1元钱一瓶汽水，喝完后两个空瓶换一瓶汽水，问，你有30元，最多可以喝到几瓶汽水？
-
-###  用php实现一个双向队列
-
-###  curl中如何伪造浏览器信息及登录cookies信息？
-
-###  简述UCenter的单点登录机制 所谓单点登录，无非就是几个站点共用一个用户中心，实现同步登陆，同步退出。
-
-其实最终还是用户去登录，只是采用了ajax （javascript利用src异步跨域调用）用户不会发现。 而且利用了p3p头实现了，不同域名，单点登录(ucenter用的cookie) 
-缺点就是采用ajax 客服端请求 ，如果有10个以上应用，登录速度就慢下来了
-
-
-###  http 三次握手
-
-第一次握手：主机A发送位码为syn＝1,随机产生seq number=1234567的数据包到服务器，主机B由SYN=1知道，A要求建立联机；
-第二次握手：主机B收到请求后要确认联机信息，向A发送ack number=(主机A的seq+1),syn=1,ack=1,随机产生seq=7654321的包
-第三次握手：主机A收到后检查ack number是否正确，即第一次发送的seq number+1,以及位码ack是否为1，若正确，主机A会再发送ack number=(主机B的seq+1),ack=1，主机B收到后确认seq值与ack=1则连接建立成功。
-完成三次握手，主机A与主机B开始传送数据
-
-
-
-###  有一个论坛 
-threads表记录主题以及标题等信息 
-posts表记录主题内容以及回复内容等信息 
-threads 表主键为 tid 
-posts 表主键为 pid, 所属主题标记为tid 
-通过tid将threads和posts 一对多关联起来 
-现在数据量posts表达到了1亿, threads表2000万, 大约一个主题有5篇回复 
-请你设计一下分表, 将posts表和threads表进行mysql分表
-
-### 类静态方法和实例化类方法比较及优缺点
-
-
-### 对于大流量的网站,您采用什么样的方法来解决各页面访问量统计问题
-
-a. 确认服务器是否能支撑当前访问量。  
-b. 优化数据库访问。  
-c. 禁止外部访问链接（盗链）, 比如图片盗链。  
-d. 控制文件下载。  
-e. 使用不同主机分流。  
-f. 使用浏览统计软件，了解访问量，有针对性的进行优化。  
-
-
-### php的内存回收机制
-这个根据不用版本不同，5.X和7.X会有写不同
-
-
-### 设计一个缓存系统。写出思路。画出图。考虑命中，生存期等多种要素
+多态  
+多态性是指同一操作作用于不同类的实例，将产生不同的执行结果，即不同类的对象收到相同的消息时，得到不同的结果。  
+多态就像有一个成员方法从广州去北京，这时候有人做开汽车去，有人做高铁去，也有人做飞机去。虽然是同一个成员方法，但是却产生了不同的形态，这就是多态。
 
 
 ### 写一段代码，实现php内部的通知机制，如当一个类的属性发生变化时，另外一个类就可以收到通知。
+考察观察者模式   
+观察者模式是一种行为设计模式，它定义了一种订阅机制，让一个或多个对象（观察者）自动被通知并更新，当被观察对象（主题）的状态发生改变时。这种模式非常适合在一个对象的状态变化需要影响其他对象时使用。
+
+观察者模式包含三个角色：
+
+主题（Subject）：它是被观察的对象，它维护着一个观察者集合，并提供了添加、删除和通知观察者的接口。  
+观察者（Observer）：它定义了一个更新接口，当被观察对象发生改变时会被调用。  
+具体观察者（Concrete Observer）：它实现了观察者接口，并存储了一些状态，当被观察对象发生改变时，它会被通知，并更新自己的状态。 转存失败重新上传取消   
+
+```php
+<?php
+/**
+ * 根据 登录次数 和 推送URL 进行观察,
+ * 定义user类，实现SplSubject接口
+ */
+class User implements SplSubject {
+    public $login_count; //登录次数
+    public $push_url; //推送的URL
+    protected $observers; //储存被观察的对象
+ 
+    public function __construct($login_count, $push_url) {
+        $this->login_count = $login_count;
+        $this->push_url = $push_url;
+        $this->observers = new SplObjectStorage();
+    }
+    /**
+     * 登录操作
+     */
+    public function login() {
+        //todo 登录的具体逻辑实现...
+ 
+        //登录后，触发通知
+        $this->notify();
+    }
+    /**
+     * 观察
+     */
+    public function attach(SPLObserver $observer) {
+        $this->observers->attach($observer);
+    }
+    /**
+     * 取消观察
+     */
+    public function detach(SPLObserver $observer) {
+        $this->observers->detach($observer);
+    }
+    /**
+     * 通知
+     */
+    public function notify() {
+        $this->observers->rewind();
+        //循环获取储存的对象
+        while ($this->observers->valid()) {
+            $observer = $this->observers->current();
+            $observer->update($this);
+            $this->observers->next();
+        }
+    }
+}
+/**
+ * 假设现在有个 "安全模块" 要来观察, 设定登录次数小于3属于正常操作,否则属于异常操作
+ */
+class Security implements SPLObserver {
+    public function update(SplSubject $subject) {
+        if ($subject->login_count < 3) {
+            echo '当前第' . $subject->login_count . '次登录,正常操作.';
+        } else {
+            echo '当前第' . $subject->login_count . '次登录,出现异常!';
+        }
+        echo PHP_EOL;
+    }
+}
+ 
+/**
+ * 假设现在又有个 "推送模块" 要来观察,登录成功后给xxx接口推送一条记录
+ */
+class Push implements SPLObserver {
+    public function update(SplSubject $subject) {
+        echo "给 {$subject->push_url} 推送登录数据";
+        echo PHP_EOL;
+    }
+}
+//实施观察, 实例化User
+$user = new User(1, 'www.xxx.com');
+//安全模块 的观察
+$user->attach(new Security());
+//推送模块 的观察
+$user->attach(new Push());
+//执行登录操作
+$user->login();
+/*
+当前第1次登录,正常操作.
+给 www.xxx.com 推送登录数据
+*/
+```
+
+
+###  简述基于角色的访问控制（RBAC）原理
+后台权限设计基本功   
+RBAC（Role-Based Access Control）基于角色的访问控制。这是从传统的权限模型基础上，改进而来并且相当成熟的权限模型。   
+这里强调三个要素：用户、角色、权限。用户与角色是多对多关系，角色与权限是多对多关系。
+
+传统模型中无角色概念，直接为用户赋上权限，一是导致配置权限相当麻烦，二来无法快速为多个用户批量删除权限。用户—角色—权限多对多的关系，解决了这些问题。  
+
+关键元素：  
+用户：成功认证并登录系统的操作员（主体：who）   
+权限：访问资源的许可（how）    
+角色：权限的集合体   
+资源：引入这第四个概念，包括系统菜单、页面、按钮等（what）    
+
+主体（who）如何通过权限（how）访问资源(what resource)。    
+
+权限是用来访问资源的，为用户赋予权限，则可访问资源；在权限基础上，将权限打包为一个权限集合—角色，如财务经理角色，则为用户赋上财务经理角色，用户可访问财务经理角色下的资源集合。
+
+###  如何处理多服务器共享session?
+方案1：分布式的应用，共享一个应用的目录，一般php框架默认支持多种存储模式，laravel举例：   
+Session driver 的配置预设了每个请求存储 Session 数据的位置。Laravel 自带了几个不错而且开箱即用的驱动：   
+file - 将 Session 存储在 storage/framework/sessions 中。   
+cookie - Sessions 被存储在安全加密的 cookie 中。   
+database - Sessions 被存储在关系型数据库中。    
+memcached / redis - Sessions 被存储在基于高速缓存的存储系统中。   
+array - Sessions 存储在 PHP 数组中，但不会被持久化    
+
+这里就是指定同一个 `'files' => storage_path('framework/sessions')`，分布式应用挂在同一个目录，类似 NFS 共享指定目录
+
+方案2：共享集群的memcached，redis集群，也可以通过 mysql来存储
+
+方案3：nginx配置ip_hash
+```
+upstream llpservers{
+	ip_hash;
+	server 192.168.79.111:8081;
+	server 192.168.79.111:8080;
+}
+```
+方案4：客户端cookie保存，这种不太推荐，对前端要求过高
+
 
 
 
