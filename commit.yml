@@ -3,45 +3,27 @@ branches: {
   }
 fileChange:
   /SUMMARY.md:
-    newFile: !uuid 'f7f6c62d8bdfd71a5b1bd09369991828c627b569'
-    oldFile: !uuid 'f35e2a833c0461ce139aaba3ca0b51993118067e'
+    newFile: !uuid '27044a2068920d8bb1fa35fbb5b34e7ac21e93fc'
+    oldFile: !uuid 'f7f6c62d8bdfd71a5b1bd09369991828c627b569'
   /chapter_1:
-    newFile: !uuid 'dd777fe33b487fee3971861187e825703994f095'
-    oldFile: !uuid '4cedf6cb8a65fcb4b644f3bad866683b99d6830e'
+    newFile: !uuid '9a1282617fee45582b717a7a6aa1d15b84dc4e8a'
+    oldFile: !uuid 'dd777fe33b487fee3971861187e825703994f095'
   /chapter_1/base.md:
-    newFile: !uuid '7ff929f4d3a2f34698cd3ccfe76078e0d02f7c68'
-    oldFile: !uuid 'aac3417f82575799a84a8a20b01effbf0753c5a2'
-  /chapter_1/gc.md:
-    newFile: !uuid 'd1f4f890354084cfc46d11f444c6fb618be83f2f'
+    newFile: null
+    oldFile: !uuid '7ff929f4d3a2f34698cd3ccfe76078e0d02f7c68'
+  /chapter_1/base1.md:
+    newFile: !uuid 'fc66137b5ba0aca7073995ce34639e925c892596'
     oldFile: null
-  /chapter_1/linux.md:
-    newFile: !uuid '662b795969a891061dd4617d18f0077aa60fff8b'
-    oldFile: !uuid '2bc959131e7906285bd27a5c0b69ae8011c29cb1'
-  /chapter_1/zendvm.md:
-    newFile: !uuid '9ab9c1e1da2d80205b0818ae3e531699d8491543'
+  /chapter_1/base2.md:
+    newFile: !uuid 'ba8499aba36e3dbf76551552ca0f8fc822b6b8ea'
     oldFile: null
-  /chapter_2:
-    newFile: !uuid '7e0fd90348e921096a4088c1bf9fad583b2da441'
-    oldFile: !uuid '7fa0d4837b2f2acd7090da15f93f54464d4a8f03'
-  /chapter_2/base.md:
-    newFile: !uuid '0d6da439b9ffe13f1c7534902cafa8e987d05cad'
-    oldFile: !uuid '6359329c41a21eb55e55a6a9aa7d57c954e7df52'
   /chapter_4:
-    newFile: !uuid '9bab832e4edc1c081dcd236eb4a764ae9428d496'
-    oldFile: !uuid '547aa474e82ececc0d0b5ee12ef77cffa1a00ea2'
+    newFile: !uuid '05672b7297c43a7d6fc5fd80128b584876406762'
+    oldFile: !uuid '9bab832e4edc1c081dcd236eb4a764ae9428d496'
   /chapter_4/nginx.md:
-    newFile: !uuid '753df9191ff619b6dc519ac1f863c12fef980020'
-    oldFile: !uuid '2bc959131e7906285bd27a5c0b69ae8011c29cb1'
-  /images:
-    newFile: !uuid '81b2310cf71fb869b930bff2f1cfff42e9c86494'
-    oldFile: !uuid '985a5dd1f0f681815b6aa0f139d262f7b3226041'
-  /images/chapter_1:
-    newFile: !uuid 'f29541aeee642eecff3a4ca772b15cfc100c9226'
-    oldFile: !uuid 'fe046d5ef4574689904e164d4ce1340b361916d6'
-  /images/chapter_1/2.jpg:
-    newFile: !uuid '672fa240790dc2a05c8fc590fe1949585f1f0c36'
-    oldFile: null
-gitCommitId: !uuid '789d45f363e8699ee23bb23c462419539d8541ab'
-renames: {
-  }
-revisionId: 11
+    newFile: !uuid 'cac33ea2f4f228e166c6f301f83c6dd6878764f3'
+    oldFile: !uuid '753df9191ff619b6dc519ac1f863c12fef980020'
+gitCommitId: !uuid '659c2641525515f800a7e7e5a20d25e5f62a00a3'
+renames:
+  /chapter_1/base1.md: /chapter_1/base.md
+revisionId: 12
