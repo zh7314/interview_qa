@@ -8,6 +8,8 @@
    * [php生成器详解](chapter_1/generator.md)
    * [php代码优化](chapter_1/code_optimization.md)
    * [php运行模式](chapter_1/operating_mode.md)
+   * [php垃圾回收](chapter_1/gc.md)
+   * [php虚拟机](chapter_1/zendvm.md)
    * [php新特性]()
      * [php 7.x](chapter_1/php7.md)
      * [php 8.x](chapter_1/php8.md)
