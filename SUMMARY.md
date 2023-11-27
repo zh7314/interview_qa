@@ -14,7 +14,7 @@
    * [php新特性]()
      * [php 7.x](chapter_1/php7.md)
      * [php 8.x](chapter_1/php8.md)
-   * [linux网络编程基础](chapter_1/linux.md)
+   * [linux网络编程](chapter_1/linux.md)
    * [workerman系列](chapter_1/workerman.md)
    * [swoole系列](chapter_1/swoole.md)
 * [Mysql面试题]()
