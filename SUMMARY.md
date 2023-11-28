@@ -27,3 +27,5 @@
    * [nginx](chapter_4/nginx.md)
 * [常用算法面试题]()
    * [基础面试题](chapter_5/base.md)
+* [C++面试题]()
+  * [基础面试题](chapter_6/base.md)
