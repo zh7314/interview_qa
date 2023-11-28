@@ -5,7 +5,7 @@ http://www.cnblogs.com/zx-admin/p/4762961.html
 注意：只有echo能这么做，它是一种可以把多个字符串当作参数的“函数”(译注：PHP手册中说echo是语言结构，不是真正的函数，故把函数加上了双引号)。   
 PS：在单引号中，PHP不会自动搜寻变量、转义字符等，因此效率上快很多。而一般来说字符串是没有变量的，所以使用双引号会导致性能不佳。     
 1、如果能将类的方法定义成static，就尽量定义成static，它的速度会提升将近4倍。  
-PS：事实上，function、method、static method的速度不会有太大差异。具体可见“PHP函数的实现原理及性能分析【转载】”    
+PS：事实上，function、method、static method的速度不会有太大差异，在php7之后差距不大，但是static性能还是快一倍。具体可见“PHP函数的实现原理及性能分析【转载】”    
 2、row["id"]的速度是row['id']的速度的7倍。    
 PS：不太懂，貌似差异只有后者会先判断id这个宏是否存在，如果不存在则自动转变为字符串。  
 3、echo 比 print 快，并且使用echo的多重参数(译注：指用逗号而不是句点)代替字符串连接，比如echo str1,str1,str2。  
@@ -107,3 +107,403 @@ php的口号就是快，粗，易，面试你的人非要吧写c/c++,或者java�
 作者注：php和c/c++完全不一样，不要以c/c++的理解去优化代码
 
 
+#### 一些其他的优化建议，基于laravel框架
+PSR   
+参看PSR的编写规范，如果完全按照PSR来编写代码，确实不错，但是，很难要求所有人的达到这个标准
+
+中文翻译版 http://psr.phphub.org/
+
+已经通过的标准有1,2,3,4,6,7，这些标准都是一些不错的标准，目前我遵循其中的一部分，为什么是一部分而不是全部，因为不能要求项目组所有人都强制这种代码规范
+
+一些参考规则   
+https://www.w3cschool.cn/phpkfbmgf/apedj4.html
+
+命名规范   
+建议统一使用驼峰法，变量名也是，尽量使用英文可读翻译的单词做方法名，特别是对于不喜欢写很多注释的同学   
+文件名称和类型名一致，不要在一个文件写多个类，方便代码阅读和管理
+
+比如:
+```php
+PurchaseInStorageService.php
+
+namespace App\Service;
+
+use App\Service\BaseService;
+
+class PurchaseInStorageService extends BaseService {
+
+    public $a = 0;
+    public static $b = 'string';
+    /**
+      　　*
+      　　* @param int $shopId
+      　　* @param int $purchaseOrderId
+      　　* @return type
+      　　 */
+    public static function inStorageList(int $shopId, int $purchaseOrderId) {
+        
+    }
+}
+```
+这是一种比较常见写法，其实更规范和合理的代码是这样,参考代码分层
+
+代码分层  
+代码分层的好处就是代码逻辑复用，当需要做一些逻辑聚集操作的时候，可以直接做，不需要在吧需要做的功能全部重写一次，直接调用以前对应的服务层
+```
+一般代码分层
+控制器层Controller
+服务接口层 ServiceInterface
+服务实现层 Service
+服务抽象层 ServiceAbstract 
+模型层 Models
+和控制器平级的api层
+api版本控制层
+计划任务层
+逻辑层
+
+其实逻辑层和服务层有些概念部分重叠，适当选取分层
+```
+ 
+
+但是这里需要注意的是PHP的抽象层和接口层是不能实例化的，相当于模板，只能继承和实现，需要使用注入的方式来实现多态  
+
+比如现在symfony也是可以做类似java类似的基于组件的最小化开发，类似spring boot开发的意思
+
+还有一些通用的，但是在PHP用不是太常用的分层
+
+错误处理层，相当于php的错误Handel注册处理函数，自定义错误的处理
+
+aop层，根据规范命名的控制器，或者服务层，增加一些额外附加的功能
+
+过滤器层，对请求的过滤或者控制
+
+这些有一些在php出现的比较少，但是都是一些编程思想的实现，通用语各种语言中
+
+为什么要出现接口层，又出现接口实现层，这个其实有多方面考虑，比如多态，集成多种支付的时候，实现支付接口直接去写业务逻辑，规范代码，需要根据不同的类型的支付，统一代码调用
+
+比如
+```php
+<?php
+
+namespace App\Http\ServiceInterface;
+
+interface PayServiceInterface {
+
+    public function doPay();
+
+    public function callBack();
+}
+```
+有些人说，如果要分细一点，就分得更细，这个主要看系统设计要求和招的开发人员的水平，分层越多，理解起来越难，写的代码就越多，个人建议适当的分层即可。
+
+代码规范  
+1，PHP项目代码最好是无BOM的UTF-8格式，减少乱码出现问题
+
+2，MySQL数据库现在建议 utf8mb4
+
+3，关于代码缩进，有些人习惯用空格，有些习惯用tab键
+
+个人建议使用ide的格式化代码功能，就不需要纠结制表符在不同系统的问题了
+
+4，PHP的关键字，必须小写，boolean值：true，false，null 也必须小写。  
+下面是PHP的“关键字”，必须小写：   
+```php
+'__halt_compiler', 'abstract', 'and', 'array', 'as', 'break', 'callable', 'case', 'catch', 'class', 'clone', 'const', 'continue', 'declare', 'default', 'die', 'do', 'echo', 'else', 'elseif', 'empty', 'enddeclare', 'endfor', 'endforeach', 'endif', 'endswitch', 'endwhile', 'eval', 'exit', 'extends', 'final', 'for', 'foreach', 'function', 'global', 'goto', 'if', 'implements', 'include', 'include_once', 'instanceof', 'insteadof', 'interface', 'isset', 'list', 'namespace', 'new', 'or', 'print', 'private', 'protected', 'public', 'require', 'require_once', 'return', 'static', 'switch', 'throw', 'trait', 'try', 'unset', 'use', 'var', 'while', 'xor'
+```
+其实驼峰法是java比较希望的规范，php使用下划线也是ok的，但是驼峰法习惯之后，更换语言就无压力
+
+如果模块、接口、类、方法使用了设计模式，在命名时体现出具体模式。  
+说明：将设计模式体现在名字中，有利于阅读者快速理解架构设计理念。   
+正例：  
+```php
+public class OrderFactory;
+public class LoginProxy;
+public class ResourceObserver;
+
+1） 获取单个对象的方法用 get 做前缀。   
+2） 获取多个对象的方法用 list 做前缀。   
+3） 获取统计值的方法用 count 做前缀。   
+4） 插入的方法用 save/insert 做前缀。    
+5） 删除的方法用 remove/delete 做前缀。   
+6） 修改的方法用 update 做前缀。   
+```
+
+5， if else 代码块，注意使用{}吧代码标记起来，
+
+6，switch case 注意case的值不要出现过于复杂的，不然会出现case匹配不上或者出现 1,2,3,4,5,6,7,8,9,10 这种会出现配置出问题，因为1和10匹配会出现问题，if else虽然代码看起来不优雅但是问题出的少
+```php
+foreach ($iterable as $key => $value) {
+ 
+}
+
+foreach ($iterable as $key => &$value) {
+ 
+}
+```
+这两种写法在如果是只简单吧$value 修改部分的值的时候，&引用操作效率更高，因为没有额外的中间变量，如果只是循环做成一个新数组，无没有实际差别
+
+7，注意权限修饰符使用，一些特殊服务，比如支付，有些变量只能内部使用或者不能修改的时候，注意加上 final  和private，为了安全，虽然php的是独立进程不会出问题，但是需要养成良好的代码习惯
+
+8，类中的常量所有字母都必须大写，单词间用下划线分隔
+```php
+CONST ORDER_STATUS = 1;
+```
+
+9，类的调用静态方法效率明显比实例化对象高，使用容器实例化对象，其实源于java的容器，因为是常驻内存所以效率很高，php也是用容器概念，其实就编程思想来说是没问题的，
+
+但是实际效率和静态方法调用的差距，注意：容器技术并不会带来性能提升，会损失一点点额外性能
+
+10，请求参数安全过滤和转义
+```php
+$saleOutStorageId = !empty($Request->saleOutStorageId) ? (string) htmlspecialchars(trim($Request->saleOutStorageId), ENT_QUOTES, "UTF-8") : '';
+```
+
+当吧参数传入服务方法的时候，这个注意请限定传入类型  
+例如Controller
+```php
+   /**
+     * 出库单提交审核
+     * @param Request $Request
+     * @return type
+     * 
+     */
+    public function submitSaleOutStorage(Request $Request) {
+
+        $saleOutStorageId = !empty($Request->saleOutStorageId) ? (string) htmlspecialchars(trim($Request->saleOutStorageId), ENT_QUOTES, "UTF-8") : '';
+        try {
+            SaleOutStorageService::submitSaleOutStorage(parent::$shop_id, $saleOutStorageId);
+            return response()->json(['code' => 200, 'msg' => '操作成功']);
+        } catch (Exception $exception) {
+            return response()->json(['code' => 201, 'msg' => $exception->getMessage()]);
+        }
+    }
+ /**
+     * 出库单提交审核
+     * @param int $shopId
+     * @param int $saleOutStorageId
+     */
+    public static function submitSaleOutStorage(int $shopId, int $saleOutStorageId) {
+}
+```
+注意类型限定是防止转义的一种办法，关于返回是否需要限定类型，其实可以限定，如果代码要求高的话，在方法尾部加上
+```php
+public static function submitSaleOutStorage(int $shopId, int $saleOutStorageId) :array{
+}
+```
+注意try catch finally的使用，注意捕捉好错误，避免前端不好有返回
+
+try catch finally 会用是很重要的，为了代码的健壮性起了很重要的作用
+
+11，代码逻辑拆分到原子操作
+```php
+    public static function weekArray() {
+        $weekArray['0'] = 'Monday';
+        $weekArray['1'] = 'Tuesday';
+        $weekArray['2'] = 'Wednesday';
+        $weekArray['3'] = 'Thursday';
+        $weekArray['4'] = 'Friday';
+        $weekArray['5'] = 'Saturday';
+        $weekArray['6'] = 'Sunday';
+        return $weekArray;
+    }
+```
+比如我要写一个一周相关操作的，所以一周的函数就需要提出来，方便其他人操作，不要全部写到一个方法里面，方便复用
+
+比如我要做某个稍微复杂的判断比如  判断是否是主力合约 ，如果是16以后就是下月是主力合约，如果小于16号是本月是主力合约，返回当月主力合约月份,格式必须是1805这种的
+
+那么这个判断最好拆分到具体的某个方法，而不是写在一起
+
+下面代码是以前的php代码，PHP开发人员看完全没问题，使用下划线最为变量和方法的命名，但是其他语言来，就基本两回事了
+```php
+    /*
+     * 判断是否是主力合约 ，如果是16以后就是下月是主力合约，如果小于16号是本月是主力合约，返回当月主力合约月份,格式必须是1805这种的
+     */
+
+    public static function is_main_force($month = '') {
+        if (empty($month)) {
+            self::$msg = '月份不能为空';
+            return false;
+        }
+        $res = self::is_current_month_over();
+        $date = date("y-m-01", time());
+        if ($res) {
+            //如果大于16号
+            $date = date("ym", strtotime("$date  +2 month"));
+        } else {
+            //小于16号
+            $date = date("ym", strtotime("$date  +1 month"));
+        }
+        if ($month == $date) {
+            return true;
+        } else {
+            return FALSE;
+        }
+    }
+    //当前月是否已过16号
+    public static function is_current_month_over() {
+        $day = date("d", time());
+        if ((int) $day >= 16) {
+            return true;
+        }
+        return FALSE;
+    }
+```
+这里还有值得注意的事情就是，PHP数值对比的时候，虽然会自动转换，但是最好是自己手动转换，防止数据异常转换导致无法捕捉的异常bug
+
+关于代码拆分和封装是很重要的一个编程思想，能否写出简单，可读性好的代码的关键，这个不是你说你想写成这样就可以写成这样的，需要不断的主动去使用这种写代码的思维写出来，或者模仿成习惯
+
+12，不要执着于重复造轮子
+
+比如很多优秀库在github都有，或者本身就在框架自身里面，不需要你自己在去写一套，第一你临时写的思考的不是那么完善，第二如果你不是按照设计模式的思维编写的功能，复用性很差，甚至只能你自己使用
+
+比如laravel有很多不错的第三方扩展库，https://learnku.com/laravel/projects/filter/laravel-library  ,如果实在没有请一定三思而行，多去问问qq群或者社区论坛，不要过于着急的定具体方案，说不定就可以了解其他不错的方案或者库
+
+13，SPL的使用   
+spl里面提供很多好用的东西，比如迭代器，一些数据结构，队列，堆
+
+这里要着重说一下，会用和不会用spl的说明你对数据结构的认识差距很大，一定要会用
+
+14，try catch finally
+这个是一个标准代码的，友好代码的关键，习惯抛出异常，才能写出健壮的友好的代码
+```php
+class zx
+{
+    public static function test(int $tt = 0)
+    {
+        if (empty($tt) || $tt == 0) {
+            throw new Exception("参数错误");
+        }
+        return 999;
+    }
+    // service1
+    public static function loginService(string $name = '', string $password = '')
+    {
+        try {
+            if (empty($name) || empty($password)) {
+                throw new Exception("账号密码不能为空");
+            }
+            if ($name == 'name' && $password == 'password') {
+                return 'OK';
+            } else {
+                throw new Exception("账号密码错误");
+            }
+        } catch (Exception $e) {
+            throw new Exception($e->getMessage());
+        }
+    }
+    // service2
+    public static function newLoginService(string $name = '', string $password = '')
+    {
+        try {
+            if (empty($name) || empty($password)) {
+                throw new Exception("账号密码不能为空");
+            }
+            if ($name == 'name' && $password == 'password') {
+                return 'OK';
+            } else {
+                throw new Exception("账号密码错误");
+            }
+        } catch (Exception $e) {
+            throw $e;
+        }
+    }
+}
+
+try {
+    echo zx::test(0);
+} catch (Exception $e) {
+    echo $e->getMessage();
+} finally {
+    // 如果有流操作，或者必须操作的东西，注意在这里关掉流，或者处理必要操作的东西，虽然php有很有效的垃圾回收机制
+}
+```
+建议service1的写法，直接把异常扔出去  `throw $e;` 有可能出现提前报错，这个不像java的throws  直接往上级调用者仍异常，有时候出现捕捉的异常不能按你的设计的返回数据格式
+
+15，关于一些常规英文单词的缩写，如果你的英文水平不行，可以使用翻译工具来翻译，缩写的一些单词注意一定是常用单词，比如message 简写成msg，opreation简写成op，这样变量或者方法名会短一些
+
+比如代码的格式化，缩短代码的长度让代码读起来不会太冗长
+```
+return ['msg'=>'OK','code'=>200,'data'=>$data];
+```
+建议不要写成
+```
+return [
+    'msg' => 'OK',
+    'code' => 200,
+    'data' => $data
+];
+```
+如果常见是4-5个返回数据标准，一个简单控制器就十几行代码，会让整个文件的代码变得特别长
+
+16，逻辑代码依赖层不要过多   
+A->B->C->D,建议不要多余三层，因为这样，一旦底层代码有一层代码是需要经常修改和变化的代码，那你的建立在这个上面的代码也会需要经常修改，
+
+建议独立，或者协商比如限定返回和参数，过程不管，只要调用和返回格式不变你的代码就不会容易出错，但是逻辑可能出错，减少逻辑报错，但是还是会有逻辑错误,所以逻辑依赖层不建议过多
+
+17，变量使用之前建议申明好类型和初始化，不要随便操作和使用公共变量  
+虽然php变量类型由php引擎自己判断，但是为了执行代码效率，减少由于意外赋值或者类型改变引起的异常
+
+关于公共变量，有些同学喜欢在__contract里面声明一个类里面绝大多数方法可能使用到的变量，其实这个是个不好的习惯，如果有人因为某些特殊需求
+
+经过调用的时候，修改了公共变量，首先这个问题引发的问题不找查找，其次
+```php
+class zx
+{
+    private $resquest;
+    
+    public function __construct(Resquest $resquest){
+        $this->$resquest = $resquest;
+    }
+}
+```
+比如这样，其实现在很多框架都是容器工厂初始化实例化调用类，效率并不是什么问题
+
+建议的写法是哪里用到那里调用，减少公共资源的内存的消耗，特别某些公共方法或者变量特别大的时候
+
+18，在多重循环中，应将最忙的循环放在最内层。
+
+示例：如下代码效率不高。
+```php
+for (row = 0; row < 100; row++)
+{
+ for (col = 0; col < 5; col++)
+ {
+ sum += a[row][col];
+ }
+}
+可以改为如下方式，以提高效率。
+for (col = 0; col < 5; col++)
+{
+ for (row = 0; row < 100; row++)
+ {
+ sum += a[row][col];
+ }
+}
+```
+尽量循环中不要操作数据库或者任何流，比如文件流，字节流等
+
+19，关于错误抑制符@的使用
+
+虽然它会抑制一些特殊的错误，个人建议是捕捉它们而不是抑制错误，因为有些额外的错误很难通过经验判断出来
+
+20，有 try 块放到了事务代码中，catch 异常后，如果需要回滚事务，一定要注意手动回 滚事务。
+
+21，在使用平台资源，譬如短信、邮件、电话、下单、支付，必须实现正确的防重放限制， 如数量限制、疲劳度控制、验证码校验，避免被滥刷、资损。
+
+说明：如注册时发送验证码到手机，如果没有限制次数和频率，那么可以利用此功能骚扰到其 它用户，并造成短信平台资源浪费
+
+还有一点就是调用第三接口的时候一定要做好调用接口发送的参数，和返回参数打下日志，虽然日志会很多，这个是作为排查错误的重要依据
+
+22，关于局部变量的使用
+
+如果有多个foreach循环k，v需要使用不同的，如果有内部变量使用请先申明，不然有时候会出现异常
+```php
+        $data = [];
+        foreach ($array as $k1 => $v1) {
+            foreach ($v1 as $k2 => $v2) {
+                foreach ($v2 as $k3 => $v3) {
+                    $data[] = $v3;
+                }
+            }
+        }
+```

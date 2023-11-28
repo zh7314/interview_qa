@@ -362,26 +362,16 @@ session是服务器端缓存，cookie是客户端缓存。
 cookie机制采用的是在客户端保持状态的方案，而session机制采用的是在服务器端保持状态的方案。
 
 Session采用键值对 , 也就是说ID存放客户端 , 而值放在服务器端 , 是通过用户的ID去找服务器上对应的值 , 这种方式值放置在服务器端 ,有个时间限制 ,时间到则服务器自动释放.  
- Cookies则有两种方法 , 一种方法是把值保存在浏览器的变量中 , 当浏览器关闭时结束 , 另一种方法是保存在硬盘中 , 只要时间不过期 , 下次还可使用.  
+Cookies则有两种方法 , 一种方法是把值保存在浏览器的变量中 , 当浏览器关闭时结束 , 另一种方法是保存在硬盘中 , 只要时间不过期 , 下次还可使用.  
 
- Session 是由应用服务器维持的一个服务器端的存储空间，用户在连接服务器时，会由服务器生成一个唯一的SessionID,用该SessionID 为标识符来存取服务器端的Session存储空间。
+Session 是由应用服务器维持的一个服务器端的存储空间，用户在连接服务器时，会由服务器生成一个唯一的SessionID,用该SessionID 为标识符来存取服务器端的Session存储空间。
  
- 而SessionID这一数据则是保存到客户端，用Cookie保存的，用户提交页面时，会将这SessionID提交到服务器端，来存取Session数据。这一过程，是不用开发人员干预的。所以一旦客户端禁用Cookie，那么Session也 会失效。  
+而SessionID这一数据则是保存到客户端，用Cookie保存的，用户提交页面时，会将这SessionID提交到服务器端，来存取Session数据。这一过程，是不用开发人员干预的。所以一旦客户端禁用Cookie，那么Session也 会失效。  
 
- 服务器也可以通过URL重写的方式来传递SessionID的值，因此不是完全依赖Cookie。如果客户端Cookie禁用，则服务器可以自动通过重写URL的方式来保存Session的值，并且这个过程对程序员透明。  
+服务器也可以通过URL重写的方式来传递SessionID的值，因此不是完全依赖Cookie。如果客户端Cookie禁用，则服务器可以自动通过重写URL的方式来保存Session的值，并且这个过程对程序员透明。  
 
- 可以试一下，即使不写Cookie，在使用request.getCookies();   
- 取出的Cookie数组的长度也是1，而这个Cookie的名字就是JSESSIONID，还有一个很长的二进制的字符串，是SessionID的值。
-
-### 请说明在php.ini中safe_mode开启之后对于PHP系统函数的影响?
-safe_mode是唯一PHP_INI_SYSTEM属性，必须通过php.ini或httpd.conf来设置。要启用safe_mode，只需修改php.ini： safe_mode = On 或者修改httpd.conf，定义目录：
-Options FollowSymLinks php_admin_value safe_mode 1 
-
-重启apache后safe_mode就生效了。启动safe_mode，会对许多PHP函数进行限制，特别是和系统相关的文件打开、命令执行等函数。
-
-默认情况下，所有操作文件的函数将只能操作与脚本UID相同的文件。
-注意：如果在linux中启用了safe_mode，那么如果要在一个目录中创建一个目录，比如要在/upload中创建一个20081202，那么/upload目录所有者必须是apache的所有者。
-
+可以试一下，即使不写Cookie，在使用request.getCookies();   
+取出的Cookie数组的长度也是1，而这个Cookie的名字就是JSESSIONID，还有一个很长的二进制的字符串，是SessionID的值。
 
 ### isset()和empty()的区别
 两者都是测试变量用的。但是isset()是测试变量是否被赋值，而empty()是测试一个已经被赋值的变量是否为空。  
@@ -778,9 +768,11 @@ callback
 ### 请说明在php.ini中safe_mode开启之后对于PHP系统函数的影响?
 
 safe_mode是唯一PHP_INI_SYSTEM属性，必须通过php.ini或httpd.conf来设置。  
-要启用safe_mode，只需修改php.ini： safe_mode = On 或者修改httpd.conf，定义目录：
-Options FollowSymLinks php_admin_value safe_mode 1 重启apache后safe_mode就生效了。  
-启动safe_mode，会对许多PHP函数进行限制，特别是和系统相关的文件打开、命令执行等函数。
+要启用safe_mode，只需修改php.ini： safe_mode = On 或者修改httpd.conf，  
+定义目录：
+Options FollowSymLinks php_admin_value safe_mode 1   
+重启apache后safe_mode就生效了。  
+启动safe_mode，会对许多PHP函数进行限制，特别是和系统相关的文件打开、命令执行等函数。 
 默认情况下，所有操作文件的函数将只能操作与脚本UID相同的文件。  
 注意：如果在linux中启用了safe_mode，那么如果要在一个目录中创建一个目录，比如要在/upload中创建一个20081202，那么/upload目录所有者必须是apache的所有者
 
@@ -1084,8 +1076,8 @@ $ee->r ='33333<br>';
 $ee->ccccc();
 $rr->ccccc();
 ```
-1和2的运行结果是  33333<br>33333<br>
-3的结果是33333<br>44444444<br>
+1和2的运行结果是  `33333<br>` `33333<br>`   
+3的结果是`33333<br>` ` 44444444<br>`    
 只有在使用clone的时候才是真的裂变2个内存空间，不然都是使用的同一段内存
 
 
