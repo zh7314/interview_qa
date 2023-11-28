@@ -3,21 +3,21 @@ branches: {
   }
 fileChange:
   /SUMMARY.md:
-    newFile: !uuid 'bb30f87bd28685a1fb93d4be788054280f840956'
-    oldFile: !uuid '117f3ad6388dd60ae76a25a66f43e56352cf346b'
+    newFile: !uuid 'd9f004b538665a3681a59d358ed3c0ea462121b9'
+    oldFile: !uuid 'bb30f87bd28685a1fb93d4be788054280f840956'
   /chapter_1:
-    newFile: !uuid 'ec801513ef67cc8e17cfc11cd46aac2075029aaa'
-    oldFile: !uuid '0d66e3b0aea2baa9b32be36d80a03c0ab682c198'
-  /chapter_1/linux.md:
-    newFile: !uuid '06fe585a533bab23f4ec623a626b98b81a4b1db3'
-    oldFile: !uuid '0946a11b73065eb253d9e919a6b5aa7c23b271e1'
-  /chapter_2:
-    newFile: !uuid '50db493af04ab7d37c670afd66c5948a02b267b8'
-    oldFile: !uuid '30cb2cb62a6a80e5659e26a294ba0272c55a0862'
-  /chapter_2/base.md:
-    newFile: !uuid '0920722c6a310467e1102589406266c0b14e4636'
-    oldFile: !uuid '1adcb20b5aea3043e8f4ddf877e366537fe51463'
-gitCommitId: !uuid 'cdd2faaddc99eb8c35594de99a4d2baebd0d1777'
+    newFile: !uuid 'd6bc510556e1eb364d95b5d1b590ded26652ed2c'
+    oldFile: !uuid 'ec801513ef67cc8e17cfc11cd46aac2075029aaa'
+  /chapter_1/base1.md:
+    newFile: !uuid 'c40f8e5dc64597c1ce3d4524e37df7914bd04d48'
+    oldFile: !uuid 'fc66137b5ba0aca7073995ce34639e925c892596'
+  /chapter_6:
+    newFile: !uuid 'b8f88a3469e2c9b94789beb23a1dd1f37a4e36dc'
+    oldFile: null
+  /chapter_6/base.md:
+    newFile: !uuid '85d45843ed06705fa725bde54078dd49b46bd164'
+    oldFile: null
+gitCommitId: !uuid 'a6879ea9dd310e54edee427f3a76ced7fea75e87'
 renames: {
   }
-revisionId: 14
+revisionId: 15
