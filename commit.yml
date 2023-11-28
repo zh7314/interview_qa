@@ -2,22 +2,25 @@
 branches: {
   }
 fileChange:
-  /SUMMARY.md:
-    newFile: !uuid 'd9f004b538665a3681a59d358ed3c0ea462121b9'
-    oldFile: !uuid 'bb30f87bd28685a1fb93d4be788054280f840956'
   /chapter_1:
-    newFile: !uuid 'd6bc510556e1eb364d95b5d1b590ded26652ed2c'
-    oldFile: !uuid 'ec801513ef67cc8e17cfc11cd46aac2075029aaa'
+    newFile: !uuid 'bf1d1a5d95f8013769d6d9360c888d4f1644229e'
+    oldFile: !uuid 'd6bc510556e1eb364d95b5d1b590ded26652ed2c'
   /chapter_1/base1.md:
-    newFile: !uuid 'c40f8e5dc64597c1ce3d4524e37df7914bd04d48'
-    oldFile: !uuid 'fc66137b5ba0aca7073995ce34639e925c892596'
-  /chapter_6:
-    newFile: !uuid 'b8f88a3469e2c9b94789beb23a1dd1f37a4e36dc'
-    oldFile: null
-  /chapter_6/base.md:
-    newFile: !uuid '85d45843ed06705fa725bde54078dd49b46bd164'
-    oldFile: null
-gitCommitId: !uuid 'a6879ea9dd310e54edee427f3a76ced7fea75e87'
+    newFile: !uuid '8d5371d21805895c803d8d124980e3b652c4c1a6'
+    oldFile: !uuid 'c40f8e5dc64597c1ce3d4524e37df7914bd04d48'
+  /chapter_1/base2.md:
+    newFile: !uuid 'b0bfb48ccd4a34f08d03928190d59b5f4ef5c0a8'
+    oldFile: !uuid '89fe89fb37193a2d92d5bef9c8fcb4099b8c5fc2'
+  /chapter_1/code_optimization.md:
+    newFile: !uuid '38fb264dfaee19f58d5087ba688401079014a364'
+    oldFile: !uuid '2d48bf7a605fdf215c7c3985e57c71fed4117895'
+  /chapter_2:
+    newFile: !uuid '650de42724e52b7179954f59d291c1443474487c'
+    oldFile: !uuid '50db493af04ab7d37c670afd66c5948a02b267b8'
+  /chapter_2/base.md:
+    newFile: !uuid 'ce439607c9562e4e0a8cfd8444664fee672845cd'
+    oldFile: !uuid '0920722c6a310467e1102589406266c0b14e4636'
+gitCommitId: !uuid '3768d2852ab025e5cca60e944eafc261196377f2'
 renames: {
   }
-revisionId: 15
+revisionId: 16
