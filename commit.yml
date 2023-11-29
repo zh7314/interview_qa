@@ -3,12 +3,21 @@ branches: {
   }
 fileChange:
   /chapter_1:
-    newFile: !uuid 'c5dedf65c0c922ca97c2869f9ddd0ebbc749ee9e'
-    oldFile: !uuid 'bf1d1a5d95f8013769d6d9360c888d4f1644229e'
+    newFile: !uuid '80721bac382a2069c7534dacb8870d393bd8db2d'
+    oldFile: !uuid 'c5dedf65c0c922ca97c2869f9ddd0ebbc749ee9e'
+  /chapter_1/base1.md:
+    newFile: !uuid 'a4a5fff453cf5dba7ded2e24167836fb760c619d'
+    oldFile: !uuid '8d5371d21805895c803d8d124980e3b652c4c1a6'
   /chapter_1/base2.md:
-    newFile: !uuid '1e6f754439885bf88b9067fdea6c2f5b859245d7'
-    oldFile: !uuid 'b0bfb48ccd4a34f08d03928190d59b5f4ef5c0a8'
-gitCommitId: !uuid '9514ec0b8e93982bfbed5836d667401d91561b1b'
+    newFile: !uuid '0acda7f48cc439253186ac5887791a19bfd55e99'
+    oldFile: !uuid '1e6f754439885bf88b9067fdea6c2f5b859245d7'
+  /chapter_4:
+    newFile: !uuid '7b8fa4498c471dc7a9dc357a8c02e60384cc7a63'
+    oldFile: !uuid '05672b7297c43a7d6fc5fd80128b584876406762'
+  /chapter_4/nginx.md:
+    newFile: !uuid 'aec31784b83c445674ffd02ed77fa93d7665db90'
+    oldFile: !uuid 'cac33ea2f4f228e166c6f301f83c6dd6878764f3'
+gitCommitId: !uuid '588faba6df64013e987991204bf8e7c4e055f546'
 renames: {
   }
-revisionId: 17
+revisionId: 18
