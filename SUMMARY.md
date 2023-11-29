@@ -4,6 +4,7 @@
 * [PHP面试题]()
    * [基础面试题1](chapter_1/base1.md)
    * [基础面试题2](chapter_1/base2.md)
+   * [基础面试题3](chapter_1/base3.md)
    * [composer](chapter_1/composer.md)
    * [php-fpm详解](chapter_1/fpm.md)
    * [php生成器详解](chapter_1/generator.md)
