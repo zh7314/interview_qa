@@ -1432,7 +1432,6 @@ $user->login();
 */
 ```
 
-
 ###  简述基于角色的访问控制（RBAC）原理
 后台权限设计基本功   
 RBAC（Role-Based Access Control）基于角色的访问控制。这是从传统的权限模型基础上，改进而来并且相当成熟的权限模型。   
@@ -1474,11 +1473,118 @@ upstream llpservers{
 方案4：客户端cookie保存，这种不太推荐，对前端要求过高
 
 
+### 向PHP传入参数的三种方法。
+这个问题比较粗，所以有两个方向的答案
+
+#### 向php脚本传递参数
+1，通过外部传参数传参，使用$argv or $argc参数接收
+```php
+php index.php 111 222
+
+print_r($argv)
+```
+2，通过流传值
+```php
+file_get_contents('php://output')
+
+file_get_contents('php://input')
+```
+3，通过用户输入
+```php
+$username = trim(fgets(STDIN));
+echo $username."\n";
+```
+4，通过进程的信号，或者进程共享变量   
+以下代码只支持linux
+```php
+//创建共享内存区域
+$shm_key = ftok(__FILE__, 'a');
+$shm_id = shm_attach($shm_key, 1024, 0755);
+
+//var_dump($shm_id);die(); resource(4) of type (sysvshm)
+const SHARE_KEY = 1;
+$child_list = [];
+
+//加入信号量
+$sem_id = ftok(__FILE__, 'b');
+$signal = sem_get($sem_id);
+
+//$signal resource(5) of type (sysvsem)
 
 
+for ($i = 0; $i < 3; $i++) {
+    $pid = pcntl_fork();
+    if ($pid == -1) {
+        exit("Fork fail!" . PHP_EOL);
+    } elseif ($pid == 0) {
+        //获取信号量
+        sem_acquire($signal);
+        if (shm_has_var($shm_id, SHARE_KEY)) {
+            $count = shm_get_var($shm_id, SHARE_KEY);
+            $count++;
+            //模拟业务处理
+            $sec = rand(1, 3);
+            sleep($sec);
+            shm_put_var($shm_id, SHARE_KEY, $count);
+        } else {
+            $count = 0;
+            $sec = rand(1, 3);
+            sleep($sec);
+            shm_put_var($shm_id, SHARE_KEY, $count);
+        }
 
+        echo "child process:  " . getmypid() . " is writing! now count is: $count " . PHP_EOL;
 
+        //释放信号量
+        sem_release($signal);
+        exit("child process" . getmypid() . "end" . PHP_EOL);
+    } else {
+        $child_list[] = $pid;
+    }
+}
 
+while (count($child_list) > 0) {
+    foreach ($child_list as $key => $pid) {
+        $status = pcntl_waitpid($pid, $status);
+        if ($status > 0 || $status == -1) {
+            unset($child_list[$key]);
+        }
+    }
+    sleep(1);
+}
+
+$count = shm_get_var($shm_id, SHARE_KEY);
+echo "  $count   " . PHP_EOL;
+
+//销毁信号量
+sem_remove($signal);
+
+shm_remove($shm_id);
+shm_detach($shm_id);
+```
+
+#### php函数传递参数   
+1，值传递
+```php
+function swap($a, $b){
+}
+```
+2，引用传递
+```php
+function swap(&$a, &$b){
+}
+```
+3，默认参数
+```php
+function swap(int $a =1, string $b ='aaaa'){
+}
+```
+4，可变长度参数
+```php
+function swap(...$arr){
+        print_r($arr);
+    }
+```
 
 
 
