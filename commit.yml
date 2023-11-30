@@ -3,15 +3,69 @@ branches: {
   }
 fileChange:
   /SUMMARY.md:
-    newFile: !uuid '8a73afc56bff1cc687ea3d0295a8c2ed4e022455'
-    oldFile: !uuid 'd9f004b538665a3681a59d358ed3c0ea462121b9'
+    newFile: !uuid 'cee384c792baf87d7abe75467af395efc87e4d44'
+    oldFile: !uuid '8a73afc56bff1cc687ea3d0295a8c2ed4e022455'
   /chapter_1:
-    newFile: !uuid '0b1f0c08d017b842a727df12e5bb3e435f66e546'
-    oldFile: !uuid '80721bac382a2069c7534dacb8870d393bd8db2d'
+    newFile: !uuid 'ab8bd516334c458cbca768d3c793cae52ed4ea9d'
+    oldFile: !uuid '0b1f0c08d017b842a727df12e5bb3e435f66e546'
+  /chapter_1/base2.md:
+    newFile: !uuid '1d822911440fae4731965965847cf44350846366'
+    oldFile: !uuid '0acda7f48cc439253186ac5887791a19bfd55e99'
   /chapter_1/base3.md:
-    newFile: !uuid '0acda7f48cc439253186ac5887791a19bfd55e99'
+    newFile: !uuid 'e4ac88229aaccd1643c252a54e3833c39a92d12f'
+    oldFile: !uuid '0acda7f48cc439253186ac5887791a19bfd55e99'
+  /chapter_1/linux.md:
+    newFile: !uuid '4555490513af5f65728e1e08503c628213de1882'
+    oldFile: !uuid '06fe585a533bab23f4ec623a626b98b81a4b1db3'
+  /chapter_2:
+    newFile: !uuid 'a6e1a8ff32a661e7e09fac12a51d31be8147f2e3'
+    oldFile: !uuid '650de42724e52b7179954f59d291c1443474487c'
+  /chapter_2/base.md:
+    newFile: null
+    oldFile: !uuid 'ce439607c9562e4e0a8cfd8444664fee672845cd'
+  /chapter_2/elasticsearch.md:
+    newFile: !uuid '2bc959131e7906285bd27a5c0b69ae8011c29cb1'
     oldFile: null
-gitCommitId: !uuid 'c4a17e0bd9d6bffcbaf1855052ee4a1a36c1f773'
-renames: {
-  }
-revisionId: 19
+  /chapter_2/mysql.md:
+    newFile: !uuid '7b7ef1200470281649303e37b37abd2e348d79d0'
+    oldFile: null
+  /chapter_2/pgsql.md:
+    newFile: !uuid '7b7ef1200470281649303e37b37abd2e348d79d0'
+    oldFile: null
+  /chapter_2/redis.md:
+    newFile: !uuid '2bc959131e7906285bd27a5c0b69ae8011c29cb1'
+    oldFile: null
+  /chapter_4:
+    newFile: !uuid '2cfb38f73c1ab97f5fa741d294f81869ac9f72f5'
+    oldFile: !uuid '7b8fa4498c471dc7a9dc357a8c02e60384cc7a63'
+  /chapter_4/base.md:
+    newFile: null
+    oldFile: !uuid '2bc959131e7906285bd27a5c0b69ae8011c29cb1'
+  /chapter_4/elasticsearch.md:
+    newFile: null
+    oldFile: !uuid '2bc959131e7906285bd27a5c0b69ae8011c29cb1'
+  /chapter_4/redis.md:
+    newFile: null
+    oldFile: !uuid '2bc959131e7906285bd27a5c0b69ae8011c29cb1'
+  /images:
+    newFile: !uuid 'd0595b4f61337e54815d1af27ab51b866da096d2'
+    oldFile: !uuid '3243c1822794991958107196557431ff87966353'
+  /images/chapter_1:
+    newFile: !uuid 'b2d9b73a688d05ad4973e5e27834e440430696c7'
+    oldFile: !uuid 'f29541aeee642eecff3a4ca772b15cfc100c9226'
+  /images/chapter_1/3.png:
+    newFile: !uuid 'b7d7273ebe47daaf2b9f943de0c1fdb5c106375b'
+    oldFile: null
+  /images/chapter_1/4.png:
+    newFile: !uuid '4a8eeac6d022a93424ff14748c3dd9ecc5c63628'
+    oldFile: null
+  /images/chapter_1/5.png:
+    newFile: !uuid 'f242d8517aa2c2be7c3ee162da95c30c9be7c331'
+    oldFile: null
+gitCommitId: !uuid 'daacf404387f60fe46f5369108737b094f46d480'
+renames:
+  /chapter_2/elasticsearch.md: /chapter_4/elasticsearch.md
+  /chapter_2/mysql.md: /chapter_2/base.md
+  /chapter_2/pgsql.md: /chapter_2/base.md
+  /chapter_2/redis.md: /chapter_4/redis.md
+revisionId: 20
