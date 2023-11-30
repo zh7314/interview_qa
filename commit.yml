@@ -3,30 +3,12 @@ branches: {
   }
 fileChange:
   /chapter_1:
-    newFile: !uuid 'd352447416448e22361a9f0386d5630e54a937b1'
-    oldFile: !uuid '6428f325e62b24400fc30919746d0662bebe6fe6'
-  /chapter_1/base2.md:
-    newFile: !uuid '80cd46d9577832fb684579cbaa7e782b899f0724'
-    oldFile: !uuid '4777ab76a1eeb14fad652fff69893247ed47b4c5'
+    newFile: !uuid 'e13225e35da2f7c8c09293d8eff70cdac89963a7'
+    oldFile: !uuid 'd352447416448e22361a9f0386d5630e54a937b1'
   /chapter_1/base3.md:
-    newFile: !uuid 'a7099379e78038088fa39d452f14af99805a9bf6'
-    oldFile: !uuid 'd7706fe6c3a24fe3c5f76cd9355ccd93a3fe31cb'
-  /chapter_2:
-    newFile: !uuid '5341aca99adfff938639cd23416093e534a39bd6'
-    oldFile: !uuid 'a6e1a8ff32a661e7e09fac12a51d31be8147f2e3'
-  /chapter_2/mysql.md:
-    newFile: !uuid '499e9d327672d85eddb30d824a226fc6cb0d4207'
-    oldFile: !uuid '7b7ef1200470281649303e37b37abd2e348d79d0'
-  /images:
-    newFile: !uuid 'aaabaa6d6c198b4905082830caa733053c66b54b'
-    oldFile: !uuid 'd0595b4f61337e54815d1af27ab51b866da096d2'
-  /images/chapter_1:
-    newFile: !uuid 'dde7129e9d832dd73a64db7b1345fe695492cce0'
-    oldFile: !uuid 'b2d9b73a688d05ad4973e5e27834e440430696c7'
-  /images/chapter_1/6.webp:
-    newFile: !uuid 'd6d6ddbea3683fdeb0f9740cd9e3cc4f8e7ebc98'
-    oldFile: null
-gitCommitId: !uuid 'fa7fe44d8765f2eda95bb35cf2d31f6cdd027ef1'
+    newFile: !uuid 'c69132a7715b2dee835de596c5a2c310783f8726'
+    oldFile: !uuid 'a7099379e78038088fa39d452f14af99805a9bf6'
+gitCommitId: !uuid 'b4b00ca3af7ac9bba3674729d50014d8990e460a'
 renames: {
   }
-revisionId: 22
+revisionId: 23
