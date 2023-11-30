@@ -3,6 +3,14 @@
 echo 3 > /proc/sys/vm/drop_caches
 ```
 
+### PHP进程间通信的几种方式
+ 
+消息队列  
+信号量+共享内存  
+信号   
+管道  
+socket  
+
 ###  简述 linux下查看当前系统负载信息的一些方法
 
 ###  vim的基本快捷键。

@@ -193,7 +193,7 @@ java生态丰富，可选方案很多，导致一个有点病态的现状，因�
 1，能尽量查缓存的就提供缓存查询，比如redis      
 2，并发请求最好都转换成队列服务，去消费，避免超时，超卖等   
 3，一般应用性能瓶颈多处在数据库层面，能把压力转换走的，减少数据库压力   
-4，能把请求打在waf，cdn上，尽量上waf，cdn  
+4，能把请求打在waf，cdn上，尽量上waf，cdn，oss   
 5，分布式应用和分布式数据库技术难度和维护难度差距比较大，而且分布式数据库通常需要分布式事务支持，尽量使用分布式应用，这样cpu密集型，io密集型应用都可以支持，尽量使用多种类型数据库，比如mysql，es，clickhouse，redis等，用其最擅长的部分，不要过于执着于尽其所能，物尽其用，导致某些明显支持不好的部分拖垮应用或者核心数据库   
 6，尽量考虑应用多活，一是因为多活可以减少系统挡掉的概率，二是因为在高峰值请求的时候，随时分流给多活的应用  
 7，数据库例如mysql，业务量大一点尽量做好主从 ，多主多从需要经验更丰富的运维，多主可能会出现数据不一致的问题，建议使用数据库中间件，mycat等   
@@ -596,157 +596,633 @@ foreach ($counts as $value => $count) {
 
 ```
 ###  给你一个mysql配置文件,用你认为最佳的编程语言解析该文件?
-
-###  给你两个路径a和b,写一个算法或思路计算a和b差距几层并显示a和b的交集?
-
-###  给你一个url,在nginx配置一下rewrite指定到某个具体路径?
-
-###  php在2011年底出现hash碰撞,hash碰撞原理为? 如何进行修复?（古老的问题）
-
-
-
-###  假如两个单链表相交,写一个最优算法计算交点位置,说思路也可以?
-
-### 如何提高缓存命中率? 如何对缓存进行颗粒化?
-
-###  假设每天有百万级用户记录（包含用户名，登录时间等字段）流水，为了能快速检索出某个用户的最近登录时间，如何设计DB表用于储存用户，不用实际设计，写出思路即可。
-
-###  你有八个球，其中一个球的质量比其他的质量稍重一点，但是外观都一样，你有一架天平用来比较这些球的重量，如果只称两次，如何找出质量重的那个球？
-
-###  1元钱一瓶汽水，喝完后两个空瓶换一瓶汽水，问，你有30元，最多可以喝到几瓶汽水？
-
-###  用php实现一个双向队列
-
-###  curl中如何伪造浏览器信息及登录cookies信息？
-
-
-
-
-###  有一个论坛 
-threads表记录主题以及标题等信息 
-posts表记录主题内容以及回复内容等信息 
-threads 表主键为 tid 
-posts 表主键为 pid, 所属主题标记为tid 
-通过tid将threads和posts 一对多关联起来 
-现在数据量posts表达到了1亿, threads表2000万, 大约一个主题有5篇回复 
-请你设计一下分表, 将posts表和threads表进行mysql分表
-
-### 类静态方法和实例化类方法比较及优缺点
-
- 
-
-
-### 设计一个缓存系统。写出思路。画出图。考虑命中，生存期等多种要素
-
-### 如何防止SQL注入
-
-### 请写出你常用的PHP框架，并且描述其功能、性能和先进性
-
-### 简述消息队列的原理和作用。消息队列有哪些特征?你用过哪些消息队列的实现
-
-### 电子商务系统中的Catalog相关信息 (比如商品、分类、属性等) 是系统中量比较大和最容改变的数据。如何从存储和查询角度优化大型电子商务系统中的Catalog?
-
-### 试描述应用服务器可伸缩性设计的实现方案·采用分布式缓存解决伸缩性问题有哪些难点以及相应的对策。
-
-### 描述XSS、CSRF的原理和应对方案。
-###  web不安全因素有哪些? 分别如何防范? 
-
-### 如何按照业务对关系数据库进行拆分?
-
-### 试比较ZeroCICE，ThriftProtocol Buffer，ZeroMQ。
-
-### Peter写了一个Linux服务端C++ TCP通信程序，在小规模测试中很稳定·但是一旦客户端递增到一定规模程序就会突然退出。
-
-A、Peter想先对服务器进行系统的资源使用，
-
-B、最终Peter发现一个规律就是客户端并发数目到了1021这个固定值，程序就自动退出，而系统其他一切正常·你知道有什么方法可以知道程序退出的原因?
-
-C、如何解决这个问题，并解释为什么退出时的并发会数是1021? Peter的程序需要做如何的改进?
-
-### 简述SSH TUNNEL的工作原理·解释ssh_config中的TCPKeepAlive选项作用。简述如何
-使用squid和SSH搭建翻墙代理·
-请简单描述内码、字符编码、字体之间的区别·
-UTF和Unicode之间什么关系? 
-Locale是什么? 
-如何在Linux中设置Locale?
-
-### 描述使用MapReduce统计中文文本中的单词频率的算法过程
-
-
-### 内存状况进行分析?你知道那些工具可以使用?
-
-
-### 列出你所知道的5种设计模式并用单例模式(Singleton)建立一个
-
-
-### 请用php写出一个冒泡排序，要求大数在前，小数在后(1,3,5,67,2,88,9,4,97,32,45,56,18,7,53)
+用什么语言无所谓，这里用php演示
+```php
+$config = parse_ini_file('D:\phpstudy_pro\Extensions\MySQL8.0.12\my.ini');
+print_r($config);
+Array
+(
+    [default-character-set] => utf8
+    [port] => 3306
+    [default_authentication_plugin] => mysql_native_password
+    [basedir] => D:/phpstudy_pro/Extensions/MySQL8.0.12/
+    [datadir] => D:/phpstudy_pro/Extensions/MySQL8.0.12/data/
+    [character-set-server] => utf8
+    [default-storage-engine] => MyIsam
+    [collation-server] => utf8_unicode_ci
+    [init_connect] => SET NAMES utf8
+    [innodb_buffer_pool_size] => 64M
+    [innodb_flush_log_at_trx_commit] => 1
+    [innodb_lock_wait_timeout] => 120
+    [innodb_log_buffer_size] => 4M
+    [innodb_log_file_size] => 256M
+    [interactive_timeout] => 120
+    [join_buffer_size] => 2M
+    [key_buffer_size] => 32M
+    [log-error] => D:/phpstudy_pro/Extensions/MySQL8.0.12/data
+    [log_error_verbosity] => 1
+    [max_allowed_packet] => 16M
+    [max_connections] => 100
+    [max_heap_table_size] => 64M
+    [myisam_max_sort_file_size] => 64G
+    [myisam_sort_buffer_size] => 32M
+    [read_buffer_size] => 512kb
+    [read_rnd_buffer_size] => 4M
+    [server_id] => 1
+    [skip-external-locking] => 1
+    [sort_buffer_size] => 256kb
+    [table_open_cache] => 256
+    [thread_cache_size] => 16
+    [tmp_table_size] => 64M
+    [wait_timeout] => 120
+    [sql_mode] => STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION
+)
+```
 
 ### 简述如何实现单点登录
+单点登录 SSO，核心概念就是单一凭证，多点登录，被登录就干掉原来的凭证
 
-### 出现性能瓶颈如何定位解决?
+方案一：使用session_id
+登录的时候吧session_id存到数据库，redis等映射一下用户user_id，如果有其他登录就更新session_id，原来的登录的就失效了，用户状态认证可以挂在路由中间件，或者aop上
 
-### 请简单描述一下nosql技术，和sql比有什么优势、劣势?
-
+方案二：使用token
+和方案一几乎一样，多用于前后分离的接口权限token验证，原理一样
 
 ###   写一个函数生成订单号。
 要求:订最可以动态支持以指定字将事开头的订单号、订单可以动态支持以指定字符申结尾的订单号，每次生成的订单必须是唯一《重复的概率小于100万分之一，订单号的长度在 1025 位之间。为了保证订单的难一性，可以增加其他参数参与生成订单号，比如用户刘D。
 
+
+设计思路的话有几种：  
+1，有意义的位数的订单号   
+日期+订单来源+支付类型+业务标记+用户ID+自递增数   
+这样就比较一目了然，也是很常见的 设计方案  
+
+2，可以反解的订单号，本身一眼是看不出你订单的意义
+可以通过反解订单知道此订单的情况，这不是和方案1一样吗？方案一会暴露系统的订单设计意义，方案可能会涉及到加密等问题，为了数据安全考虑   
+
+3，无意义的订单号为了处理并发，有些情况下，为了巨大的并发量会设计一个算法来生产订单号的接口，直接使用
+
+4，使用redis，mysql锁机制做自增数，一个内部调用的一个服务这样然后可以配合任意的前缀
+
+```php
+namespace App\Services\Admin;
+use DateTime;
+class GeneratorService
+{
+    //订单key前缀
+    const ORDER = 'Z_';
+    //支付key前缀
+    const DOPAY = 'PAY_';
+    const KEY_LENGTH = 27;
+    // 返回数据固定长度 29
+    public static function getRandKey()
+    {
+        list($usec, $sec) = explode(" ", microtime());
+        list($zero, $u) = explode('.', $usec);
+        $time = date('YmdHis', $sec) . $u;
+        //随机数
+        $randval = rand(100, 999) . rand(100, 999);
+        return $time . $randval;
+    }
+    //算法明发性能一般，线上建议优化
+    public static function getNewRandKey()
+    {
+        $dateTime = new DateTime();
+        $time = $dateTime->format('YmdHisu');
+        //随机数
+        $randval = rand(100, 999) . rand(100, 999);
+        return $time . $randval;
+    }
+    public static function getUniqKey(string $format = 'YmdHisu', string $prefix = '')
+    {
+        $dateTime = new DateTime();
+        $time = $dateTime->format($format);
+        $randval = uniqid();
+
+        return empty($prefix) ? $time . $randval : $prefix . $time . $randval;
+    }
+    //通用订单号生产
+    public static function getOrderKey()
+    {
+        return self::ORDER . self::getNewRandKey();
+    }
+    //通用支付订单号生产
+    public static function getPayKey()
+    {
+        return self::DOPAY . self::getNewRandKey();
+    }
+    public static function getShortKey()
+    {
+        return strtoupper(uniqid() . rand(100, 999));
+    }
+}
+
+唯一订单就使用 getShortKey生产订单号
+```
+
 ###  写一个函数计算某一笔订单的计息天数。
-说明:开始计息日期一天到期日期不，比如一笔订单的计息日期是2016-04-19 23:59:59到期日期是2016-05-2023:5959.
-那2016-04-19算一天面2016-05-20不算
+说明:开始计息日期一天到期日期不，比如一笔订单的计息日期是2016-04-19 23:59:59到期日期是2016-05-20 23:59:59.  
+那2016-04-19算一天面2016-05-20不算  
 要求。支持时间数，支持从今天到指定日期的计息天数的计算
+```php
+function calculateInterestDays($startDate, $endDate) {
+    $startDateTime = strtotime($startDate);
+    $endDateTime = strtotime($endDate);
+
+    // 计算两个日期之间的秒数差
+    $diffInSeconds = $endDateTime - $startDateTime;
+    // 转换为天数
+    $days = $diffInSeconds / (60 * 60 * 24);
+    // 如果开始日期是今天，则不算一天
+    if ($startDateTime == strtotime(date('Y-m-d'))) {
+        $days -= 1;
+    }
+    // 返回计息天数
+    return ceil($days);
+}
+```
+
+###  给你两个路径a和b,写一个算法或思路计算a和b差距几层并显示a和b的交集?
+```php
+function diffLevelAndIntersection($pathA, $pathB) {
+    $arrA = explode('/', $pathA);
+    $arrB = explode('/', $pathB);
+    $lenA = count($arrA);
+    $lenB = count($arrB);
+    $diffLevel = 0;
+    // 比较两个路径数组的每个元素
+    for ($i = 0; $i < $lenA && $i < $lenB; $i++) {
+        if ($arrA[$i] != $arrB[$i]) {
+            $diffLevel = $lenA - $i;
+            break;
+        }
+    }
+    // 获取a和b的交集
+    $intersection = array_slice($arrA, 0, $lenA - $diffLevel);
+
+    return array('diffLevel' => $diffLevel, 'intersection' => implode('/', $intersection));
+}
+
+$pathA = '/a/b/c/d/e/f/g';
+$pathB = '/a/b/c/x/y/z';
+$result = diffLevelAndIntersection($pathA, $pathB);
+echo '差距层数：' . $result['diffLevel'] . '<br>';
+echo '交集：' . $result['intersection'];
+// 输出：差距层数：4 交集：/a/b/c
+```
+
+###  给你一个url,在nginx配置一下rewrite指定到某个具体路径?
+```php
+server {
+    listen 80;
+    server_name example.com;
+
+    location /old/path {
+        rewrite ^/old/path/(.*)$ /new/path/$1 permanent;
+    }
+    # 其它配置...
+}
+
+在上面的示例中，当用户访问 http://example.com/old/path 时，Nginx 服务器会将请求重定向到 http://example.com/new/path。
+这里的 rewrite 指令使用了正则表达式来匹配 URL，并将匹配到的部分替换为新的路径。
+
+请注意，permanent 关键字表示将执行永久重定向（HTTP 301），如果你需要临时重定向（HTTP 302），可以使用 redirect 关键字。
+```
+
+###  php在2011年底出现hash碰撞,hash碰撞原理为? 如何进行修复?（古老的问题）
+2011年底，PHP的哈希函数md5和sha1出现了碰撞漏洞。哈希碰撞是指两个不同的输入值经过哈希函数计算后得到相同的哈希值。这种情况可能会导致安全问题，比如在密码哈希存储中，攻击者可以通过构造特定的输入来绕过密码验证。
+
+修复哈希碰撞漏洞的方法主要有两种：
+
+使用更安全的哈希算法：对于md5和sha1这样已经出现碰撞漏洞的哈希算法，可以选择更安全的哈希算法，如sha256、sha512或者bcrypt等。这些算法具有更高的抗碰撞能力和更强的安全性。
+
+添加盐值：在哈希存储密码时，可以为每个密码添加一个随机的盐值，然后再进行哈希计算。这样即使相同的密码输入，由于盐值不同，也会得到不同的哈希值，增加了碰撞的难度。
+
+在PHP中，可以使用password_hash()函数来进行密码哈希，并且该函数已经内置了盐值的处理。建议使用该函数来代替md5和sha1等容易发生碰撞的哈希函数。
+
+示例代码：
+```php
+$password = 'password123';
+$hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+```
+在使用哈希函数时，务必注意选择合适的算法，并结合盐值来提高安全性。
+
+在 PHP >= 5.3.9, >= 5.4.0RC4 中
+```php
+<?php
+$size = pow(2, 16);
+$startTime = microtime(true);
+$array = array();
+for ($key = 0, $maxKey = ($size - 1) * $size; $key <= $maxKey; $key += $size) {
+    $array[$key] = 0;
+}
+$endTime = microtime(true);
+echo '插入 ', $size, ' 个恶意的元素需要 ', $endTime - $startTime, ' 秒', "\n";
+$startTime = microtime(true);
+$array = array();
+for ($key = 0, $maxKey = $size - 1; $key <= $maxKey; ++$key) {
+    $array[$key] = 0;
+}
+$endTime = microtime(true);
+
+echo '插入 ', $size, ' 个普通元素需要 ', $endTime - $startTime, ' 秒', "\n";
+上面的例子, 在我的机器上的执行结果如下:
+
+插入 65536 个恶意的元素需要 43.1438360214 秒
+插入 65536 个普通元素需要 0.0210378170013 秒
+```
+这个差别是不是很夸张?!
+我在上一篇文章中介绍过, 经过特殊构造的键值, 使得PHP每一次插入都会造成Hash冲突, 从而使得PHP中array的底层Hash表退化成链表:
+
+这样在每次插入的时候PHP都需要遍历一遍这个链表, 大家可以想象, 第一次插入, 需要遍历0个元素, 第二次是1个, 第三次是3个, 第65536个是65535个, 那么总共就需要65534*65535/2=2147385345次遍历....      
+那么, 这个键值是怎么构造的呢?
+在PHP中,如果键值是数字, 那么Hash的时候就是数字本身, 一般的时候都是, index & tableMask. 而tableMask是用来保证数字索引不会超出数组可容纳的元素个数值, 也就是数组个数-1.   
+PHP的Hashtable的大小都是2的指数, 比如如果你存入10个元素的数组, 那么数组实际大小是16, 如果存入20个, 则实际大小为32, 而63个话, 实际大小为64. 当你的存入的元素个数大于了数组目前的最多元素个数的时候, PHP会对这个数组进行扩容, 并且从新Hash.  
+现在, 我们假设要存入64个元素(中间可能会经过扩容, 但是我们只需要知道, 最后的数组大小是64, 并且对应的tableMask为63:0111111), 那么如果第一次我们存入的元素的键值为0, 则hash后的值为0, 第二次我们存入64, hash(1000000 & 0111111)的值也为0, 第三次我们用128, 第四次用192... 就可以使得底层的PHP数组把所有的元素都Hash到0号bucket上, 从而使得Hash表退化成链表了.   
+当然, 如果键值是字符串的话, 就稍微比较麻烦一些了, 但是PHP的Hash算法是开源的, 已知的, 所以有心人也可以做到  
+解决办法是： 给哈希函数加上随机值  
+```
+rand_number = rand();
+H(x) = (rand_number + x) % 10
+```
+
+### 如何提高缓存命中率? 如何对缓存进行颗粒化?
+提高缓存命中率的方法   
+将高频读取且时效性不高的的数据缓存到Redis，读取次数越多，命中率越高；  
+设置合适的key过期策略，在相同Key和相同请求的情况下，缓存时间越长，命中率越高；   
+设置合适的缓存更新策略，更新数据缓存值比数据清理后再插入新的值命中率更高；   
+设置合适的缓存粒度大小，粒度越小，命中率会越高，同时也能降低bigkey的风险，但也会增加系统复杂度；  
+
+颗粒化规划建议：按业务创建key，但是注意不要搞大key   
+```
+item:hot:id value   
+item:all:id value    
+order:all:id value   
+user:token value  
+```
+### 假如两个单链表相交,写一个最优算法计算交点位置,说思路也可以?
+```php
+class ListNode {
+    public $val;
+    public $next;
+    function __construct($val) {
+        $this->val = $val;
+        $this->next = null;
+    }
+}
+
+function getIntersectionNode($headA, $headB) {
+    $p1 = $headA;
+    $p2 = $headB;
+
+    while ($p1 !== $p2) {
+        $p1 = $p1 == null ? $headB : $p1->next;
+        $p2 = $p2 == null ? $headA : $p2->next;
+    }
+    return $p1;
+}
+我们使用了双指针的方法来遍历两个链表。我们分别初始化两个指针 p1和p2 分别指向链表 list1和list2 的头部。然后，我们开始遍历链表，当其中一个指针到达链表的末尾时，我们将其重定向到另一个链表的头部。
+这样，当两个指针相遇时，它们所指向的节点就是它们的交点。 这个算法的时间复杂度是 O(m+n)，其中 m 和 n 分别是两个链表的长度。这是一个非常高效的算法，可以快速找到两个单链表的交点位置。
+```
 
 
+### 类静态方法和实例化类方法比较及优缺点
+![image](../images/chapter_1/5.png)
+
+静态方法  
+静态的内存空间是固定的，相对来说更省资源。  
+创实例的创一个实例就要开辟一个新内存，耗费资源 静态方法属于类所有，类实例化前即可使用；  
+静态方法只能访问类中的静态成员；  
+static内部只能出现static变量和其他static方法!而且static方法中还不能使用this等关键字，因为它是属于整个类；  
+静态方法和静态变量创建后始终使用同一块内存，而使用实例的方式会创建多个内存。   
+
+普通方法  
+可以访问类中的任何成员， 因为静态方法在类实例化前就可以使用，而类中的非静态变量必须在实例化之后才能分配内存；   
+静态方法效率上要比实例化高，静态方法的缺点是不自动进行销毁，而实例化的则可以做销毁；   
+
+主要区别   
+静态方法在创建对象前就可以使用了，非静态方法必须通过new出来的对象调用。 
+
+静态方法可以通过 类名::方法名直接调用。普通方法需要创建一个实例，也就是new一个对象，然后通过 对象名->方法名的方式来调用 静态类只能包含静态成员，否则会抛出编译错误；
+
+非静态类既可以包含非静态成员也可以包含静态成员 静态类是不能实例化,之所以不能实例化,并且编译器不会在类型中 生成一个实例的构造函数，从而导致静态类不能实例化；   
+
+非静态类可以，并且静态成员的访问只能通过类来进行访问，因为静态成员是属于类的。   
+ 
+###  用php实现一个双向队列
+使用 PHP 的 SPL（Standard PHP Library）中的 SplDoublyLinkedList 类可以实现双向队列。
+```php
+$deque = new SplDoublyLinkedList();
+// 添加元素到队列前端
+$deque->unshift(1);
+$deque->unshift(2);
+// 添加元素到队列后端
+$deque->push(3);
+$deque->push(4);
+// 从队列前端移除元素
+echo $deque->shift(); // 2
+// 从队列后端移除元素
+echo $deque->pop(); // 4
+// 获取队列前端元素
+echo $deque->bottom(); // 1
+// 获取队列后端元素
+echo $deque->top(); // 3
+// 获取队列长度
+echo $deque->count(); // 1
+// 判断队列是否为空
+echo $deque->isEmpty() ? 'Empty' : 'Not Empty'; // Not Empty
+```
+在以上示例中，我们使用了 `SplDoublyLinkedList` 类来实现双向队列。  
+我们可以使用 unshift 方法向队列前端添加元素，使用 push 方法向队列后端添加元素，使用 shift 方法从队列前端移除元素，使用 pop 方法从队列后端移除元素，使用 bottom 方法获取队列前端元素，使用 top 方法获取队列后端元素，使用 count 方法获取队列长度，使用 isEmpty 方法判断队列是否为空。
+```php
+class Deque {
+    private $queue;
+    public function __construct() {
+        $this->queue = array();
+    }
+    public function addFront($item) {
+        array_unshift($this->queue, $item);
+    }
+    public function addRear($item) {
+        array_push($this->queue, $item);
+    }
+    public function removeFront() {
+        if ($this->isEmpty()) {
+            return null;
+        }
+        return array_shift($this->queue);
+    }
+    public function removeRear() {
+        if ($this->isEmpty()) {
+            return null;
+        }
+        return array_pop($this->queue);
+    }
+    public function peekFront() {
+        return $this->isEmpty() ? null : $this->queue[0];
+    }
+    public function peekRear() {
+        return $this->isEmpty() ? null : $this->queue[count($this->queue) - 1];
+    }
+    public function size() {
+        return count($this->queue);
+    }
+    public function isEmpty() {
+        return empty($this->queue);
+    }
+}
+```
+
+###  curl中如何伪造浏览器信息及登录cookies信息？
+使用 cURL 发送 GET 请求，并设置了 User-Agent 和 Cookie 请求头信息：  
+```php
+$url = 'http://example.com';
+$ch = curl_init($url);
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+
+// 设置 User-Agent 请求头信息
+curl_setopt($ch, CURLOPT_USERAGENT, 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.36');
+
+// 设置 Cookie 请求头信息
+$cookies = 'sessionid=1234567890abc';
+curl_setopt($ch, CURLOPT_COOKIE, $cookies);
+
+$response = curl_exec($ch);
+curl_close($ch);
+
+echo $response;
+```
+我们使用 curl_setopt 函数设置了 CURLOPT_USERAGENT 和 CURLOPT_COOKIE 选项，分别用于设置 User-Agent 和 Cookie 请求头信息。   
+这里我们设置了一个假的 User-Agent 和一个假的 Cookie，以模拟浏览器信息和登录状态。
+
+### 如何防止SQL注入
+1， 使用预处理语句：使用PDO或mysqli扩展来创建预处理语句，这样可以将SQL查询和参数分开，从而避免注入攻击。
+
+2， 使用参数化查询：通过将用户输入的数据作为参数传递给SQL查询，而不是将其直接拼接到查询语句中，可以有效地防止SQL注入。
+
+3， 过滤输入数据：对用户输入的数据进行过滤和验证，确保只有合法的数据才能被用于构造SQL查询。
+
+4， 使用ORM框架：使用ORM框架（如Doctrine、Eloquent等）可以帮助开发人员更容易地避免SQL注入攻击，因为这些框架通常会自动处理输入数据的安全性。
+
+5， 限制数据库权限：确保数据库用户只有必要的权限，避免使用具有过高权限的数据库用户来执行查询操作。
+
+###  web不安全因素有哪些? 分别如何防范? 
+Web应用程序可能面临多种安全威胁和风险，以下是一些常见的Web不安全因素以及相应的防范方法：
+
+1，跨站脚本攻击（XSS）：
+   - 防范方法：对用户输入进行严格的过滤和验证，使用htmlspecialchars()等函数对输出的内容进行编码，使用CSP（内容安全策略）来限制页面中可执行的脚本，对Cookie设置HttpOnly属性以防止脚本访问。
+
+2， 跨站请求伪造（CSRF）：
+   - 防范方法：使用CSRF令牌（Token）来验证请求的合法性，验证请求来源是否合法，对于敏感操作需要进行双重确认或使用验证码，限制敏感操作的访问权限。
+
+3， SQL注入攻击：
+   - 防范方法：使用参数化查询或预编译语句来构建SQL查询，对用户输入进行严格的验证和过滤，避免拼接SQL语句。
+
+4，会话劫持：
+   - 防范方法：使用HTTPS来加密会话数据传输，使用安全的会话管理机制，如会话标识的定时更新和验证。
+
+5， 不安全的文件上传：
+   - 防范方法：对上传的文件进行严格的验证和过滤，限制文件类型和大小，将上传的文件存储在安全的位置，不允许直接执行上传的文件。
+
+6， 不安全的身份验证和授权：
+   - 防范方法：使用多因素身份验证，强密码策略，加密凭证传输，正确配置角色授权和权限管理。
+
+7， 信息泄露：
+   - 防范方法：对敏感信息进行加密存储和传输，限制对敏感信息的访问权限，定期进行安全审计和漏洞扫描。
+
+8， 不安全的第三方组件：
+   - 防范方法：定期更新和维护第三方组件，及时应用第三方组件的安全补丁和更新，审查第三方组件的安全性和可靠性。
+
+9， 不安全的跨域资源共享（CORS）：
+   - 防范方法：正确配置CORS策略，限制跨域请求的来源和访问权限。
+
+10， 不安全的数据传输：
+   - 防范方法：使用HTTPS加密协议来保护数据传输的安全性和完整性。
+
+这些是一些常见的Web不安全因素以及相应的防范方法，Web开发人员和安全专家需要根据具体情况采取相应的安全措施和防护措施，以保护Web应用程序的安全。
+
+### XSS、CSRF的原理和应对方案
+XSS（跨站脚本攻击）原理和应对方案：   
+原理：XSS攻击是指攻击者通过在网页中注入恶意脚本代码，使用户在浏览网页时执行这些恶意代码，从而获取用户的敏感信息或利用用户的身份进行恶意操作。攻击者通常会利用网页中的输入框、URL参数等来注入恶意脚本。
+
+应对方案：防范XSS攻击的方法包括对用户输入进行过滤和转义、使用htmlspecialchars()等函数对输出的内容进行编码、使用CSP（内容安全策略）来限制页面中可执行的脚本、对Cookie设置HttpOnly属性以防止脚本访问、对用户输入进行严格的验证和白名单过滤等。
+
+CSRF（跨站请求伪造）原理和应对方案：  
+原理：CSRF攻击是指攻击者利用用户已登录的身份，在用户不知情的情况下发送恶意请求，以执行某些操作（如转账、更改密码等）。攻击者通常会通过诱导用户访问恶意网页或点击恶意链接来实施攻击。
+
+应对方案：防范CSRF攻击的方法包括使用CSRF令牌（Token）来验证请求的合法性，验证请求来源是否合法，对于敏感操作需要进行双重确认或使用验证码，限制敏感操作的访问权限等。
+
+总的来说，防范XSS和CSRF攻击的关键在于对用户输入进行严格的过滤和验证，并采取相应的安全措施来限制恶意操作的发生。
 
 
-###  写一个selt 命令每天凌晨备份数据挥《主机地址:localhost。用户名:root，密码;root,数撕库;website》中的表:users， orders 打包存档到目录:/home/backup/《备份当天的日期Ym-d》/db,sql.g中
+### 列出你所知道的5种设计模式并用单例模式(Singleton)创建一个demo
+1， 单例模式(Singleton Pattern)   
+单例模式主要用于确保一个类只有一个实例化对象，并且全局可以访问这个对象。在PHP中，可以通过使用私有静态变量和静态方法实现单例模式。
 
+2， 工厂模式(Factory Pattern)   
+工厂模式用于创建对象的过程，将对象的实例化过程封装在一个工厂类中。在PHP中，可以通过定义一个工厂类来实现工厂模式。
 
+3， 抽象工厂模式(Abstract Factory Pattern)   
+抽象工厂模式是一种类似于工厂模式的创建对象的模式，但它的对象是一组相关的对象，而不是单个对象。在PHP中，可以通过定义一个抽象工厂类和一组具体的工厂类来实现抽象工厂模式。
 
-### 网站优化:本站有商品 100W+，每款商品都有评论，评论按发布时间逆序排列;评论可以点赞评论区域前五条是点赞最多的评论。如何优化该评论系统，以支撑高负载的情况。
+4， 观察者模式(Observer Pattern)   
+观察者模式用于实现对象之间的一对多依赖关系。当一个对象的状态改变时，它的所有依赖对象都会收到通知并自动更新。在PHP中，可以通过使用SplObserver和SplSubject接口来实现观察者模式。
 
+5， 适配器模式(Adapter Pattern)   
+适配器模式用于将一个类的接口转换成另一个类的接口，使得两个类可以相互兼容工作。在PHP中，可以通过定义一个适配器类来实现适配器模式。
 
-### 一些编译 PHP时的 configure 参数。
+6， 装饰器模式(Decorator Pattern)   
+装饰器模式用于动态地给一个对象添加一些额外的功能。在PHP中，可以通过定义一个基础类和一组装饰器类来实现装饰器模式。
 
+7， 迭代器模式(Iterator Pattern)   
+迭代器模式用于提供一种顺序访问一个聚合对象中各个元素的方法，而不暴露其内部实现。在PHP中，可以通过实现Iterator接口来实现迭代器模式。
 
+8， 策略模式(Strategy Pattern)   
+策略模式用于将一组算法封装起来，并使它们可以互相替换。在PHP中，可以通过定义一组策略类和一个上下文类来实现策略模式。
+
+9， 模板方法模式(Template Method Pattern)  
+模板方法模式用于在一个方法中定义一个算法的骨架，而将一些步骤的具体实现延迟到子类中。在PHP中，可以通过定义一个抽象类和一组具体子类来实现模板方法模式。
+```php
+class Singleton {
+    private static $instance;
+    private function __construct() {
+        // 私有构造函数，防止外部实例化
+    }
+    public static function getInstance() {
+        if (self::$instance === null) {
+            self::$instance = new Singleton();
+        }
+        return self::$instance;
+    }
+    public function someBusinessLogic() {
+        // 一些业务逻辑
+    }
+}
+// 使用示例
+$singleton1 = Singleton::getInstance();
+$singleton2 = Singleton::getInstance();
+
+var_dump($singleton1 === $singleton2); // 输出 true，说明两个变量指向同一个实例
+```
+
+### 请用php写出一个冒泡排序，要求大数在前，小数在后(1,3,5,67,2,88,9,4,97,32,45,56,18,7,53)
+```php
+$arr = array(1,3,5,67,2,88,9,4,97,32,45,56,18,7,53);
+
+function bubbleSort($arr)
+{
+    for ($len = count($arr), $n = 0; $n < $len - 1; $n++) {
+        for ($m = 0; $m < $len - $n - 1; $m++) {
+            if ($arr[$m] < $arr[$m + 1]) {
+                $temp = $arr[$m + 1];
+                $arr[$m + 1] = $arr[$m];
+                $arr[$m] = $temp;
+            }
+        }
+    }
+    return $arr;
+}
+print_r(bubbleSort($arr));
+```
+
+### 请简单描述一下nosql技术，和sql比有什么优势、劣势?
+关系数据库的优点    
+1数据结构清晰：关系数据库使用表格来存储数据，具有明确的数据结构，易于理解和管理。  
+2数据一致性：关系数据库使用事务管理，可以确保数据的一致性和完整性。  
+3SQL语言：关系数据库使用SQL语言，可以方便地查询和操作数据。  
+4成熟的生态系统：关系数据库有成熟的生态系统和广泛的支持，包括各种工具、框架和技术。  
+
+NoSQL数据库的优点    
+1高可扩展性：NoSQL数据库可以轻松地扩展到数百台服务器，以应对大规模数据存储和管理的需求。
+2高性能：NoSQL数据库采用分布式存储和查询，可以实现高性能的数据访问和处理。  
+3灵活的数据模型：NoSQL数据库可以使用各种数据模型，如文档、键值对、图形等，以满足不同的数据存储和管理需求。  
+4低成本：NoSQL数据库通常是开源的，可以免费使用，降低了数据存储和管理的成本。
+
+关系数据库的缺点
+1不适合大规模数据存储：关系数据库通常不适合存储大规模、高并发的数据，因为它们的性能和可扩展性有限。   
+2高成本：关系数据库通常需要高昂的许可证费用和硬件成本，增加了数据存储和管理的成本。  
+3难以处理非结构化数据：关系数据库通常只适合处理结构化数据，难以处理非结构化数据，如图像、视频和音频等。  
+
+NoSQL数据库的缺点   
+1数据一致性难以保证：NoSQL数据库通常采用最终一致性模型，难以保证数据的一致性。    
+2缺乏标准化：NoSQL数据库缺乏标准化，不同的数据库之间可能存在不兼容的问题。   
+3学习成本高：NoSQL数据库通常使用不同的查询语言和数据模型，需要学习新的技术和工具。    
+
+### 一些PHP编译时的configure参数。
+```php
+一些编译php时的configure 参数  
+./configure  
+–prefix=/usr/local/php                      php 安装目录  
+–with-apxs2=/usr/local/apache/bin/apxs  
+–with-config-file-path=/usr/local/php/etc      指定php.ini位置  
+–with-mysql=/usr/local/mysql           mysql安装目录，对mysql的支持  
+–with-mysqli=/usr/local/mysql/bin/mysql_config    mysqli文件目录,优化支持  
+–enable-safe-mode                              打开安全模式  
+–enable-ftp                                 打开ftp的支持  
+–enable-zip                                 打开对zip的支持  
+–with-bz2                    打开对bz2文件的支持  
+–with-jpeg-dir                                 打开对jpeg图片的支持  
+–with-png-dir                                 打开对png图片的支持  
+–with-freetype-dir              打开对freetype字体库的支持  
+–without-iconv                关闭iconv函数，种字符集间的转换  
+–with-libxml-dir                 打开libxml2库的支持  
+–with-xmlrpc              打开xml-rpc的c语言  
+–with-zlib-dir                                 打开zlib库的支持  
+–with-gd                                    打开gd库的支持  
+–enable-gd-native-ttf               支持TrueType字符串函数库  
+–with-curl                      打开curl浏览工具的支持  
+–with-curlwrappers                 运用curl工具打开url流  
+–with-ttf                      打开freetype1.*的支持，可以不加了  
+–with-xsl            打开XSLT 文件支持，扩展了libxml2库 ，需要libxslt软件  
+–with-gettext                      打开gnu 的gettext 支持，编码库用到  
+–with-pear            打开pear命令的支持，php扩展用的  
+–enable-calendar             打开日历扩展功能  
+–enable-mbstring                  多字节，字符串的支持  
+–enable-bcmath                  打开图片大小调整,用到zabbix监控的时候用到了这个模块  
+–enable-sockets                  打开 sockets 支持  
+–enable-exif                      图片的元数据支持  
+–enable-magic-quotes               魔术引用的支持  
+–disable-rpath                     关闭额外的运行库文件  
+–disable-debug                  关闭调试模式  
+–with-mime-magic=/usr/share/file/magic.mime      魔术头文件位置  
+cgi方式安装才用的参数  
+–enable-fpm                     打上php-fpm 补丁后才有这个参数，cgi方式安装的启动程序  
+–enable-fastcgi                  支持fastcgi方式启动php  
+–enable-force-cgi-redirect             同上 ,帮助里没有解释  
+–with-ncurses                     支持ncurses 屏幕绘制以及基于文本终端的图形互动功能的动态库  
+–enable-pcntl           freeTDS需要用到的，可能是链接mssql 才用到  
+mhash和mcrypt算法的扩展  
+–with-mcrypt                     算法  
+–with-mhash                     算法  
+–with-gmp  
+–enable-inline-optimization  
+–with-openssl           openssl的支持，加密传输时用到的  
+–enable-dbase  
+–with-pcre-dir=/usr/local/bin/pcre-config    perl的正则库案安装位置  
+–disable-dmalloc  
+–with-gdbm                    dba的gdbm支持  
+–enable-sigchild  
+–enable-sysvsem  
+–enable-sysvshm  
+–enable-zend-multibyte              支持zend的多字节  
+–enable-mbregex  
+–enable-wddx  
+–enable-shmop  
+–enable-soap  
+```
 
 ### 使用7行内代码判断一个字符串是否是合法的日期模式:2018-01-115:15:55。
 
-### 写出一种排序算法(原理)，并说出优化它的方法。
-
-
-
-### 已知二人姓名,给一个求他们缘份的算法。
-
-###  怎么把文件保存到指定目录?怎么避免上传文件重名问题?
+### 出现性能瓶颈如何定位解决?
 
 ### 您写过的 PHP 框架的特点，主要解决什么问题，与其他框架的不同点。
 
 ### 简单描述 PHP的垃圾收集机制是怎样的。
 
+### 设计一个缓存系统。写出思路。画出图。考虑命中，生存期等多种要素
 
-### 实战
-假设给你5台服务器，请大致的描述一下，如何使用你所熟悉的开源软件，搭建一个日 PV 300 万左右的中型网站并运行3年?
+### 请写出你常用的PHP框架，并且描述其功能、性能和先进性
 
-#### 1000万并发，你有那些方案?
-
-###  简述UCenter的单点登录机制 所谓单点登录，无非就是几个站点共用一个用户中心，实现同步登陆，同步退出。
-
-其实最终还是用户去登录，只是采用了ajax （javascript利用src异步跨域调用）用户不会发现。 而且利用了p3p头实现了，不同域名，单点登录(ucenter用的cookie) 
-缺点就是采用ajax 客服端请求 ，如果有10个以上应用，登录速度就慢下来了
-
-### 有A,B两个模板文件，请实现一种机制，加载B模板时能让B继承内容A
-
-#### 从你的经验方面谈一下如何构建高性能web站点? 需要哪些环节? 步骤? 每个步骤需要注意什么如何优化等?
-回答完这个问题就是一本书：《构建高性能Web站点》
-
-
-
-
-
-
-
-
-
+### 简述消息队列的原理和作用。消息队列有哪些特征?你用过哪些消息队列的实现
 
 
