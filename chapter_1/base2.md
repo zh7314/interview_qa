@@ -1006,6 +1006,16 @@ echo $response;
 
 5， 限制数据库权限：确保数据库用户只有必要的权限，避免使用具有过高权限的数据库用户来执行查询操作。
 
+```php
+php处理SQL注入：
+addslashes函
+mysql_real_escape_string/mysqli_real_escape_string/PDO::quote()
+PDO预处理
+XSS：htmlspecial函数
+CSRF：
+验证HTTP REFER
+使用toke进行验证
+```
 ###  web不安全因素有哪些? 分别如何防范? 
 Web应用程序可能面临多种安全威胁和风险，以下是一些常见的Web不安全因素以及相应的防范方法：
 
@@ -1225,14 +1235,3 @@ if ($date && date_format($date, $format) === $time) {
 }
 ?>
 ```
-
-### 您写过的 PHP 框架的特点，主要解决什么问题，与其他框架的不同点。
-### 请写出你常用的PHP框架，并且描述其功能、性能和先进性
-thinkphp,laravel,webman，hyperf等现在基本大同小异都是使用的Symfony和laravel的orm组件
-没什么大的区别了  
-但是webman基于workerman，hyperf基于swoole在网络编程上区别还是比较大，两个高性能  
-
-workerman和swoole都是php socket 服务器框架，都支撑长衔接、tcp和udp、websocket、异步、分布式布置等    
-workerman纯php写的，swoole是 php的c扩大，机能一定更高，百度、腾讯不少产物的server就是基于swoole的  
-workerman上手更快，文档更雄厚，社区活泼，社区基础做到有问必答。 (引荐进修： workerman教程)
-机能上Swoole毕竟是C言语开发的，在某些处所如内存治理、数据结构、通信协议剖析上一定要比PHP开发的workerman高，对入门的要求相对也高一点   
