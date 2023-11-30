@@ -3,12 +3,12 @@ branches: {
   }
 fileChange:
   /chapter_1:
-    newFile: !uuid 'e13225e35da2f7c8c09293d8eff70cdac89963a7'
-    oldFile: !uuid 'd352447416448e22361a9f0386d5630e54a937b1'
+    newFile: !uuid '6f15b2481d92fe88f7ac7fc2b39b974d70e03e33'
+    oldFile: !uuid 'e13225e35da2f7c8c09293d8eff70cdac89963a7'
   /chapter_1/base3.md:
-    newFile: !uuid 'c69132a7715b2dee835de596c5a2c310783f8726'
-    oldFile: !uuid 'a7099379e78038088fa39d452f14af99805a9bf6'
-gitCommitId: !uuid 'b4b00ca3af7ac9bba3674729d50014d8990e460a'
+    newFile: !uuid 'c00bfbbb7a79f4a70cc9db55446e77e2cafc9e10'
+    oldFile: !uuid 'c69132a7715b2dee835de596c5a2c310783f8726'
+gitCommitId: !uuid '7f503e3152415f1fb8e5c16e2238469fc5a5b6e2'
 renames: {
   }
-revisionId: 23
+revisionId: 24
