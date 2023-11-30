@@ -1212,17 +1212,27 @@ mhash和mcrypt算法的扩展
 ```
 
 ### 使用7行内代码判断一个字符串是否是合法的日期模式:2018-01-115:15:55。
-
-### 出现性能瓶颈如何定位解决?
+```php
+<?php
+$time = "2022-01-01 12:00:00";
+$format = "Y-m-d H:i:s";
+ 
+$date = date_create_from_format($format, $time);
+if ($date && date_format($date, $format) === $time) {
+    echo "时间格式合法";
+} else {
+    echo "时间格式不合法";
+}
+?>
+```
 
 ### 您写过的 PHP 框架的特点，主要解决什么问题，与其他框架的不同点。
-
-### 简单描述 PHP的垃圾收集机制是怎样的。
-
-### 设计一个缓存系统。写出思路。画出图。考虑命中，生存期等多种要素
-
 ### 请写出你常用的PHP框架，并且描述其功能、性能和先进性
+thinkphp,laravel,webman，hyperf等现在基本大同小异都是使用的Symfony和laravel的orm组件
+没什么大的区别了  
+但是webman基于workerman，hyperf基于swoole在网络编程上区别还是比较大，两个高性能  
 
-### 简述消息队列的原理和作用。消息队列有哪些特征?你用过哪些消息队列的实现
-
-
+workerman和swoole都是php socket 服务器框架，都支撑长衔接、tcp和udp、websocket、异步、分布式布置等    
+workerman纯php写的，swoole是 php的c扩大，机能一定更高，百度、腾讯不少产物的server就是基于swoole的  
+workerman上手更快，文档更雄厚，社区活泼，社区基础做到有问必答。 (引荐进修： workerman教程)
+机能上Swoole毕竟是C言语开发的，在某些处所如内存治理、数据结构、通信协议剖析上一定要比PHP开发的workerman高，对入门的要求相对也高一点   
