@@ -2,43 +2,22 @@
 branches: {
   }
 fileChange:
+  /SUMMARY.md:
+    newFile: !uuid '5a0a6fc34689cbfc064650ff366832479ab0e7f5'
+    oldFile: !uuid 'cee384c792baf87d7abe75467af395efc87e4d44'
   /chapter_1:
-    newFile: !uuid 'a6a85873a4dbe2880f870ca2980904925e77bdbc'
-    oldFile: !uuid '6f15b2481d92fe88f7ac7fc2b39b974d70e03e33'
+    newFile: !uuid '686dfdc0e27062365a8a4ad60110790bf6b4f498'
+    oldFile: !uuid 'a6a85873a4dbe2880f870ca2980904925e77bdbc'
   /chapter_1/base3.md:
-    newFile: !uuid '12298c362a7716a26546b18fa935bd6b757fad10'
-    oldFile: !uuid 'c00bfbbb7a79f4a70cc9db55446e77e2cafc9e10'
+    newFile: !uuid 'c0567b681f02fae7cf976eb1b4dc9a8d5a98eba5'
+    oldFile: !uuid '12298c362a7716a26546b18fa935bd6b757fad10'
   /chapter_2:
-    newFile: !uuid '65c4b253664b36b24af0ac9f830ba605d5c43871'
-    oldFile: !uuid '5341aca99adfff938639cd23416093e534a39bd6'
-  /chapter_2/elasticsearch.md:
-    newFile: !uuid '721941e36abb39e28c5b4df0159c28692a640c4b'
-    oldFile: !uuid '2bc959131e7906285bd27a5c0b69ae8011c29cb1'
+    newFile: !uuid '8ad8abd26e6ec5f8b1404b0620e8cfd1d1cd2fd6'
+    oldFile: !uuid '65c4b253664b36b24af0ac9f830ba605d5c43871'
   /chapter_2/mysql.md:
-    newFile: !uuid 'f64c3c7fe89601542426839d971cb689651747f3'
-    oldFile: !uuid '499e9d327672d85eddb30d824a226fc6cb0d4207'
-  /chapter_2/pgsql.md:
-    newFile: !uuid '09f7bf642f4affac40751c6634d7ffc1a6fc580a'
-    oldFile: !uuid '7b7ef1200470281649303e37b37abd2e348d79d0'
-  /chapter_2/redis.md:
-    newFile: !uuid 'a010ba94d600b34b3cb39f3ceb27193f7a57056c'
-    oldFile: !uuid '2bc959131e7906285bd27a5c0b69ae8011c29cb1'
-  /chapter_4:
-    newFile: !uuid '19b52faa42362300a85118e9b55bcb186c433acc'
-    oldFile: !uuid '2cfb38f73c1ab97f5fa741d294f81869ac9f72f5'
-  /chapter_4/docker.md:
-    newFile: !uuid 'aec31784b83c445674ffd02ed77fa93d7665db90'
-    oldFile: null
-  /images:
-    newFile: !uuid 'de9b5018cda8617ff62839c3aebda6a01b1c68dd'
-    oldFile: !uuid 'aaabaa6d6c198b4905082830caa733053c66b54b'
-  /images/chapter_2:
-    newFile: !uuid 'bf7ecd3ed716af5ec02cce14231b2200416736eb'
-    oldFile: !uuid 'c2b093e01e27aa3bf9883b144dac7b28e325a442'
-  /images/chapter_2/4.png:
-    newFile: !uuid 'c7b6da86468f366458903d3dda35770f43076781'
-    oldFile: null
-gitCommitId: !uuid '7036a618a6f5223d55de6afb32ba632ee4270bf9'
+    newFile: !uuid '7a4130a50653857499a3aab0986ca38920b1bbff'
+    oldFile: !uuid 'f64c3c7fe89601542426839d971cb689651747f3'
+gitCommitId: !uuid '142f9a1aaa49f72ba79871598e4e8fe545b2a4a5'
 renames: {
   }
-revisionId: 25
+revisionId: 26
