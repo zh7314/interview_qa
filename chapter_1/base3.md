@@ -648,4 +648,33 @@ Peter的程序需要做如何的改进，可以从以下几个方面考虑：
 
 4. 性能优化。对程序进行性能优化，减少资源消耗，提高程序的稳定性和并发处理能力。
 
+### mysql_fetch_row()和mysql_fetch array()有什么分别?
+mysql_fetch_row() 和 mysql_fetch_array() 都是 PHP 中用于从 MySQL 数据库中获取数据的函数，它们的主要区别在于返回的数据类型不同。
+
+1. mysql_fetch_row():
+   - mysql_fetch_row() 函数从结果集中取得一行作为枚举数组，返回的是一个索引数组，其中的键值是数字，对应着查询结果中的列的位置。例如：
+     ```
+     $result = mysql_query("SELECT id, name FROM mytable");
+     while ($row = mysql_fetch_row($result)) {
+         echo $row[0] . " " . $row[1];
+     }
+     ```
+   在这个例子中，mysql_fetch_row() 函数返回的是一个索引数组，其中 $row[0] 对应着查询结果中的 id 列，$row[1] 对应着查询结果中的 name 列。
+
+2. mysql_fetch_array():
+   - mysql_fetch_array() 函数从结果集中取得一行作为关联数组或数字数组或同时为两者，返回的是一个混合数组，其中的键值可以是数字或者字符串，对应着查询结果中的列的位置或者列名。例如：
+     ```
+     $result = mysql_query("SELECT id, name FROM mytable");
+     while ($row = mysql_fetch_array($result)) {
+         echo $row[0] . " " . $row['name'];
+     }
+     ```
+   在这个例子中，mysql_fetch_array() 函数返回的是一个混合数组，其中 $row[0] 和 $row['id'] 都对应着查询结果中的 id 列，$row['name'] 则对应着查询结果中的 name 列。
+
+总的来说，mysql_fetch_row() 返回的是一个索引数组，而 mysql_fetch_array() 返回的是一个混合数组，可以根据具体的业务需求和查询逻辑来选择使用哪个函数。
+
+但需要注意的是，mysql_fetch_array() 返回的数组比 mysql_fetch_row() 返回的数组要大，因此在处理大量数据时，mysql_fetch_row() 的效率可能会更高一些。
+
+另外，需要注意的是，mysql_fetch_row() 和 mysql_fetch_array() 都已经被标记为过时的函数，建议使用 mysqli 或者 PDO 扩展来代替。
+
 ### 网站优化:本站有商品 100万+，每款商品都有评论，评论按发布时间逆序排列;评论可以点赞评论区域前五条是点赞最多的评论。如何优化该评论系统，以支撑高负载的情况。
