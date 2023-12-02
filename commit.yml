@@ -3,21 +3,21 @@ branches: {
   }
 fileChange:
   /SUMMARY.md:
-    newFile: !uuid '5a0a6fc34689cbfc064650ff366832479ab0e7f5'
-    oldFile: !uuid 'cee384c792baf87d7abe75467af395efc87e4d44'
-  /chapter_1:
-    newFile: !uuid '686dfdc0e27062365a8a4ad60110790bf6b4f498'
-    oldFile: !uuid 'a6a85873a4dbe2880f870ca2980904925e77bdbc'
-  /chapter_1/base3.md:
-    newFile: !uuid 'c0567b681f02fae7cf976eb1b4dc9a8d5a98eba5'
-    oldFile: !uuid '12298c362a7716a26546b18fa935bd6b757fad10'
+    newFile: !uuid 'c502d7133d26e694678f22bd4171ca89da11291d'
+    oldFile: !uuid '5a0a6fc34689cbfc064650ff366832479ab0e7f5'
   /chapter_2:
-    newFile: !uuid '8ad8abd26e6ec5f8b1404b0620e8cfd1d1cd2fd6'
-    oldFile: !uuid '65c4b253664b36b24af0ac9f830ba605d5c43871'
+    newFile: !uuid '4a897b9941e0eddb84510e5c193c439a946b6f9d'
+    oldFile: !uuid '8ad8abd26e6ec5f8b1404b0620e8cfd1d1cd2fd6'
   /chapter_2/mysql.md:
-    newFile: !uuid '7a4130a50653857499a3aab0986ca38920b1bbff'
-    oldFile: !uuid 'f64c3c7fe89601542426839d971cb689651747f3'
-gitCommitId: !uuid '142f9a1aaa49f72ba79871598e4e8fe545b2a4a5'
-renames: {
-  }
-revisionId: 26
+    newFile: null
+    oldFile: !uuid '7a4130a50653857499a3aab0986ca38920b1bbff'
+  /chapter_2/mysql1.md:
+    newFile: !uuid '6ccbec3bf280ad9ac87287a90bedaad5ee73f9a0'
+    oldFile: null
+  /chapter_2/mysql2.md:
+    newFile: !uuid 'a2d233df31a5779b85dc14134f9ffb480fcae973'
+    oldFile: null
+gitCommitId: !uuid '954ebb6e6680f86c04ce1e8479946749516d0855'
+renames:
+  /chapter_2/mysql1.md: /chapter_2/mysql.md
+revisionId: 27
