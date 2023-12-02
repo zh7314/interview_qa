@@ -1079,9 +1079,10 @@ Redis和Memcached都是内存中的键值存储系统，用于缓存和提高数
 
 ### mysql左连接中的on and 和on where 的区别
 例: 
+```
 select a.* from a left join b on a.id=b.id and a.size = 20
 select a.* from a left join b on a.id=b.id where a.size = 20
-
+```
 在MySQL中，LEFT JOIN 是一种连接表的方式，而 ON 和 WHERE 则是用来指定连接条件的两种不同方式。它们的区别如下：
 
 1. 使用 ON 进行连接条件指定：
@@ -1159,11 +1160,6 @@ select a.* from a left join b on a.id=b.id where a.size = 20
 
 总的来说，表和视图都是 MySQL 中用于存储数据的对象，它们有着不同的作用和用法，但它们之间也存在一定的联系。根据实际的业务需求和数据处理的场景来选择合适的对象。
 
-### 根据下面的数据写一条你认为最优的SQL查询出投资金额大于2000，uid为6，投资项目id为5的记录。
-
-
-
-### 有应用数据40万，其中有2万是照名单应用不显示出来。取20条不在黑名单的记录应用app表
 
 
 
