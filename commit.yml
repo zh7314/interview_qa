@@ -3,21 +3,54 @@ branches: {
   }
 fileChange:
   /SUMMARY.md:
-    newFile: !uuid 'c502d7133d26e694678f22bd4171ca89da11291d'
-    oldFile: !uuid '5a0a6fc34689cbfc064650ff366832479ab0e7f5'
+    newFile: !uuid '9a6abdb16d66f67293ac6b1c0539f07a8ab8d870'
+    oldFile: !uuid 'c502d7133d26e694678f22bd4171ca89da11291d'
+  /chapter_1:
+    newFile: !uuid 'f6485c614eccd95c4b2267e48f3e75a2145e0db0'
+    oldFile: !uuid '686dfdc0e27062365a8a4ad60110790bf6b4f498'
+  /chapter_1/base3.md:
+    newFile: !uuid 'a71da6a9e319d8cde50f32f35c8d6aa9acf1a7bd'
+    oldFile: !uuid 'c0567b681f02fae7cf976eb1b4dc9a8d5a98eba5'
+  /chapter_1/base4.md:
+    newFile: !uuid '6559129ad106eb85c834a52cf9d33ff74a66a0e9'
+    oldFile: null
+  /chapter_1/linux.md:
+    newFile: !uuid '7408b134c5705a056200435bcac1224d68ffa71a'
+    oldFile: !uuid '4555490513af5f65728e1e08503c628213de1882'
   /chapter_2:
-    newFile: !uuid '4a897b9941e0eddb84510e5c193c439a946b6f9d'
-    oldFile: !uuid '8ad8abd26e6ec5f8b1404b0620e8cfd1d1cd2fd6'
-  /chapter_2/mysql.md:
-    newFile: null
-    oldFile: !uuid '7a4130a50653857499a3aab0986ca38920b1bbff'
+    newFile: !uuid 'dee474b5dece065c0b72b8f5ffe7c9c87368f987'
+    oldFile: !uuid '4a897b9941e0eddb84510e5c193c439a946b6f9d'
   /chapter_2/mysql1.md:
-    newFile: !uuid '6ccbec3bf280ad9ac87287a90bedaad5ee73f9a0'
-    oldFile: null
+    newFile: !uuid '0a4cd5df2ebcf179ef3fb8bf0e5e852c169f4d05'
+    oldFile: !uuid '6ccbec3bf280ad9ac87287a90bedaad5ee73f9a0'
   /chapter_2/mysql2.md:
-    newFile: !uuid 'a2d233df31a5779b85dc14134f9ffb480fcae973'
+    newFile: !uuid '0ab5de16e8f20c06419202210517c396431e4389'
+    oldFile: !uuid 'a2d233df31a5779b85dc14134f9ffb480fcae973'
+  /chapter_3:
+    newFile: !uuid '42d55ebd62e787693bd71438bf48ce9570a56d4f'
+    oldFile: !uuid 'bdbb9267e6f3537fef8627c462c193c1b6fe1109'
+  /chapter_3/base.md:
+    newFile: !uuid '8136272304b09b576b6d6c89c283fa1439e74eef'
+    oldFile: !uuid '2bc959131e7906285bd27a5c0b69ae8011c29cb1'
+  /chapter_4:
+    newFile: !uuid 'a567a03db2a528b6215099ecc126a124f09ab35e'
+    oldFile: !uuid '19b52faa42362300a85118e9b55bcb186c433acc'
+  /chapter_4/nginx.md:
+    newFile: !uuid '180f1fa04b60d20d98d1dd08d8c80d8010da02b2'
+    oldFile: !uuid 'aec31784b83c445674ffd02ed77fa93d7665db90'
+  /images:
+    newFile: !uuid 'd6730fdc4667057a7da48e889e688d0d1b6fac5e'
+    oldFile: !uuid 'de9b5018cda8617ff62839c3aebda6a01b1c68dd'
+  /images/chapter_2:
+    newFile: !uuid '0f6cd0d65a0b2154d19420cc189786dadb2d5aa1'
+    oldFile: !uuid 'bf7ecd3ed716af5ec02cce14231b2200416736eb'
+  /images/chapter_2/5.png:
+    newFile: !uuid 'ba4830eaacec7e500b18ccf447e70d6f7f0ffbbe'
     oldFile: null
-gitCommitId: !uuid '954ebb6e6680f86c04ce1e8479946749516d0855'
-renames:
-  /chapter_2/mysql1.md: /chapter_2/mysql.md
-revisionId: 27
+  /images/chapter_2/6.png:
+    newFile: !uuid 'a5b189bef9fede0de2072f11ca64767a1a6b5df3'
+    oldFile: null
+gitCommitId: !uuid '12d5aac145e4b189f2f13feca79f17502df2d03f'
+renames: {
+  }
+revisionId: 28
