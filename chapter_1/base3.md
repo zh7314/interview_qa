@@ -677,4 +677,500 @@ mysql_fetch_row() 和 mysql_fetch_array() 都是 PHP 中用于从 MySQL 数据�
 
 另外，需要注意的是，mysql_fetch_row() 和 mysql_fetch_array() 都已经被标记为过时的函数，建议使用 mysqli 或者 PDO 扩展来代替。
 
-### 网站优化:本站有商品 100万+，每款商品都有评论，评论按发布时间逆序排列;评论可以点赞评论区域前五条是点赞最多的评论。如何优化该评论系统，以支撑高负载的情况。
+### PHP编译安装 编译php7.4和php8.0编译安装，pkg-config详情
+官网连接：https://www.php.net/manual/zh/migration74.other-changes.php#migration74.other-changes.pkg-config
+
+一些扩展已经迁移到只使用 pkg-config 来检测库的依赖性。一般来说，这意味着不再用  --with-foo-dir=DIR 或类似的参数，而是使用 --with-foo。  
+自定义库的路径可以通过向   PKG_CONFIG_PATH 添加额外的目录，或通过 FOO_CFLAGS 和 FOO_LIBS 来明确指定。  
+以下扩展和 SAPI 会受到影响：
+```
+CURL:
+--with-curl 选项不再接受一个目录。
+Enchant:
+--with-enchant 选项不再接受一个目录。
+FPM:
+--with-fpm-systemd now uses only pkg-config for libsystem checks. The libsystemd minimum required version is 209.
+GD:
+--with-gd 改变为 --enable-gd (whether to enable the extension at all) 和 --with-external-gd (to opt into using an external libgd, rather than the bundled one).
+--with-png-dir 参数被移除。需要 libpng 支持。
+--with-zlib-dir 参数被移除。需要 zlib 支持。
+--with-freetype-dir 改变为 --with-freetype
+--with-jpeg-dir 改变为 --with-jpeg
+--with-webp-dir 改变为 --with-webp
+--with-xpm-dir 改变为 --with-xpm
+IMAP:
+--with-kerberos-systemd 选项不再接受一个目录。
+Intl:
+--with-icu-dir 被移除。如果使用了 --enable-intl 参数，需要 libicu 支持。
+LDAP:
+--with-ldap-sasl 选项不再接受一个目录。
+Libxml:
+--with-libxml-dir 被移除。
+--enable-libxml 改变为 --with-libxml。
+--with-libexpat-dir 被重命名为 --with-expat 并且该选项不再接受一个目录。
+Litespeed:
+--with-litespeed 改变为 --enable-litespeed。
+Mbstring:
+--with-onig 被移除。如果指定了 --disable-mbregex 参数，则需要 libonig 支持。
+ODBC:
+--with-iodbc 选项不再接受一个目录。
+--with-unixODBC without a directory now uses pkg-config (preferred). Directory is still accepted for old versions without libodbc.pc.
+OpenSSL:
+--with-openssl 选项不再接受一个目录。
+PCRE:
+--with-pcre-regex 被移除。Instead --with-external-pcre is provided to opt into using an external PCRE library, rather than the bundled one.
+PDO_SQLite:
+--with-pdo-sqlite 选项不再接受一个目录。
+Readline:
+--with-libedit 选项不再接受一个目录。
+Sodium:
+--with-sodium 选项不再接受一个目录。
+SQLite3:
+--with-sqlite3 选项不再接受一个目录。
+XSL:
+--with-xsl 选项不再接受一个目录。
+Zip:
+--with-libzip 被移除。
+--enable-zip 改变为 --with-zip。
+```
+
+注意：这里的是一些扩展扩展迁移了，但是有些第三方扩展库是没有做好的，例如libiconv，如果你其他扩展依赖的库没做*.pc文件来支持读取pkgconfig，那就无法链接成功，但是可以使用自定义库的路径可以通过向 PKG_CONFIG_PATH 添加额外的目录
+
+`这里都是php7.4以上的，包含php7.4`
+
+```
+[root@localhost pkgconfig]# pwd
+/usr/local/lib/pkgconfig
+[root@localhost pkgconfig]# ll
+total 12
+-rw-r--r-- 1 root root 341 Dec 28 17:26 libpcre2-8.pc
+-rw-r--r-- 1 root root 310 Dec 28 17:26 libpcre2-posix.pc
+-rw-r--r-- 1 root root 262 Dec 28 20:02 libzip.pc
+
+vi /etc/profile
+添加
+export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:$PKG_CONFIG_PATH
+
+source /etc/profile
+```
+
+libzip.pc的内容
+```
+prefix=/usr/local
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+zipcmp=/usr/local/bin/zipcmp
+
+Name: libzip
+Description: library for handling zip archives
+Version: 1.3.2
+Libs:  -L${libdir} -lzip -lbz2 -lz
+Cflags: -I${includedir}
+
+```
+
+可以增加多个PKG_CONFIG_PATH的路径
+```
+export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:$PKG_CONFIG_PATH
+export PKG_CONFIG_PATH=/opt/dav1d/dist/lib64/pkgconfig:$PKG_CONFIG_PATH
+```
+
+如果以上的还是不能找到需要链接的库文件，就只能通过 修改/etc/ld.so.conf 
+此文件记录了编译时使用的动态库的路径，也就是加载so库的路径
+vi /etc/ld.so.conf
+```
+include ld.so.conf.d/*.conf
+/usr/local/lib64
+/usr/local/lib
+/usr/lib
+/usr/lib64
+```
+ldconfig 生效配置文件
+
+默认情况下，编译器只会使用/lib和/usr/lib这两个目录下的库文件，而通常通过源码包进行安装时，如果不指定--prefix会将库安装在/usr/local目录下，而又没有在文件/etc/ld.so.conf中添加/usr/local/lib这个目录>。  
+这样虽然安装了源码包，但是使用时仍然找不到相关的.so库，就会报错。也就是说系统不知道安装了源码包。  
+对于此种情况有2种解决办法：   
+（1）在用源码安装时，用--prefix指定安装路径为/usr/lib。这样的话也就不用配置PKG_CONFIG_PATH  
+ (2) 直接将路径/usr/local/lib路径加入到文件/etc/ld.so.conf文件的中。在文件/etc/ld.so.conf中末尾直接添加：/usr/local/lib（这个方法给力！）  
+
+2022年9月16日13:26:15
+```
+yum -y install gcc gcc-c++ autoconf nss_ldap libjpeg libjpeg-devel libpng libpng-devel freetype freetype-devel libxml2 libxml2-devel zlib zlib-devel glibc glibc-devel glib2 glib2-devel bzip2 bzip2-devel ncurses ncurses-devel curl curl-devel e2fsprogs e2fsprogs-devel krb5 krb5-devel libidn libidn-devel openssl openssl-devel openldap openldap-devel openldap-clients openldap-servers pcre pcre-devel make wget vim cmake gd gd-devel libevent libevent-devel zip unzip libtool
+
+yum -y install make apr* autoconf automake curl-devel gcc gcc-c++ gtk+-devel zlib-devel openssl openssl-devel pcre-devel gd gettext gettext-devel  keyutils patch perl mpfr cpp glibc libgomp libstdc++-devel ppl cloog-ppl keyutils-libs-devel libcom_err-devel libsepol-devel libselinux-devel krb5-devel  libXpm* freetype freetype-devel freetype* fontconfig fontconfig-devel libjpeg* libpng* php-common php-gd ncurses* libtool* libxml2 libxml2-devel patch
+
+groupadd www
+useradd -r -g www www -s /sbin/nologin
+
+yum install gdbm-devel
+cp -frp /usr/lib64/libldap* /usr/lib/
+
+安装nginx
+
+./configure \
+--user=www \
+--group=www \
+--prefix=/usr/local/nginx \
+--conf-path=/usr/local/nginx/nginx.conf \
+--error-log-path=/usr/local/nginx/error.log \
+--http-log-path=/usr/local/nginx/access.log \
+--pid-path=/usr/local/nginx/nginx.pid \
+--with-http_stub_status_module \
+--with-http_ssl_module \
+--with-http_gzip_static_module \
+--with-pcre \
+--with-http_realip_module \
+--with-http_sub_module \
+--with-http_v2_module
+
+make && make install
+
+添加启动脚本
+vi /etc/systemd/system/nginx.service
+[Unit]
+Description=nginx
+After=network.target
+
+[Service]
+Type=forking
+ExecStart=/usr/local/nginx/sbin/nginx -c /usr/local/nginx/nginx.conf
+ExecReload=/usr/local/nginx/sbin/nginx -s reload
+ExecStop=/usr/local/nginx/sbin/nginx -s quit
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+
+重写脚本，需要重启daemon-reload
+systemctl daemon-reload
+
+虚拟机
+
+server {
+        listen 80;
+        server_name 127.0.0.1;
+
+        root   "/data/wwwroot/127";
+        index index.php index.html;
+        charset utf-8;
+        location / {
+            autoindex  off;
+        }
+        location ~ \.php(.*)$ {
+            fastcgi_pass   unix:/usr/local/php74/php-fpm.sock;
+            fastcgi_index  index.php;
+            fastcgi_split_path_info  ^((?U).+\.php)(/?.+)$;
+            fastcgi_param  SCRIPT_FILENAME  $document_root$fastcgi_script_name;
+            fastcgi_param  PATH_INFO  $fastcgi_path_info;
+            fastcgi_param  PATH_TRANSLATED  $document_root$fastcgi_path_info;
+            include        fastcgi_params;
+        }
+}
+
+安装php7.4
+
+./configure --prefix=/usr/local/php74 \
+--with-config-file-path=/usr/local/php74/etc \
+--with-fpm-user=www \
+--with-fpm-group=www \
+--with-mysqli=mysqlnd \
+--with-pdo-mysql=mysqlnd \
+--with-iconv-dir \
+--with-freetype-dir \
+--with-jpeg-dir \
+--with-png-dir \
+--with-zlib \
+--with-libxml-dir \
+--with-ldap=shared \
+--with-gdbm \
+--with-pear \
+--with-gettext \
+--with-curl \
+--with-xmlrpc \
+--with-openssl \
+--with-mhash \
+--with-gd \
+--enable-fpm \
+--enable-mysqlnd \
+--enable-mysqlnd-compression-support \
+--enable-xml \
+--enable-rpath \
+--enable-bcmath \
+--enable-shmop \
+--enable-sysvsem \
+--enable-inline-optimization \
+--enable-mbregex \
+--enable-mbstring \
+--enable-intl \
+--enable-ftp \
+--enable-gd-jis-conv \
+--enable-pcntl \
+--enable-sockets \
+--enable-zip \
+--enable-soap \
+--enable-fileinfo \
+--enable-opcache \
+--enable-maintainer-zts
+
+configure: WARNING: unrecognized options: --with-freetype-dir, --with-jpeg-dir, --with-png-dir, --with-libxml-dir, --with-gd, --enable-zip
+
+nginx包的路径
+cp php.ini-production /usr/local/php74/etc/php.ini
+
+pwd /usr/local/php74/etc
+cp php-fpm.conf.default php-fpm.conf
+
+pwd /usr/local/php74/etc/php-fpm.d
+cp www.conf.default www.conf
+
+php-fpm.conf
+pid = /usr/local/php74/php-fpm.pid
+
+www.conf 二选一
+listen = 127.0.0.1:9000
+listen = /usr/local/php74/php-fpm.sock
+
+error_log = /data/log/php74/php-fpm.log
+slowlog = /data/log/php74/slow.log
+
+vi /etc/systemd/system/php74-fpm.service
+
+[Unit]
+Description=php74-fpm
+After=syslog.target network.target
+
+[Service]
+Type=simple
+PIDFile=/usr/local/php74/php-fpm.pid
+ExecStart=/usr/local/php74/sbin/php-fpm -c /usr/local/php74/etc/php.ini -y /usr/local/php74/etc/php-fpm.conf
+ExecReload=/bin/kill -USR2 $MAINPID
+ExecStop=/bin/kill -SIGINT $MAINPID
+
+[Install]
+WantedBy=multi-user.target
+
+
+
+安装php8.0
+./configure --prefix=/usr/local/php80 \
+--with-config-file-path=/usr/local/php80/etc \
+--enable-fpm \
+--with-fpm-user=www \
+--with-fpm-group=www \
+--enable-mysqlnd \
+--with-mysqli=mysqlnd \
+--with-pdo-mysql=mysqlnd \
+--enable-mysqlnd-compression-support \
+--with-iconv-dir \
+--with-freetype-dir \
+--with-jpeg-dir \
+--with-png-dir \
+--with-zlib \
+--with-libxml-dir \
+--enable-xml \
+--disable-rpath \
+--enable-bcmath \
+--enable-shmop \
+--enable-sysvsem \
+--enable-inline-optimization \
+--with-curl \
+--enable-mbregex \
+--enable-mbstring \
+--enable-intl \
+--with-libmbfl \
+--enable-ftp \
+--with-gd \
+--enable-gd-jis-conv \
+--with-openssl \
+--with-mhash \
+--enable-pcntl \
+--enable-sockets \
+--with-xmlrpc \
+--enable-zip \
+--enable-soap \
+--with-gettext \
+--enable-fileinfo \
+--enable-opcache \
+--with-pear \
+--enable-maintainer-zts \
+--with-ldap=shared \
+--without-gdbm
+
+configure: WARNING: unrecognized options: --with-iconv-dir, --with-freetype-dir, --with-jpeg-dir, --with-png-dir, --with-libxml-dir, --enable-inline-optimization, --with-libmbfl, --with-gd, --with-xmlrpc, --enable-zip, --enable-maintainer-zts
+
+vi /etc/systemd/system/php80-fpm.service
+
+systemctl daemon-reload
+
+[Unit]
+Description=php80-fpm
+After=syslog.target network.target
+
+[Service]
+Type=simple
+PIDFile=/usr/local/php80/php-fpm.pid
+ExecStart=/usr/local/php80/sbin/php-fpm -c /usr/local/php80/etc/php.ini -y /usr/local/php80/etc/php-fpm.conf
+ExecReload=/bin/kill -USR2 $MAINPID
+ExecStop=/bin/kill -SIGINT $MAINPID
+
+[Install]
+WantedBy=multi-user.target
+
+其他和7.4是一样的
+nginx包的路径
+cp php.ini-production /usr/local/php80/etc/php.ini
+
+pwd /usr/local/php80/etc
+cp php-fpm.conf.default php-fpm.conf
+
+pwd /usr/local/php80/etc/php-fpm.d
+cp www.conf.default www.conf
+
+php-fpm.conf
+pid = /usr/local/php80/php-fpm.pid
+
+www.conf 二选一
+listen = 127.0.0.1:9000
+listen = /usr/local/php80/php-fpm.sock
+
+error_log = /data/log/php80/php-fpm.log
+slowlog = /data/log/php80/slow.log
+```
+
+### 网站优化:本站有商品100万+，每款商品都有评论，评论按发布时间逆序排列;评论可以点赞评论区域前五条是点赞最多的评论。如何优化该评论系统，以支撑高负载的情况。
+
+1. 数据库优化：使用合适的数据库引擎，对评论数据进行索引优化，以提高查询效率和降低数据库负载。
+
+2. 缓存机制：使用缓存技术对热门商品的评论进行缓存，减少数据库的读取压力。例如redis
+
+3. 异步处理：评论的发布和点赞操作可以使用异步处理，减少对主线程的阻塞，提高系统的并发处理能力。
+
+4. 分布式架构：采用分布式架构，将评论系统拆分成多个服务，通过负载均衡技术分发请求，提高系统的承载能力。
+
+5. CDN加速：将评论系统的静态资源（如用户头像、评论图片等）通过CDN加速，减少服务器的负载压力。
+
+6. 安全防护：加强对评论系统的安全防护，防止恶意攻击和注入，保障系统的稳定性和安全性。
+
+7. 实时监控：建立实时监控系统，对评论系统的各项指标进行监控和报警，及时发现并解决系统的异常情况。
+
+
+### php导出超大csv导出方法，读取超大文件或者接受超大数组，防止内存溢出
+基本思路就是，知道总数之后分割成2万一个数组进行查询，最后独立写入csv，避免数据过大导致溢出
+
+速度还不错，在php7下，机器I5 8G内存，128G,SSD,52W多条，大概也就30秒，出来整个文件38.2M
+```
+$per = 10000; 37秒
+$per = 20000; 34秒
+$per = 30000; 的时候速度最快29秒左右
+$per = 40000;30-31秒
+```
+所以建议在30000步幅，比较好，我的环境是windows 32位，64位或许会更好
+
+建议导入文件过多就zip压缩之后再下载
+
+laravel 写的demo  2018年6月19日18:13:26
+```php
+  $start = time();
+        set_time_limit(0);
+        ini_set('memory_limit', '512M');
+        //获取总数
+        $count = DataChinaYearData::count();
+        //526672
+        $per = 30000;
+
+        $section = array();
+        for ($i = 0; $i <= $count; $i += $per) {
+            $section[] = $i;
+        }
+        if (end($section) < $count) {
+            $section[] = $count;
+        }
+        //清理输出流的防止乱码
+        ob_flush();
+        flush();
+        $fp = fopen('file.csv', 'w');
+
+        foreach ($section as $k => $v) {
+            $list = array();
+            $list = DataChinaYearData::offset($v)->limit($per)->get()->toArray();
+            foreach ($list as $fields) {
+                fputcsv($fp, $fields);
+            }
+            unset($list); //防止溢出
+            ob_flush();
+            flush();
+        }
+        fclose($fp);
+        $end = time();
+
+        $time = $end - $start;
+        echo $time . '秒';
+```
+
+另一种写法，全部使用迭代器去操作
+
+```php
+ $start = time();
+        set_time_limit(0);
+
+        $fp = fopen('file.csv', 'w');
+        foreach (new \ArrayObject(DataChinaYearData::get()->toarray()) as $k => $v) {
+            fputcsv($fp, $v);
+        }
+        fclose($fp);
+        $end = time();
+        $time = $end - $start;
+        echo $time . '秒';
+```
+原理也很简单，pdo就是迭代器，直接使用数组迭代器赋值，不使用变量接收就不会内存溢出
+
+测试了2次，39秒和40秒，显然这样的速度就慢了一些，可以通过逻辑优化的就使用逻辑优化，纯靠语言特性优化有时候是方便了写代码但是代码思维逻辑就差多了
+
+如果想低内存导出超大excel，可以使用高性能扩展xlswriter
+```php
+开启 ZIP64
+$config = ['path' => './tests'];
+$excel  = new \Vtiful\Kernel\Excel($config);
+
+// ConstMemory 默认开启 ZIP64
+$fileObject = $excel->constMemory('tutorial01.xlsx');
+$fileHandle = $fileObject->getHandle();
+
+$format    = new \Vtiful\Kernel\Format($fileHandle);
+$boldStyle = $format->bold()->toResource();
+
+$fileObject->setRow('A1', 10, $boldStyle) // 写入数据前设置行样式
+    ->header(['name', 'age'])
+    ->data([['viest', 21]])
+    ->output();
+关闭 ZIP64
+$config = ['path' => './tests'];
+$excel  = new \Vtiful\Kernel\Excel($config);
+
+// 第三个参数 False 即为关闭 ZIP64
+$fileObject = $excel->constMemory('tutorial01.xlsx', NULL, false);
+$fileHandle = $fileObject->getHandle();
+
+$format    = new \Vtiful\Kernel\Format($fileHandle);
+$boldStyle = $format->bold()->toResource();
+
+$fileObject->setRow('A1', 10, $boldStyle) // 写入数据前设置行样式
+    ->header(['name', 'age'])
+    ->data([['viest', 21]])
+    ->output();
+```
+
+### 某个端口应用 偶尔出问题 不允许重启,你会怎么找问题
+1. 使用日志工具：通过查看应用程序的日志文件，可以找到问题发生的时间点和具体错误信息，帮助定位问题所在。
+
+2. 监控工具：使用监控工具对应用程序的性能和运行状态进行实时监控，当出现问题时可以及时发现并进行分析。
+
+3. 排查网络问题：检查网络连接是否稳定，可能是网络问题导致端口应用偶尔出问题。
+
+4. 分析代码：对应用程序的代码进行分析，查找可能存在的bug或者逻辑错误。
+
+5. 联系厂商或开发人员：如果以上方法无法解决问题，可以联系应用程序的厂商或者开发人员寻求帮助，他们可能有更深入的了解和解决问题的经验。
+
+
