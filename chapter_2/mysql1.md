@@ -555,10 +555,249 @@ LOAD DATA [LOW_PRIORITY | CONCURRENT] [LOCAL] INFILE 'file_name'
 在InnoDB内部会维护一个redo日志文件，我们也可以叫做事务日志文件。事务日志会存储每一个InnoDB表数据的记录修改。当InnoDB启动时，InnoDB会检查数据文件和事务日志，并执行两个步骤：它应用（前滚）已经提交的事务日志到数据文件，并将修改过但没有提交的数据进行回滚操作
 
 
+### 事务的隔离级别有哪些？MySQL的默认隔离级别是什么？
+
+读未提交（Read Uncommitted）  
+读已提交（Read Committed）  
+可重复读（Repeatable Read）  
+串行化（Serializable）  
+
+Mysql默认的事务隔离级别是可重复读(Repeatable Read)
+
+什么是幻读，脏读，不可重复读呢？   
+事务A、B交替执行，事务A被事务B干扰到了，因为事务A读取到事务B未提交的数据，这就是脏读。  
+在一个事务范围内，两个相同的查询，读取同一条记录，却返回了不同的数据，这就是不可重复读。  
+事务A查询一个范围的结果集，另一个并发事务B往这个范围中插入/删除了数据，并静悄悄地提交，然后事务A再次查询相同的范围，两次读取得到的结果集不一样了，这就是幻读。
+
+### MySQL数据库cpu飙升的话，要怎么处理呢？
+
+排查过程：  
+（1）使用top 命令观察，确定是mysqld导致还是其他原因。  
+（2）如果是mysqld导致的，show processlist，查看session情况，确定是不是有消耗资源的sql在运行。  
+（3）找出消耗高的 sql，看看执行计划是否准确， 索引是否缺失，数据量是否太大。
+
+处理：  
+（1）kill 掉这些线程(同时观察 cpu 使用率是否下降)
+（2）进行相应的调整(比如说加索引、改 sql、改内存参数) 
+（3）重新跑这些 SQL。
+
+其他情况：  
+也有可能是每个 sql 消耗资源并不多，但是突然之间，有大量的 session 连进来导致 cpu 飙升，这种情况就需要跟应用一起来分析为何连接数会激增，再做出相应的调整，比如说限制连接数等
+
+### MySQL常见的函数？
+```
+聚合函数：avg,min,max,count,sum,
+字符串处理函数：
+合并字符串函数：concat(str1,str2,str3…)
+比较字符串大小函数：strcmp(str1,str2)
+获取字符串字节数函数：length(str)
+获取字符串字符数函数：char_length(str)
+字母大小写转换函数：大写：upper(x),ucase(x)；小写lower(x),lcase(x)
+处理数值的函数:
+绝对值函数：abs(x)
+向上取整函数：ceil(x)
+向下取整函数:floor(x)
+取模函数：mod(x,y)
+随机数函数：rand()
+四舍五入函数：round(x,y)
+数值截取函数：truncate(x,y)
+用于处理时间日期的函数:
+获取当前日期：curdate()，current_date()
+获取当前时间：curtime()，current_time()
+获取当前日期时间：now()
+从日期中选择出月份数：month(date),monthname(date)
+从日期中选择出周数：week(date)
+从日期中选择出周数：year(date)
+从时间中选择出小时数：hour(time)
+从时间中选择出分钟数：minute(time)
+从时间中选择出今天是周几：weekday(date),dayname(date)
+```
+
+### 列举创建索引但是无法命中索引的8种情况。
+1、查询条件中有or、not in、not exist等  
+2、小表查询  
+3、like查询是以%开头  
+4、如果列类型是字符串，那一定要在条件中将数据使用引号引用起来,否则不使用索引  
+5、没有使用索引字段查询  
+6、对索引列进行运算，需要建立函数索引  
+7、单独引用联合索引中的非第一位置的索引  
+8、没有查询条件  
+
+### 如何开启慢日志查询？
+参数说明：
+slow_query_log： 慢查询开启状态  
+slow_query_log_file：慢查询日志存放的位置（这个目录需要MySQL的运行帐号的可写权限，一般设置为MySQL的数据存放目录）  
+long_query_time：查询超过多少秒才记录  
+
+开启慢日志查询方法一：全局变量设置    
+1、将 slow_query_log 全局变量设置为“ON”状态。   
+指令示例：mysql> set global   slow_query_log='ON';    
+2、设置慢查询日志存放的位置：  
+mysql> set global slow_query_log_file='/usr/local/mysql/data/slow.log';    
+3、查询超过1秒就记录：  
+mysql> set global long_query_time=1;
+
+开启慢日志查询方法二： 配置文件设置
+```
+修改配置文件my.cnf，在[mysqld]下的下方加入：
+[mysqld]
+slow_query_log = ON
+slow_query_log_file = /usr/local/mysql/data/slow.log
+long_query_time = 1    
+```
+修改完参数后重启数据库服务就可以了
+
+### left join、right join以及inner join的区别
+left join 左关联，主表在左边，右边为从表。如果左侧的主表中没有关联字段，会用null 填满  
+right join 右关联 主表在右边和letf join相反  
+inner join 内关联只会显示主表和从表相关联的字段，不会出现null  
+
+### 说一说Drop、Delete与Truncate的共同点和区别
+第一种回答  
+Drop、Delete、Truncate都表示删除，但是三者有一些差别：
+
+Delete用来删除表的全部或者一部分数据行，执行Delete之后，用户需要提交(commmit)或者回滚(rollback)来执行删除或者撤销删除，会触发这个表上所有的delete触发器。
+
+Truncate删除表中的所有数据，这个操作不能回滚，也不会触发这个表上的触发器，TRUNCATE比Delete更快，占用的空间更小。
+
+Drop命令从数据库中删除表，所有的数据行，索引和权限也会被删除，所有的DML触发器也不会被触发，这个命令也不能回滚。
+
+因此，在不再需要一张表的时候，用Drop；在想删除部分数据行时候，用Delete；在保留表而删除所有数据的时候用Truncate。
+
+第二种回答  
+
+Drop直接删掉表;  
+Truncate删除表中数据，再插入时自增长id又从1开始 ;  
+Delete删除表中数据，可以加where字句。  
+
+具体解析
+```
+DELETE语句执行删除的过程是每次从表中删除一行，并且同时将该行的删除操作作为事务记录在日志中保存以便进行进行回滚操作。TRUNCATE TABLE 则一次性地从表中删除所有的数据并不把单独的删除操作记录记入日志保存，删除行是不能恢复的。并且在删除的过程中不会激活与表有关的删除触发器。执行速度快。  
+
+表和索引所占空间。当表被TRUNCATE 后，这个表和索引所占用的空间会恢复到初始大小，而DELETE操作不会减少表或索引所占用的空间。drop语句将表所占用的空间全释放掉。 
+
+一般而言，drop > truncate > delete  
+
+应用范围。TRUNCATE 只能对TABLE；
+DELETE可以是table和view
+TRUNCATE 和DELETE只删除数据，而DROP则删除整个表（结构和数据）。
+
+truncate与不带where的delete ：只删除数据，而不删除表的结构（定义）drop语句将删除表的结构被依赖的约束（constrain),触发器（trigger)索引（index);依赖于该表的存储过程/函数将被保留，但其状态会变为：invalid。
+
+delete语句为DML（Data Manipulation Language),这个操作会被放到 rollback segment中,事务提交后才生效。如果有相应的 tigger,执行的时候将被触发。
+truncate、drop是DDL（Data Define Language),操作立即生效，原数据不放到 rollback segment中，不能回滚
+
+在没有备份情况下，谨慎使用 drop 与 truncate。要删除部分数据行采用delete且注意结合where来约束影响范围。回滚段要足够大。要删除表用drop;若想保留表而将表中数据删除，如果与事务无关，用truncate即可实现。如果和事务有关，或老是想触发trigger,还是用delete。
+
+Truncate table 表名 速度快,而且效率高,因为: truncate table 在功能上与不带 WHERE 子句的 DELETE 语句相同：二者均删除表中的全部行。但 TRUNCATE TABLE 比 DELETE 速度快，且使用的系统和事务日志资源少。DELETE 语句每次删除一行，并在事务日志中为所删除的每行记录一项。TRUNCATE TABLE 通过释放存储表数据所用的数据页来删除数据，并且只在事务日志中记录页的释放。
+
+TRUNCATE TABLE 删除表中的所有行，但表结构及其列、约束、索引等保持不变。新行标识所用的计数值重置为该列的种子。如果想保留标识计数值，请改用 DELETE。如果要删除表定义及其数据，请使用 DROP TABLE 语句。
+
+对于由 FOREIGN KEY 约束引用的表，不能使用 TRUNCATE TABLE，而应使用不带 WHERE 子句的 DELETE 语句。由于 TRUNCATE TABLE 不记录在日志中，所以它不能激活触发器。
+```
+
+### MySQL索引主要使用的两种数据结构是什么？
+哈希索引，对于哈希索引来说，底层的数据结构肯定是哈希表，因此在绝大多数需求为单条记录查询的时候，可以选择哈希索引，查询性能最快；其余大部分场景，建议选择BTree索引
+
+BTree索引，Mysql的BTree索引使用的是B树中的B+Tree，BTREE索引就是一种将索引值按一定的算法，存入一个树形的数据结构中（二叉树），每次查询都是从树的入口root开始，依次遍历node，获取leaf。
+
+但对于主要的两种存储引擎（MyISAM和InnoDB）的实现方式是不同的。
+
+### MySQL中exists和in的区别
+1. EXISTS:
+- EXISTS是一个谓词，用于检查子查询中是否存在结果。
+- 当子查询返回至少一行时，EXISTS返回TRUE，否则返回FALSE。
+- 通常与子查询结合使用，用于在主查询中检查子查询的结果是否存在。
+
+示例：
+```sql
+SELECT column1
+FROM table1
+WHERE EXISTS (SELECT column2 FROM table2 WHERE table1.id = table2.id);
+```
+
+2. IN:
+- IN操作符用于比较一个表达式与一组值中的任何一个值是否相等。
+- 当表达式与给定的值列表中的任何一个值相等时，IN操作符返回TRUE，否则返回FALSE。
+- 通常用于筛选满足特定条件的行。
+
+示例：
+```sql
+SELECT column1
+FROM table1
+WHERE column2 IN (value1, value2, value3);
+```
+
+总的来说，EXISTS用于检查子查询的结果是否存在，而IN用于比较表达式与一组值中的任何一个值是否相等。两者在用途和语法上略有不同。
+
+如果主查询的数据集大，则使用in关键字，效率高。   
+如果子查询的数据集大，则使用exist关键字,效率高。  
+
+### 你是否做过主从一致性校验，如果有，怎么做的，如果没有，你打算怎么做？
+主从一致性校验有多种工具 例如checksum、mysqldiff、pt-table-checksum等
+
+### 开放性问题：大表深度分页
+一个6亿的表a，一个3亿的表b，通过外间tid关联，你如何最快的查询出满足条件的第50000到第50200中的这200条数据记录。
+
+1、如果A表TID是自增长,并且是连续的,B表的ID为索引
+`select * from a,b where a.tid = b.id and a.tid>500000 limit 200;`
+
+2、如果A表的TID不是连续的,那么就需要使用覆盖索引.TID要么是主键,要么是辅助索引,B表ID也需要有索引。
+`select * from b , (select tid from a limit 50000,200) a where b.id = a .tid;`
 
 
+### 什么是存储过程？有哪些优缺点？
+存储过程是一些预编译的SQL语句。
+
+1、更加直白的理解：存储过程可以说是一个记录集，它是由一些T-SQL语句组成的代码块，这些T-SQL语句代码像一个方法一样实现一些功能（对单表或多表的增删改查），然后再给这个代码块取一个名字，在用到这个功能的时候调用他就行了。
+
+2、存储过程是一个预编译的代码块，执行效率比较高,一个存储过程替代大量T_SQL语句 ，可以降低网络通信量，提高通信速率,可以一定程度上确保数据安全
 
 
+### 使用索引查询一定能提高查询的性能吗？为什么
+通常,通过索引查询数据比全表扫描要快.但是我们也必须注意到它的代价.
+
+1、索引需要空间来存储,也需要定期维护, 每当有记录在表中增减或索引列被修改时,索引本身也会被修改. 这意味着每条记录的INSERT,DELETE,UPDATE将为此多付出4,5 次的磁盘I/O. 因为索引需要额外的存储空间和处理,那些不必要的索引反而会使查询反应时间变慢.使用索引查询不一定能提高查询性能,索引范围查询(INDEX RANGE SCAN)适用于两种情况:
+
+2、基于一个范围的检索,一般查询返回结果集小于表中记录数的30%
+
+3、基于非唯一性索引的检索
+
+### select …lock in share mode  select …for update的区别，推荐用谁？
+LOCK IN SHARE MODE  
+SELECT ... LOCK IN SHARE MODE走的是IS锁(意向共享锁)，即在符合条件的rows上都加了共享锁，这样的话，其他session可以读取这些记录，也可以继续添加IS锁，但是无法修改这些记录直到你这个加锁的session执行完成(否则直接锁等待超时)。
+
+SELECT ... FOR UPDATE  
+SELECT ... FOR UPDATE 走的是IX锁(意向排它锁)，即在符合条件的rows上都加了排它锁，其他session也就无法在这些记录上添加任何的S锁或X锁。如果不存在一致性非锁定读的话(读取快照)，那么其他session是无法读取和修改这些记录的，但是innodb有非锁定读(快照读并不需要加锁)
+
+for update锁表  
+InnoDB默认是行级别的锁，当有明确指定的主键时候，是行级锁。否则是表级别。
+
+for update的注意点  
+for update 仅适用于InnoDB，并且必须开启事务，在begin与commit之间才生效。  
+
+for update的加锁方式无非是比lock in share mode的方式多阻塞了select...lock in share mode的查询方式，并不会阻塞快照读(常规的select)  
+
+for update 和 for update nowait区别
+（前者阻塞其他事务，后者拒绝其他事务）
+
+for update锁住表或者锁住行，只允许当前事务进行操作（读写），其他事务被阻塞，直到当前事务提交或者回滚，被阻塞的事务自动执行
+
+for update nowait 锁住表或者锁住行，只允许当前事务进行操作（读写），其他事务被拒绝，事务占据的statement连接也会被断开
+
+总结:  
+LOCK IN SHARE MODE是共享锁，多个事务允许同时持有一行的读锁。  
+FOR UPDATE 是独占锁，事务用FOR UPDATE锁定行后，会阻塞其他事务对该行的写锁和读锁的获取，反之亦然。  
+任何行锁都不影响普通SELECT查询的快照读，保证了MySQL的并发能力。  
+LOCK IN SHARE MODE适合用于两张表存在业务关系上的一致性要求时的操作场景。  
+FOR UPDATE适用于操作同一张表时保证业务的一致性要求  
+
+共享锁在业务中使用，如果多次或者多个用户同时对某个数据加锁，就会出现死锁，独享所对于大多数业务场景更好，保障数据一致性
+
+### mysql分表
+
+
+### mysql分区
 
 
 
