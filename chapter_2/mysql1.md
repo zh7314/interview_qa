@@ -142,12 +142,14 @@ MySQL 的四种隔离级别如下：
 可重复读(REPEATABLE READ)：就是对一个记录读取多次的记录是相同的，比如对于一个数A读取的话一直是A，前后两次读取的A是一致的；可以阻止脏读和不可重复读，但幻读仍有可能发生
 
 可串行化(SERIALIZABLE)：在并发情况下，和串行化的读取的结果是一致的，没有什么不同，比如不会发生脏读和幻读；该级别可以防止脏读、不可重复读以及幻读
+
 ![image](../images/chapter_2/5.png)
 
 ### Innodb使用的是哪种隔离级别呢?
 MySQL InnoDB 存储引擎的默认支持的隔离级别是 REPEATABLE-READ（可重复读）
 
-原因： 与 SQL 标准不同的地方在于InnoDB 存储引擎在 REPEATABLE-READ（可重读）事务隔离级别 下使用的是 Next-Key Lock 锁算法 ，因此可以避免幻读的产生，这与其他数据库系统(如 SQL Server)是不同的。
+原因：   
+与 SQL 标准不同的地方在于InnoDB 存储引擎在 REPEATABLE-READ（可重读）事务隔离级别 下使用的是 Next-Key Lock 锁算法 ，因此可以避免幻读的产生，这与其他数据库系统(如 SQL Server)是不同的。
 
 所以 说InnoDB 存储引擎的默认支持的隔离级别是 REPEATABLE-READ（可重读） 已经可以完全保证事务的隔离性要 求，即达到了 SQL标准的SERIALIZABLE(可串行化)隔离级别。
 
@@ -794,11 +796,393 @@ FOR UPDATE适用于操作同一张表时保证业务的一致性要求
 
 共享锁在业务中使用，如果多次或者多个用户同时对某个数据加锁，就会出现死锁，独享所对于大多数业务场景更好，保障数据一致性
 
-### mysql分表
+### mysql分库分表
+MySQL的分库分表是指将一个数据库中的表按照一定的规则拆分到多个库或表中，以减少单库单表数据量过大而导致的性能问题。分库分表可以根据数据的某些特性进行拆分，比如按照时间、地域、业务类型等进行拆分。
+
+分库分表的好处包括：
+1. 提高查询性能：减少单库单表数据量，可以加快查询速度。
+2. 提高并发性能：减少单库的并发访问，减少锁竞争，提高并发性能。
+3. 方便数据维护：对于大数据库的数据维护和管理更加方便。
+4. 提高数据安全性：将敏感数据分散存储在不同的库中，提高数据安全性。
+
+分库分表的常见方式包括：  
+1， 水平分表：按照某个字段的取值范围进行拆分，比如按照时间范围进行拆分，将不同时间段的数据存储在不同的表中。  
+
+水平分区按照数据量，日期来建表，比如user_1000w,user_2000w,user_3000w
+日期 log_202310，log_202311，log_202312，log_202401等，这样对开发者是有一定要求的，建议在模型里面封装好工具类，不然会增大开发难度
+
+2， 垂直分表：按照字段的列进行拆分，将不同的列存储在不同的表中，比如将经常使用的列存储在一个表中，将不经常使用的列存储在另一个表中。
+
+根据具体也将部分大表，吧大表拆为，主表，主表业务1从表，主表业务2从表，主表业务3从表，主表业务N从表，这种拆分需要一定经验，不然sql查询变得很复杂，导致每次都是查一大堆表，如果业务表没建立好，索引没建立好，很容易造成数据库压力
+
+3， 水平垂直混合分表：结合水平和垂直分表的方式进行拆分，根据业务需求进行灵活的拆分。
+
+放弃建议：使用中间件
 
 
 ### mysql分区
+分区表是由多个相关的底层表实现，这些底层表也是由句柄对象表示，所以我们也可以直接访问各个分区，存储引擎管理分区和一个普通表没有任何不同，存储引擎也无须知道这是一个普通表是分区表的一部分。
+MySQL的分区实现依赖于存储引擎，不同的存储引擎对分区的支持程度不同。在MySQL 5.1版本之前，只有MyISAM和MERGE存储引擎支持分区。在MySQL 5.1版本之后，InnoDB存储引擎也开始支持分区。
 
+在分区表上的操作是按照下面的操作逻辑进行：   
+select 查询：   
+当查询一份分区表的时候，分区层先打开并锁住所有的 底层表，优化器判断是否可以过滤部分分区，然后再调 用对应的存储接口访问各个分区。 
 
+insert操作  
+当写入一条记录时，分区层打开并锁住所有底层表，然后确定那个分区接受这条记录，再将这条记录写入对应的底层表 
 
+delete操作   
+当删除一条记录是，分区层先打开并锁住所有底层表，mysql先确定对象分区，最后对相应的底层表进行删除操作。
 
+update操作  
+当更新一条数据时，分区层先打开并锁住所有的底层表，mysql先确定更新的记录再哪个分区，然后取出数据并更新，在判断更新后的数据应该放在哪个分区，然后对底层表进行写入操作，并对原数据的底层表进行删除操作
+
+限制：  
+在mysql5.6.7之前的版本，一个表最多有1024个分区；从5.6.7开始，一个表最多可以有8192个分区。  
+分区表无法使用外键约束。  
+NULL值会使分区过滤无效。  
+所有分区必须使用相同的存储引擎。  
+
+分区方式
+分区有2种方式，水平切分和垂直切分。MySQL 数据库支持的分区类型为水平分区，它不支持垂直分区。
+
+此外，MySQL数据库的分区是局部分区索引，一个分区中既存放了数据又存放了索引。而全局分区是指，数据存放在各个分区中，但是所有数据的索引放在一个对象中。目前，MySQL数据库还不支持全局分区。
+
+分区策略
+
+RANGE分区  
+RANGE分区是MySQL中的一种分区策略，根据某一列的范围值将数据分布到不同的分区。每个分区包含特定的范围。下面是RANGE分区的定义方式、特点以及代码示例。
+
+定义方式：  
+指定分区键：选择作为分区依据的列作为分区键，通常是日期、数值等具有范围特性的列。  
+分区函数：通过PARTITION BY RANGE指定使用RANGE分区策略。  
+定义分区范围：使用VALUES LESS THAN子句定义每个分区的范围。  
+
+RANGE分区的特点：
+范围划分：根据指定列的范围进行分区，适用于需要按范围进行查询和管理的情况。  
+灵活的范围定义：可以定义任意数量的分区，并且每个分区可以具有不同的范围。  
+高效查询：根据查询条件的范围，MySQL能够快速定位到特定的分区，提高查询效率。  
+动态管理：可以根据业务需求轻松添加或删除分区，适应数据增长或变更的需求。  
+以下是一个使用RANGE分区的代码示例：  
+```
+CREATE TABLE sales (
+    id INT,
+    sales_date DATE,
+    amount DECIMAL(10, 2)
+)
+PARTITION BY RANGE (YEAR(sales_date)) (
+    PARTITION p1 VALUES LESS THAN (2020),
+    PARTITION p2 VALUES LESS THAN (2021),
+    PARTITION p3 VALUES LESS THAN (2022),
+    PARTITION p4 VALUES LESS THAN MAXVALUE
+);
+```
+在上述示例中，我们创建了名为sales的表，使用RANGE分区策略。根据sales_date列的年份范围将数据分布到不同的分区。
+```
+PARTITION BY RANGE (YEAR(sales_date))：指定使用RANGE分区，基于sales_date列的年份进行分区。
+PARTITION p1 VALUES LESS THAN (2020)：定义名为p1的分区，包含年份小于2020的数据。
+PARTITION p2 VALUES LESS THAN (2021)：定义名为p2的分区，包含年份小于2021的数据。
+PARTITION p3 VALUES LESS THAN (2022)：定义名为p3的分区，包含年份小于2022的数据。
+PARTITION p4 VALUES LESS THAN MAXVALUE：定义名为p4的分区，包含超出定义范围的数据。
+```
+RANGE分区允许根据列值的范围将数据分散到不同的分区中，适用于按范围进行查询和管理的情况。它提供了更灵活的数据管理和查询效率的提升。
+
+LIST分区  
+
+LIST分区是根据某一列的离散值将数据分布到不同的分区。每个分区包含特定的列值列表。下面是LIST分区的定义方式、特点以及代码示例。  
+
+定义方式：  
+指定分区键：选择作为分区依据的列作为分区键，通常是具有离散值的列，如地区、类别等。  
+分区函数：通过PARTITION BY LIST指定使用LIST分区策略。  
+定义分区列表：使用VALUES IN子句定义每个分区包含的列值列表。  
+
+LIST分区的特点：  
+列值离散：根据指定列的具体取值进行分区，适用于具有离散值的列。  
+灵活的分区定义：可以定义任意数量的分区，并且每个分区可以具有不同的列值列表。  
+高效查询：根据查询条件的列值直接定位到特定分区，提高查询效率。  
+动态管理：可以根据业务需求轻松添加或删除分区，适应数据增长或变更的需求。   
+以下是一个使用LIST分区的代码示例：
+```
+CREATE TABLE users (
+id INT,
+username VARCHAR(50),
+region VARCHAR(50)
+)
+PARTITION BY LIST (region) (
+PARTITION p_east VALUES IN ('New York', 'Boston'),
+PARTITION p_west VALUES IN ('Los Angeles', 'San Francisco'),
+PARTITION p_other VALUES IN (DEFAULT)
+);
+```
+
+在上述示例中，我们创建了名为users的表，使用LIST分区策略。根据region列的具体取值将数据分布到不同的分区。
+```
+PARTITION BY LIST (region)：指定使用LIST分区，基于region列的值进行分区。  
+
+PARTITION p_east VALUES IN ('New York', 'Boston')：定义名为p_east的分区，包含值为'New York'和'Boston'的region列的数据。  
+
+PARTITION p_west VALUES IN ('Los Angeles', 'San Francisco')：定义名为p_west的分区，包含值为'Los Angeles'和'San Francisco'的region列的数据。  
+
+PARTITION p_other VALUES IN (DEFAULT)：定义名为p_other的分区，包含其他region列值的数据。
+```
+HASH分区
+
+HASH分区是使用哈希算法将数据均匀地分布到多个分区中。下面是HASH分区的定义方式、特点以及代码示例。  
+
+定义方式：  
+指定分区键：选择作为分区依据的列作为分区键。  
+分区函数：通过PARTITION BY HASH指定使用HASH分区策略。  
+定义分区数量：使用PARTITIONS关键字指定分区的数量。  
+
+HASH分区的特点：
+数据均匀分布：HASH分区使用哈希算法将数据均匀地分布到不同的分区中，确保数据在各个分区之间平衡。  
+并行查询性能：通过将数据分散到多个分区，HASH分区可以提高并行查询的性能，多个查询可以同时在不同分区上执行。  
+简化管理：HASH分区使得数据管理更加灵活，可以轻松地添加或删除分区，以适应数据增长或变更的需求。  
+以下是一个使用HASH分区的代码示例：  
+```
+CREATE TABLE sensor_data (
+id INT,
+sensor_name VARCHAR(50),
+value INT
+)
+PARTITION BY HASH (id)
+PARTITIONS 4;
+```
+在上述示例中，我们创建了名为sensor_data的表，使用HASH分区策略。根据id列的哈希值将数据分布到4个分区中。  
+```
+PARTITION BY HASH (id)：指定使用HASH分区，基于id列的哈希值进行分区。
+PARTITIONS 4：指定创建4个分区。
+```
+
+KEY分区  
+KEY分区是根据某一列的哈希值将数据分布到不同的分区。不同于HASH分区，KEY分区使用的是列值的哈希值而不是哈希函数。下面是KEY分区的定义方式、特点以及代码示例。
+
+定义方式：
+
+指定分区键：选择作为分区依据的列作为分区键。  
+分区函数：通过PARTITION BY KEY指定使用KEY分区策略。  
+定义分区数量：使用PARTITIONS关键字指定分区的数量。  
+
+KEY分区的特点：
+
+哈希分布：KEY分区使用列值的哈希值将数据分布到不同的分区中，与哈希函数不同，它使用的是列值的哈希值。  
+高度自定义：KEY分区允许根据业务需求自定义分区逻辑，可以灵活地选择分区键和分区数量。  
+并行查询性能：通过将数据分散到多个分区，KEY分区可以提高并行查询的性能，多个查询可以同时在不同分区上执行。  
+简化管理：KEY分区使得数据管理更加灵活，可以轻松地添加或删除分区，以适应数据增长或变更的需求。  
+以下是一个使用KEY分区的代码示例：
+```
+CREATE TABLE orders (
+    order_id INT,
+    customer_id INT,
+    order_date DATE
+)
+PARTITION BY KEY (customer_id)
+PARTITIONS 5;
+```
+在上述示例中，我们创建了名为orders的表，使用KEY分区策略。根据customer_id列的哈希值将数据分布到5个分区中。
+
+PARTITION BY KEY (customer_id)：指定使用KEY分区，基于customer_id列的哈希值进行分区。  
+PARTITIONS 5：指定创建5个分区。  
+
+COLUMNS 分区
+MySQL在5.5版本引入了COLUMNS分区类型，其中包括RANGE COLUMNS分区和LIST COLUMNS分区。以下是对这两种COLUMNS分区的详细说明：
+
+RANGE COLUMNS分区： RANGE COLUMNS分区是根据列的范围值将数据分布到不同的分区的分区策略。它类似于RANGE分区，但是根据多个列的范围值进行分区，而不是只根据一个列。  
+这使得范围的定义更加灵活，可以基于多个列的组合来进行分区。  
+下面是一个RANGE COLUMNS分区的代码示例：
+```
+CREATE TABLE sales (
+id INT,
+sales_date DATE,
+region VARCHAR(50),
+amount DECIMAL(10,2)
+)
+PARTITION BY RANGE COLUMNS(region, sales_date) (
+PARTITION p1 VALUES LESS THAN ('East', '2022-01-01'),
+PARTITION p2 VALUES LESS THAN ('West', '2022-01-01'),
+PARTITION p3 VALUES LESS THAN ('East', MAXVALUE),
+PARTITION p4 VALUES LESS THAN ('West', MAXVALUE)
+);
+```
+在上述示例中，我们创建了一个名为sales的表，并使用RANGE COLUMNS分区策略。根据region和sales_date两列的范围将数据分布到不同的分区。每个分区根据这两列的范围值进行划分。  
+LIST COLUMNS分区： LIST COLUMNS分区是根据列的离散值将数据分布到不同的分区的分区策略。  
+它类似于LIST分区，但是根据多个列的离散值进行分区，而不是只根据一个列。这使得离散值的定义更加灵活，可以基于多个列的组合来进行分区。
+下面是一个LIST COLUMNS分区的代码示例：
+```
+CREATE TABLE users (
+id INT,
+username VARCHAR(50),
+region VARCHAR(50),
+category VARCHAR(50)
+)
+PARTITION BY LIST COLUMNS(region, category) (
+PARTITION p_east VALUES IN (('New York', 'A'), ('Boston', 'B')),
+PARTITION p_west VALUES IN (('Los Angeles', 'C'), ('San Francisco', 'D')),
+PARTITION p_other VALUES IN (DEFAULT)
+);
+```
+在上述示例中，我们创建了一个名为users的表，并使用LIST COLUMNS分区策略。根据region和category两列的离散值将数据分布到不同的分区。每个分区根据这两列的离散值进行划分
+
+常见分区命令  
+
+一、确认你是用的MySQL支持分区
+```
+SHOW PLUGINS  
+-- 查看 partition 的 status = ACTIVE
+```
+
+二、由于需要按照日期创建分期，使用字段 created_at 按照指定日期创建分区:
+
+创建分区命令：
+```
+-- 添加分区
+ALTER TABLE partition_test
+PARTITION BY RANGE(TO_DAYS(created_at)) (
+    PARTITION p20230809 VALUES LESS THAN (TO_DAYS('2023-08-10'))
+);
+```
+遇到如下报错：
+
+1486 - Constant, random or timezone-dependent expressions in (sub)partitioning function are not allowed, Time: 0.042000s
+原因：
+
+created_at 是一个时间戳列，而 TO_DAYS() 函数不起作用，需要使用 UNIX_TIMESTAMP() 函数来获得时间戳的秒数，然后以秒数为基准进行分区。
+
+以下是一个示例代码，展示如何使用 UNIX_TIMESTAMP() 函数进行分区：
+
+-- 添加分区
+```
+ALTER TABLE partition_test
+PARTITION BY RANGE(UNIX_TIMESTAMP(created_at)) (
+    PARTITION p20230101 VALUES LESS THAN (UNIX_TIMESTAMP('2023-01-02')),
+    PARTITION p20230102 VALUES LESS THAN (UNIX_TIMESTAMP('2023-01-03'))
+);
+```
+三、使用UNIX_TIMESTAMP，仍然报错，具体如下：
+
+1171 - All parts of a PRIMARY KEY must be NOT NULL; if you need NULL in a key, use UNIQUE instead, Time: 0.003000s
+原因：
+
+created_at作为分区列，需要是非空。
+
+解决方案： 调整created_at为 Not null，同时设置default值
+```
+ALTER TABLE partition_test_new
+MODIFY COLUMN `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP AFTER `sex`;
+```
+四、继续执行，还是报错：
+
+1503 - A PRIMARY KEY must include all columns in the table's partitioning function, Time: 0.025000s
+原因：
+
+这个错误表示，在使用分区函数进行分区时，主键必须包含所有参与分区的列。
+
+解决方案：
+
+需要先添加 created_at 为联合主键。
+```
+ALTER TABLE `partition_test` 
+DROP PRIMARY KEY,
+ADD PRIMARY KEY (`id`, `created_at`) USING BTREE;
+```
+
+五、完成上述调整后，继续执行，仍出现报错：
+
+1526 - Table has no partition for value 1691597196, Time: 0.045000s
+原因：
+
+对应的数据无法找到分区，需要创建对应分区。由于创建分区时，包括了如下分区：
+```
+PARTITION p20230101 VALUES LESS THAN (UNIX_TIMESTAMP('2023-01-02')),
+PARTITION p20230102 VALUES LESS THAN (UNIX_TIMESTAMP('2023-01-03'))
+```
+实际数据中， 存在 created_at > 2023-01-03 的数据，导致该部分数据无法找到分区。因此需要创建包括所有数据的分区
+
+六、想要新增一个partition
+
+新增命令如下：
+```
+ALTER TABLE partition_test
+ADD PARTITION (
+    PARTITION p20220101 VALUES LESS THAN (UNIX_TIMESTAMP('2022-01-02'))
+);
+```
+报错：
+
+1493 - VALUES LESS THAN value must be strictly increasing for each partition, Time: 0.003000s
+原因：
+
+在重新组织分区时，新分区的划分值必须严格大于旧分区的划分值。
+
+需要确保在创建新分区时，新分区的划分值（VALUES LESS THAN）是严格大于原始分区划分值的。例如，如果原始分区的划分值是 '2023-01-03'，那么新分区的划分值应该是更大的日期，比如 '2023-01-04'。这是保证分区按顺序排列的关键。
+
+七、对于没有创建分区的表，需要创建分区时
+
+不能使用命令：
+```
+ALTER TABLE table_name
+ADD PARTITION (
+    PARTITION partition_name VALUES LESS THAN (UNIX_TIMESTAMP('YYYY-MM-DD'))
+);
+```
+会报错如下：
+
+1505 - Partition management on a not partitioned table is not possible, Time: 0.001000s
+此时要求至少存在一个分区，否则使用alter table add partition 添加分区的时候就会报错。
+
+需要使用命令：
+```
+-- 添加分区
+ALTER TABLE partition_test
+PARTITION BY RANGE(UNIX_TIMESTAMP(created_at)) (
+    PARTITION p20230809 VALUES LESS THAN (UNIX_TIMESTAMP('2023-08-10'))
+);
+```
+
+创建分区表
+```
+CREATE TABLE sales (
+    id INT,
+    sales_date DATE,
+    amount DECIMAL(10,2)
+)
+PARTITION BY RANGE (YEAR(sales_date)) (
+    PARTITION p1 VALUES LESS THAN (2020),
+    PARTITION p2 VALUES LESS THAN (2021),
+    PARTITION p3 VALUES LESS THAN (2022),
+    PARTITION p4 VALUES LESS THAN MAXVALUE
+);
+```
+向分区表添加新的分区
+```
+ALTER TABLE sales ADD PARTITION (
+    PARTITION p5 VALUES LESS THAN (2023)
+);
+```
+删除指定的分区
+```
+ALTER TABLE sales DROP PARTITION p3;
+```
+重新组织分区
+```
+ALTER TABLE sales REORGANIZE PARTITION p1, p2, p5 INTO (
+    PARTITION p1 VALUES LESS THAN (2020),
+    PARTITION p2 VALUES LESS THAN (2022),
+    PARTITION p3 VALUES LESS THAN MAXVALUE
+);
+```
+合并相邻的分区：
+```
+ALTER TABLE sales COALESCE PARTITION p1, p2;
+```
+分析指定分区的统计信息：
+```
+ALTER TABLE sales ANALYZE PARTITION p1;
+```
+
+### 使用分区能立马提升性能吗？  
+MySQL分区可以在某些情况下提升性能，但并不是所有情况下都会立即提升性能。分区的主要作用是将表按照一定的规则分割成多个子表，这样可以减少单个表的数据量，从而在某些特定的查询场景下提升性能。例如，如果查询的条件与分区键匹配，那么MySQL可以只扫描特定分区，而不是整个表，从而提升查询性能。
+
+然而，并不是所有查询都会从分区中获益。如果查询涉及多个分区，或者涉及分区键之外的条件，那么分区可能并不会提升性能。此外，分区还会增加数据库的复杂性和维护成本，因此在设计和实现分区时需要权衡利弊。
+
+总的来说，MySQL分区可以在特定的查询场景下提升性能，但并不是一定能够立即提升性能，需要根据具体的业务需求和查询模式来评估。

@@ -22,6 +22,7 @@
 * [数据库面试题]()
    * [MySQL面试题1](chapter_2/mysql1.md)
    * [MySQL面试题2](chapter_2/mysql2.md)
+   * [MySQL中间件](chapter_2/middleware.md)
    * [pgsql面试题](chapter_2/pgsql.md)
    * [redis面试题](chapter_2/redis.md)
    * [elasticsearch](chapter_2/elasticsearch.md)
