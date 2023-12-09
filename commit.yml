@@ -2,50 +2,25 @@
 branches: {
   }
 fileChange:
-  /SUMMARY.md:
-    newFile: !uuid '7134c9b8edcc4b2aba90eaa5dc715eb69e8982c8'
-    oldFile: !uuid 'd51cd0cec24fdc445fdd33e5c3460aa0214aae1a'
-  /chapter_1:
-    newFile: !uuid 'bac7992fde2e0e1e956c0e71a9f08346ea438826'
-    oldFile: !uuid 'f9ac4ed828e0f55a611bf724e404fd6ad22b0aca'
-  /chapter_1/linux1.md:
-    newFile: null
-    oldFile: !uuid '7408b134c5705a056200435bcac1224d68ffa71a'
-  /chapter_1/linux2.md:
-    newFile: null
-    oldFile: !uuid '7408b134c5705a056200435bcac1224d68ffa71a'
-  /chapter_1/linux3.md:
-    newFile: null
-    oldFile: !uuid '7408b134c5705a056200435bcac1224d68ffa71a'
-  /chapter_7:
-    newFile: !uuid 'f8304eb018801fffd9ef817a94d37d802bbc2025'
-    oldFile: null
-  /chapter_7/linux1.md:
-    newFile: !uuid '871964ebac7eed1a20c214edc6547bb68fcce2ab'
-    oldFile: null
-  /chapter_7/linux2.md:
-    newFile: !uuid '7408b134c5705a056200435bcac1224d68ffa71a'
-    oldFile: null
-  /chapter_7/linux3.md:
-    newFile: !uuid '7408b134c5705a056200435bcac1224d68ffa71a'
-    oldFile: null
   /images:
-    newFile: !uuid 'd2b0e6696b4822c548a2b8576458c66922c04c17'
-    oldFile: !uuid '726edc7254bf031cf77029b2d015cc519526c652'
-  /images/chapter_6:
-    newFile: !uuid 'a9388da02b62df313920e592d9246ccf6e6a629a'
-    oldFile: null
-  /images/chapter_6/linux_communication.jpg:
-    newFile: !uuid 'cbf764395a314f374f1bbb5da2a95a0c6485801f'
-    oldFile: null
+    newFile: !uuid '67642b737999b6b0fb62b292409335e5de5d0994'
+    oldFile: !uuid 'd2b0e6696b4822c548a2b8576458c66922c04c17'
   /images/chapter_7:
-    newFile: !uuid 'a9388da02b62df313920e592d9246ccf6e6a629a'
+    newFile: !uuid '9dce748bf407802c23a7eb3f6a082e7aa98bb4a2'
+    oldFile: !uuid 'a9388da02b62df313920e592d9246ccf6e6a629a'
+  /images/chapter_7/1.png:
+    newFile: !uuid '249dbb6e73e92a432ef77d9a8f171c5df02ec1b5'
+    oldFile: null
+  /images/chapter_7/2.png:
+    newFile: !uuid 'd70f3754ba46e76d3ac0e390b4228a901791606e'
+    oldFile: null
+  /images/chapter_7/3.png:
+    newFile: !uuid '4c15429b9ebffac29276a6de7ccb3382fa6f5e69'
     oldFile: null
   /images/chapter_7/linux_communication.jpg:
-    newFile: !uuid 'cbf764395a314f374f1bbb5da2a95a0c6485801f'
-    oldFile: null
-gitCommitId: !uuid '291e682f5088925ad08499dc3f4a188a2671f142'
-renames:
-  /chapter_7/linux2.md: /chapter_1/linux2.md
-  /chapter_7/linux3.md: /chapter_1/linux3.md
-revisionId: 36
+    newFile: null
+    oldFile: !uuid 'cbf764395a314f374f1bbb5da2a95a0c6485801f'
+gitCommitId: !uuid 'fd79459dafb94de918ad520de20a9aeeba0f3a55'
+renames: {
+  }
+revisionId: 37
