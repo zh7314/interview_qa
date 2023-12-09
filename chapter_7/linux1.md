@@ -91,8 +91,7 @@ Upgrade首部，用来把当前的HTTP请求升级到WebSocket协议，这是HTT
 
 （2）WebSocket是双向通信协议，HTTP是单向协议，只能由客户端发起，做不到服务器主动向客户端推送信息。
 
-4.那么为什么说http协议并不是一个持久连接的协议呢？
-
+4.那么为什么说http协议并不是一个持久连接的协议呢？  
 （1）Http的生命周期通过Request来界定，也就是Request一个Response，那么在Http1.0协议中，这次Http请求就结束了。在Http1.1中进行了改进，是的有一个Keep-alive，也就是说，在一个Http连接中，可以发送多个Request，接收多个Response。但是必须记住，在Http中一个Request只能对应有一个Response，而且这个Response是被动的，不能主动发起。
 
 （2）WebSocket是基于Http协议的，或者说借用了Http协议来完成一部分握手，在握手阶段与Http是相同的。
@@ -111,6 +110,31 @@ WebSocket和HTTP一样，都是建立在TCP之上，通过TCP来传输数据。
 
 8.Socket和TCP/IP 
 Socket是对TCP/IP协议的封装，像创建Socket连接时，可以指定使用的传输层协议，Socket可以支持不同的传输层协议(TCP或UDP),当使用TCP协议进行连接时，该Socket连接就是一个TCP连接
+
+### linux命令，查看端口占用，cpu负载，内存占用，如何发送信号给一个进程、修改文件权限
+```shell
+  Linux 查看端口占用情况：
+     lsof -i:端口号
+     netstat -tunlp | grep 端口号
+  cpu负载：
+     uptime
+  内存占用：
+     top
+  如何发送信号给一个进程：
+     1. kill() 函数
+     2. alarm() 函数
+  修改文件权限：
+     chmod命令用于修改文件权限
+```
+
+### liunx协程和线程初始申请内存大小
+协程初始化创立的时候为其调配的栈有2KB。而线程栈要比这个数字大的多，能够通过ulimit 命令查看，个别都在几兆，作者的机器上是10M。
+
+如果对每个用户创立一个协程去解决，100万并发用户申请只须要2G内存就够了，而如果用线程模型则须要10T。
+
+协程和线程默认申请的内存是堆内存
+
+
 
 ###  简述 linux下查看当前系统负载信息的一些方法
 
