@@ -37,47 +37,51 @@ WebSocket是HTML5中新协议、新API。 WebSocket从满足基于Web的日益�
 WebSocket 同 HTTP 一样也是应用层的协议，但是它是一种双向通信协议，是建立在 TCP 之上的。
 
 2.理解各种协议和通信层、套接字的含义
-
-
+![image](../images/chapter_7/1.png)
 
 IP：网络层协议；（高速公路）
 
 TCP和UDP：传输层协议；（卡车）
 
-HTTP：应用层协议；（货物）。HTTP(超文本传输协议)是建立在TCP协议之上的一种应用。HTTP连接最显著的特点是客户端发送的每次请求都需要服务器回送响应，在请求结束后，会主动释放连接。从建立连接到关闭连接的过程称为“一次连接”。
+HTTP：  
+应用层协议；（货物）。HTTP(超文本传输协议)是建立在TCP协议之上的一种应用。HTTP连接最显著的特点是客户端发送的每次请求都需要服务器回送响应，在请求结束后，会主动释放连接。从建立连接到关闭连接的过程称为“一次连接”。
 
-SOCKET：套接字，TCP/IP网络的API。(港口码头/车站)Socket是应用层与TCP/IP协议族通信的中间软件抽象层，它是一组接口。socket是在应用层和传输层之间的一个抽象层，它把TCP/IP层复杂的操作抽象为几个简单的接口供应用层调用已实现进程在网络中通信。
+SOCKET：  
+套接字，TCP/IP网络的API。(港口码头/车站)Socket是应用层与TCP/IP协议族通信的中间软件抽象层，它是一组接口。socket是在应用层和传输层之间的一个抽象层，它把TCP/IP层复杂的操作抽象为几个简单的接口供应用层调用已实现进程在网络中通信。
 
-Websocket：同HTTP一样也是应用层的协议，但是它是一种双向通信协议，是建立在TCP之上的，解决了服务器与客户端全双工通信的问题，包含两部分:一部分是“握手”，一部分是“数据传输”。握手成功后，数据就直接从 TCP 通道传输，与 HTTP 无关了。
+Websocket：  
+同HTTP一样也是应用层的协议，但是它是一种双向通信协议，是建立在TCP之上的，解决了服务器与客户端全双工通信的问题，包含两部分:一部分是“握手”，一部分是“数据传输”。握手成功后，数据就直接从 TCP 通道传输，与 HTTP 无关了。
 
 *注:什么是单工、半双工、全工通信？
 数据只能单向传送为单工；
 数据能双向传送但不能同时双向传送称为半双工；
 数据能够同时双向传送则称为全双工。
 
-TCP/UDP区别：
+TCP/UDP区别：  
 TCP（传输控制协议，Transmission Control Protocol）：(类似打电话)
 面向连接、传输可靠（保证数据正确性）、有序（保证数据顺序）、传输大量数据（流模式）、速度慢、对系统资源的要求多，程序结构较复杂，
 每一条TCP连接只能是点到点的，
 TCP首部开销20字节。
-UDP(用户数据报协议，User Data Protocol)：（类似发短信）
+
+UDP(用户数据报协议，User Data Protocol)：（类似发短信）  
 面向非连接 、传输不可靠（可能丢包）、无序、传输少量数据（数据报模式）、速度快，对系统资源的要求少，程序结构较简单 ，
+
 UDP支持一对一，一对多，多对一和多对多的交互通信，
 UDP的首部开销小，只有8个字节。简化的TCP/IP四层模型主要分为:应用层、传输层、网络层、数据链路层。
 
-
+![image](../images/chapter_7/2.png)
 
 3.WebSocket和Http的关系和异同点
 
 每个WebSocket连接都始于一个HTTP请求。 具体来说，WebSocket协议在第一次握手连接时，通过HTTP协议在传送WebSocket支持的版本号，协议的字版本号，原始地址，主机地址等等一些列字段给服务器端.
-
+![image](../images/chapter_7/3.png)
 
 
 Upgrade首部，用来把当前的HTTP请求升级到WebSocket协议，这是HTTP协议本身的内容，是为了扩展支持其他的通讯协议。 如果服务器支持新的协议，则必须返回101.
 
 一个WebSocket连接是在客户端与服务器之间HTTP协议的初始握手阶段将其升级到Web Socket协议来建立的，其底层仍是TCP/IP连接
 
-相同点：
+相同点：  
 （1）都是建立在TCP之上，通过TCP协议来传输数据。
 （2）都是可靠性传输协议。
 （3）都是应用层协议。
@@ -93,26 +97,20 @@ Upgrade首部，用来把当前的HTTP请求升级到WebSocket协议，这是HTT
 
 （2）WebSocket是基于Http协议的，或者说借用了Http协议来完成一部分握手，在握手阶段与Http是相同的。
 
-5.WebSocket可以穿越防火墙吗？
-
+5.WebSocket可以穿越防火墙吗？  
 WebSocket使用标准的80及443端口，这两个都是防火墙友好协议，Web Sockets使用HTTP Upgrade机制升级到Web Socket协议。HTML5 Web Sockets有着兼容HTTP的握手机制，因此HTTP服务器可以与WebSocket服务器共享默认的HTTP与HTTPS端（80和443）。
 
-6.WebSocket和Socket
-
+6.WebSocket和Socket  
 Socket 其实并不是一个协议，而是为了方便使用 TCP 或 UDP 而抽象出来的一层，是位于应用层和传输控制层之间的一组接口。 Socket本身并不是一个协议，它工作在OSI模型会话层，是一个套接字，TCP/IP网络的API，是为了方便大家直接使用。
 
 更底层协议而存在的一个抽象层。Socket其实就是一个门面模式，它把复杂的TCP/IP协议族隐藏在Socket接口后面，对用户来说，一组简单的接口就是全部，让Socket去组织数据，以符合指定的协议。
 而WebSocket则是一个典型的应用层协议。
 
-7.WebSocket  HTTP和TCP/IP
-
- WebSocket和HTTP一样，都是建立在TCP之上，通过TCP来传输数据。
+7.WebSocket  HTTP和TCP/IP  
+WebSocket和HTTP一样，都是建立在TCP之上，通过TCP来传输数据。
 
 8.Socket和TCP/IP 
-  Socket是对TCP/IP协议的封装，像创建Socket连接时，可以指定使用的传输层协议，Socket可以支持不同的传输层协议(TCP或UDP),当使用TCP协议进行连接时，该Socket连接就是一个TCP连接
-————————————————
-版权声明：本文为CSDN博主「IT_ziliang」的原创文章，遵循CC 4.0 BY-SA版权协议，转载请附上原文出处链接及本声明。
-原文链接：https://blog.csdn.net/IT_ziliang/article/details/123600841
+Socket是对TCP/IP协议的封装，像创建Socket连接时，可以指定使用的传输层协议，Socket可以支持不同的传输层协议(TCP或UDP),当使用TCP协议进行连接时，该Socket连接就是一个TCP连接
 
 ###  简述 linux下查看当前系统负载信息的一些方法
 
