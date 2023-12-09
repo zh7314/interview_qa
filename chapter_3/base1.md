@@ -1228,15 +1228,163 @@ CAS的缺陷
 解决方法：可以把多个变量放在一个对象里来进行CAS操作。
 
 3. ABA问题
-CAS需要在操作值的时候，检查值有没有发生变化，如果没有发生变化则更新，但是如果一个值原来是A，变成了B，又变成了A，那么CAS进行检查的时候发现它的值没有发生变化，但是实质上它已经发生了改变 。可能会造成数据的缺失
+CAS需要在操作值的时候，检查值有没有发生变化，如果没有发生变化则更新，
+但是如果一个值原来是A，变成了B，又变成了A，那么CAS进行检查的时候发现它的值没有发生变化，
+但是实质上它已经发生了改变 。可能会造成数据的缺失
 
+```
+
+### 说一下乐观锁和悲观锁在go中如何使用
+```go
+乐观锁：乐观锁是一种乐观思想，即认为读多写少，遇到并发写的可能性低，
+每次去拿数据的时候都认为别人不会修改，所以不会上锁，
+但是在更新的时候会判断一下在此期间别人有没有去更新这个数据，
+采取在写时先读出当前版本号，然后加锁操作（比较跟上一次的版本号，如果一样则更新），
+如果失败则要重复读-比较-写的操作
+
+var Rlock sync.RWMutex
+ 
+func Read(wg *sync.WaitGroup) {
+	defer wg.Done()
+	Rlock.RLock()
+	fmt.Println("开始读取")
+	time.Sleep(time.Second)
+	fmt.Println("读取成功")
+	Rlock.RUnlock()
+}
+func main1() {
+ 
+	var wg = sync.WaitGroup{}
+	wg.Add(6)
+	for i := 0; i < 5; i++ {
+		go Read1(&wg)
+	}
+	go Write1(&wg)
+	wg.Wait()
+}
+悲观锁：悲观锁是就是悲观思想，即认为写多，遇到并发写的可能性高，
+每次去拿数据的时候都认为别人会修改，所以每次在读写数据的时候都会上锁，
+这样别人想读写这个数据就会block直到拿到锁。
+
+func Write1(wg *sync.WaitGroup) {
+	defer wg.Done()
+	Rlock.Lock()
+	fmt.Println("开始写")
+	time.Sleep(time.Second * 10)
+	fmt.Println("写入成功")
+	Rlock.Unlock()
+}
+ 
+func main1() {
+ 
+	var wg = sync.WaitGroup{}
+	wg.Add(6)
+	for i := 0; i < 5; i++ {
+		go Read1(&wg)
+	}
+	go Write1(&wg)
+	wg.Wait()
+}
+自旋锁  
+自旋锁原理非常简单，如果持有锁的线程能在很短时间内释放锁资源，
+那么那些等待竞争锁的线程就不需要做内核态和用户态之间的切换进入阻塞挂起状态，
+它们只需要等一等（自旋），等持有锁的线程释放锁后即可立即获取锁，
+这样就避免用户线程和内核的切换的消耗。  
+
+线程自旋是需要消耗 cup 的，说白了就是让 cup 在做无用功，如果一直获取不到锁，
+那线程也不能一直占用 cup 自旋做无用功，所以需要设定一个自旋等待的最大时间。  
+
+如果持有锁的线程执行的时间超过自旋等待的最大时间扔没有释放锁，
+就会导致其它争用锁的线程在最大等待时间内还是获取不到锁，这时争用线程会停止自旋进入阻塞状态。
+```
+
+### 面试遇到的题总结
+```go
+1、下面代码，有几次错误
+func main() {
+	var x string = nil
+	if x == nil {
+		x = "default"
+	}
+	fmt.Println(x)
+}
+ 
+答：两次 var x string = nil和 if x == nil 
+ 
+2、下面代码段输出什么？
+ 
+type Person struct {
+    age int
+}
+ 
+func main() {
+    person := &Person{28}
+ 
+    // 1. 
+    defer fmt.Println(person.age)
+ 
+    // 2.
+    defer func(p *Person) {
+        fmt.Println(p.age)
+    }(person)  
+ 
+    // 3.
+    defer func() {
+        fmt.Println(person.age)
+    }()
+ 
+    person.age = 29
+}
+答：29 29 28
+ 
+3、下面这段代码输出什么？为什么？
+type People interface {
+    Speak(string) string
+}
+ 
+type Student struct{}
+ 
+func (stu *Student) Speak(think string) (talk string) {
+    if think == "speak" {
+        talk = "speak"
+    } else {
+        talk = "hi"
+    }
+    return
+}
+ 
+func main() {
+    var peo People = Student{}
+    think := "speak"
+    fmt.Println(peo.Speak(think))
+}
+答：编译错误Student does not implement People (Speak method has pointer receiver)，
+值类型 Student 没有实现接口的 Speak() 方法，而是指针类型 *Student 实现该方法。
+ 
+4、下面输出什么？
+type Student struct {
+	Name string
+}
+ 
+func main() {
+	fmt.Println(&Student{Name: "xxx"} == &Student{Name: "xxx"})
+	fmt.Println(Student{Name: "xxx"} == Student{Name: "xxx"})
+}
+答：指针是取地址
+false
+true
+5、下面代码会报错吗？
+func main() {
+	fmt.Println([...]string{"1"} == [...]string{"1"})
+	fmt.Println([]string{"1"} == []string{"1"})
+}
+答：数组只能与相同纬度⻓度以及类型的其他数组⽐较，切⽚之间不能直接⽐较。
 ```
 
 ### 
 ```go
 
 ```
-
 
 
 ### 
