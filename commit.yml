@@ -2,25 +2,112 @@
 branches: {
   }
 fileChange:
+  /SUMMARY.md:
+    newFile: !uuid 'bd39ba6e53c37709dd3fcc7fc40fa116f93905e2'
+    oldFile: !uuid '7134c9b8edcc4b2aba90eaa5dc715eb69e8982c8'
+  /chapter_1:
+    newFile: !uuid 'dd1b6ebe0808ec764ee82713917a68f633e49b37'
+    oldFile: !uuid 'bac7992fde2e0e1e956c0e71a9f08346ea438826'
+  /chapter_1/base1.md:
+    newFile: null
+    oldFile: !uuid 'a4a5fff453cf5dba7ded2e24167836fb760c619d'
+  /chapter_1/base2.md:
+    newFile: null
+    oldFile: !uuid '80cd46d9577832fb684579cbaa7e782b899f0724'
+  /chapter_1/base3.md:
+    newFile: null
+    oldFile: !uuid 'a71da6a9e319d8cde50f32f35c8d6aa9acf1a7bd'
+  /chapter_1/base4.md:
+    newFile: null
+    oldFile: !uuid '9d27af7e52df47c1fd8eb2916d5d634686082aee'
+  /chapter_1/php1.md:
+    newFile: !uuid 'a4a5fff453cf5dba7ded2e24167836fb760c619d'
+    oldFile: null
+  /chapter_1/php2.md:
+    newFile: !uuid '80cd46d9577832fb684579cbaa7e782b899f0724'
+    oldFile: null
+  /chapter_1/php3.md:
+    newFile: !uuid 'a71da6a9e319d8cde50f32f35c8d6aa9acf1a7bd'
+    oldFile: null
+  /chapter_1/php4.md:
+    newFile: !uuid '9d27af7e52df47c1fd8eb2916d5d634686082aee'
+    oldFile: null
+  /chapter_1/php7.md:
+    newFile: null
+    oldFile: !uuid '2bc959131e7906285bd27a5c0b69ae8011c29cb1'
+  /chapter_1/php7x.md:
+    newFile: !uuid '2bc959131e7906285bd27a5c0b69ae8011c29cb1'
+    oldFile: null
+  /chapter_1/php8.md:
+    newFile: null
+    oldFile: !uuid '2bc959131e7906285bd27a5c0b69ae8011c29cb1'
+  /chapter_1/php8x.md:
+    newFile: !uuid '2bc959131e7906285bd27a5c0b69ae8011c29cb1'
+    oldFile: null
+  /chapter_2:
+    newFile: !uuid '9f5d21154f8beccb8db377deb6ded2a28490434a'
+    oldFile: !uuid '06b6f172f4790fa6a6940905ff9806b7b3054e09'
+  /chapter_2/redis.md:
+    newFile: !uuid '6839e217999e36e5e61408a25ce97dd35501b20e'
+    oldFile: !uuid 'a010ba94d600b34b3cb39f3ceb27193f7a57056c'
+  /chapter_3:
+    newFile: !uuid 'a25e9dd70bbcff8122e5ff33386400cb5a652662'
+    oldFile: !uuid '037519b336f6b117fb5d34d37116ef8f2911295d'
+  /chapter_3/base1.md:
+    newFile: null
+    oldFile: !uuid '88314fd2506b95147e4bdbb3c3e88f9d55b1ab52'
+  /chapter_3/base2.md:
+    newFile: null
+    oldFile: !uuid '8136272304b09b576b6d6c89c283fa1439e74eef'
+  /chapter_3/base3.md:
+    newFile: null
+    oldFile: !uuid '8136272304b09b576b6d6c89c283fa1439e74eef'
+  /chapter_3/go1.md:
+    newFile: !uuid '1e0cee79651d96a24be4e6133edf9861c326380d'
+    oldFile: null
+  /chapter_3/go2.md:
+    newFile: !uuid '8136272304b09b576b6d6c89c283fa1439e74eef'
+    oldFile: null
+  /chapter_3/go3.md:
+    newFile: !uuid '8136272304b09b576b6d6c89c283fa1439e74eef'
+    oldFile: null
+  /chapter_6:
+    newFile: !uuid '96309570f28a6f5bc842ee1eef8618438506ab87'
+    oldFile: !uuid 'b8f88a3469e2c9b94789beb23a1dd1f37a4e36dc'
+  /chapter_6/base.md:
+    newFile: null
+    oldFile: !uuid '85d45843ed06705fa725bde54078dd49b46bd164'
+  /chapter_6/cpp1.md:
+    newFile: !uuid '85d45843ed06705fa725bde54078dd49b46bd164'
+    oldFile: null
+  /chapter_7:
+    newFile: !uuid 'bf349f23c3bfafc3ecfc90735c62bddf9a3650c0'
+    oldFile: !uuid 'f8304eb018801fffd9ef817a94d37d802bbc2025'
+  /chapter_7/linux1.md:
+    newFile: !uuid 'dc35f3531cef617fda7e63a3024b9e31c5a86636'
+    oldFile: !uuid '871964ebac7eed1a20c214edc6547bb68fcce2ab'
   /images:
-    newFile: !uuid '67642b737999b6b0fb62b292409335e5de5d0994'
-    oldFile: !uuid 'd2b0e6696b4822c548a2b8576458c66922c04c17'
-  /images/chapter_7:
-    newFile: !uuid '9dce748bf407802c23a7eb3f6a082e7aa98bb4a2'
+    newFile: !uuid '913a83120211cddf43e9d863149cc7e5585f872e'
+    oldFile: !uuid '67642b737999b6b0fb62b292409335e5de5d0994'
+  /images/chapter_3:
+    newFile: !uuid '27786d263ef4371d32d1fd0d885ace1a32d5d71d'
     oldFile: !uuid 'a9388da02b62df313920e592d9246ccf6e6a629a'
-  /images/chapter_7/1.png:
-    newFile: !uuid '249dbb6e73e92a432ef77d9a8f171c5df02ec1b5'
+  /images/chapter_3/1.png:
+    newFile: !uuid '2c4ec5f04d5709c48477381b64b766303cf51ba4'
     oldFile: null
-  /images/chapter_7/2.png:
-    newFile: !uuid 'd70f3754ba46e76d3ac0e390b4228a901791606e'
-    oldFile: null
-  /images/chapter_7/3.png:
-    newFile: !uuid '4c15429b9ebffac29276a6de7ccb3382fa6f5e69'
-    oldFile: null
-  /images/chapter_7/linux_communication.jpg:
+  /images/chapter_3/linux_communication.jpg:
     newFile: null
     oldFile: !uuid 'cbf764395a314f374f1bbb5da2a95a0c6485801f'
-gitCommitId: !uuid 'fd79459dafb94de918ad520de20a9aeeba0f3a55'
-renames: {
-  }
-revisionId: 37
+gitCommitId: !uuid '78f6a3568b46fb5e920a813651f1073ac52efd4e'
+renames:
+  /chapter_1/php1.md: /chapter_1/base1.md
+  /chapter_1/php2.md: /chapter_1/base2.md
+  /chapter_1/php3.md: /chapter_1/base3.md
+  /chapter_1/php4.md: /chapter_1/base4.md
+  /chapter_1/php7x.md: /chapter_1/php7.md
+  /chapter_1/php8x.md: /chapter_1/php7.md
+  /chapter_3/go1.md: /chapter_3/base1.md
+  /chapter_3/go2.md: /chapter_3/base2.md
+  /chapter_3/go3.md: /chapter_3/base3.md
+  /chapter_6/cpp1.md: /chapter_6/base.md
+revisionId: 38
