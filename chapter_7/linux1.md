@@ -1,4 +1,4 @@
-## nologin用户执行crontab命令
+### nologin用户执行crontab命令
 一般网站的跑的用户比如www都是设置成  /sbin/nologin，只提供ftp账号权限给www用户使用
 `cat /etc/passwd`  
 可以看到权限，但是执行 crontab是需要bash权限的

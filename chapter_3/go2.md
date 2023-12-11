@@ -911,19 +911,19 @@ Go中map如果要实现顺序读取的话，可以先把map中的key，通过sor
 可以避免在每次调用方法时复制该值，在值的类型为大型结构体时，这样做会更加高效。
 
 
-21. 在Go函数中为什么会发生内存泄露？
+###  在Go函数中为什么会发生内存泄露？
 Goroutine 需要维护执行用户代码的上下文信息，在运行过程中需要消耗一定的内存来保存这类信息，如果一个程序持续不断地产生新的 goroutine，且不结束已经创建的 goroutine 并复用这部分内存，就会造成内存泄漏的现象。
 
-22. Goroutine发生了泄漏如何检测？
+###  Goroutine发生了泄漏如何检测？
 可以通过Go自带的工具pprof或者使用Gops去检测诊断当前在系统上运行的Go进程的占用的资源。
 
-23. Go中两个Nil可能不相等吗？
+###  Go中两个Nil可能不相等吗？
 Go中两个Nil可能不相等。
 
 接口(interface) 是对非接口值(例如指针，struct等)的封装，内部实现包含 2 个字段，类型 T 和 值 V。一个接口等于 nil，当且仅当 T 和 V 处于 unset 状态（T=nil，V is unset）。
 
 两个接口值比较时，会先比较 T，再比较 V。接口值与非接口值比较时，会先将非接口值尝试转换为接口值，再比较。
-
+```
 func main() {
  var p *int = nil
  var i interface{} = p
@@ -931,19 +931,22 @@ func main() {
  fmt.Println(p == nil) // true
  fmt.Println(i == nil) // false
 }
+```
+
 例子中，将一个nil非接口值p赋值给接口i，此时,i的内部字段为(T=*int, V=nil)，i与p作比较时，将 p 转换为接口后再比较，因此 i == p，p 与 nil 比较，直接比较值，所以 p == nil。
 
 但是当 i 与nil比较时，会将nil转换为接口(T=nil, V=nil),与i(T=*int, V=nil)不相等，因此 i != nil。因此 V 为 nil ，但 T 不为 nil 的接口不等于 nil。
 
-24. Go语言函数传参是值类型还是引用类型？
+###  Go语言函数传参是值类型还是引用类型？
 在Go语言中只存在值传递，要么是值的副本，要么是指针的副本。无论是值类型的变量还是引用类型的变量亦或是指针类型的变量作为参数传递都会发生值拷贝，开辟新的内存空间。
 
 另外值传递、引用传递和值类型、引用类型是两个不同的概念，不要混淆了。引用类型作为变量传递可以影响到函数外部是因为发生值拷贝后新旧变量指向了相同的内存地址。
 
-25. Go语言中的内存对齐了解吗？
+###  Go语言中的内存对齐了解吗？
 CPU 访问内存时，并不是逐个字节访问，而是以字长（word size）为单位访问。比如 32 位的 CPU ，字长为 4 字节，那么 CPU 访问内存的单位也是 4 字节。
 
-CPU 始终以字长访问内存，如果不进行内存对齐，很可能增加 CPU 访问内存的次数，例如：
+CPU 始终以字长访问内存，如果不进行内存对齐，很可能增加 CPU 访问内存的次数，例如：  
+
 ![image](../images/chapter_3/4.jpg)
 
 
@@ -953,20 +956,24 @@ CPU 始终以字长访问内存，如果不进行内存对齐，很可能增加 
 
 简言之：合理的内存对齐可以提高内存读写的性能，并且便于实现变量操作的原子性。
 
-26. 两个 interface 可以比较吗？
-判断类型是否一样
+###  两个 interface 可以比较吗？  
+```go
+判断类型是否一样  
 reflect.TypeOf(a).Kind() == reflect.TypeOf(b).Kind()
 
-判断两个interface{}是否相等
+判断两个interface{}是否相等  
 reflect.DeepEqual(a, b interface{})
 
 将一个interface{}赋值给另一个interface{}
 reflect.ValueOf(a).Elem().Set(reflect.ValueOf(b))
+```
 
-27. go 打印时 %v %+v %#v 的区别？
-%v 只输出所有的值；
+###  go 打印时 %v %+v %#v 的区别？
+```go
+%v 只输出所有的值；  
 %+v 先输出字段名字，再输出该字段的值；
 %#v 先输出结构体名字值，再输出结构体（字段名字+字段的值）；
+
 package main
 import "fmt"
 
@@ -982,9 +989,11 @@ func main() {
  fmt.Printf("a=%+v \n", a) // a=&{id:1 name:微客鸟窝} 
  fmt.Printf("a=%#v \n", a) // a=&main.student{id:1, name:"微客鸟窝"}
 }
-28. 什么是 rune 类型？
-Go语言的字符有以下两种：
+```
 
+###  什么是 rune 类型？
+Go语言的字符有以下两种：
+```go
 uint8 类型，或者叫 byte 型，代表了 ASCII 码的一个字符。
 rune 类型，代表一个 UTF-8 字符，当需要处理中文、日文或者其他复合字符时，则需要用到 rune 类型。rune 类型等价于 int32 类型。
 package main
@@ -1000,7 +1009,10 @@ func main() {
     //通过rune类型处理unicode字符
     fmt.Println("rune:", len([]rune(str))) //rune: 8
 }
-29. 空 struct{} 占用空间么？
+```
+
+###  空 struct{} 占用空间么？
+```go
 可以使用 unsafe.Sizeof 计算出一个数据类型实例需要占用的字节数:
 
 package main
@@ -1014,12 +1026,13 @@ func main() {
  fmt.Println(unsafe.Sizeof(struct{}{}))  //0
 }
 空结构体 struct{} 实例不占据任何的内存空间。
+```
 
-30. 空 struct{} 的用途？
+###  空 struct{} 的用途？
 因为空结构体不占据内存空间，因此被广泛作为各种场景下的占位符使用。
 
 将 map 作为集合(Set)使用时，可以将值类型定义为空结构体，仅作为占位符使用即可。
-
+```go
 type Set map[string]struct{}
 
 func (s Set) Has(key string) bool {
@@ -1066,23 +1079,6 @@ func (d Door) Open() {
 func (d Door) Close() {
  fmt.Println("Close the door")
 }
-图片及部分相关技术知识点来源于网络搜索，侵权删！
-
-
-
-
-
-
-
-
-
-
-
-
-### 
-```go
-
 ```
 
 
-### 说一下go中的CSP
