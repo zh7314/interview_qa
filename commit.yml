@@ -2,28 +2,13 @@
 branches: {
   }
 fileChange:
-  /chapter_3:
-    newFile: !uuid '77aeb263273b9a3df77cf2a4fad649c150a9ed61'
-    oldFile: !uuid 'a15d475c2bf9b1dfce36e223615e8496c1314184'
-  /chapter_3/go2.md:
-    newFile: !uuid 'c57d3558c4bcf954214261b73afaa810fa12e333'
-    oldFile: !uuid '7a45307b24bd6adf84c3bfe667f82ed61fba64ff'
-  /chapter_3/go3.md:
-    newFile: !uuid '8f023f5cefe4a3a884214deb77f8c1cb3578bed1'
-    oldFile: !uuid '40327812f01359be8c02ae997385be5927a8b70c'
-  /chapter_7:
-    newFile: !uuid '28b3622693efb5ab65ccdd1b21f29a70b827cb65'
-    oldFile: !uuid '63ac45d08d549fd33cb3313b9bbf9b6d051048e4'
-  /chapter_7/linux1.md:
-    newFile: !uuid '6c8cc5f9b09fa7dcdb8e45ae0752c365036c1212'
-    oldFile: !uuid '96f48c16557cd3814cbfcc69b5960d530a547297'
-  /chapter_7/linux2.md:
-    newFile: !uuid 'dee31b8751d12b0a71fdce7cd8d1f4774d6d8943'
-    oldFile: !uuid '7408b134c5705a056200435bcac1224d68ffa71a'
-  /chapter_7/linux3.md:
-    newFile: !uuid '096b469dc2af3bb2fa115969d4ee52f29dd1eff5'
-    oldFile: !uuid '7408b134c5705a056200435bcac1224d68ffa71a'
-gitCommitId: !uuid '54c28fdad83e0a9e41e754fdb8ca20e5cfeca8a3'
+  /chapter_1:
+    newFile: !uuid 'bf56104777022ee6384cd9d471bbc0bcf3bd31c2'
+    oldFile: !uuid 'dd1b6ebe0808ec764ee82713917a68f633e49b37'
+  /chapter_1/zendvm.md:
+    newFile: !uuid '68668f7cb8a2b83d942db7494177ddae19483dd3'
+    oldFile: !uuid '9ab9c1e1da2d80205b0818ae3e531699d8491543'
+gitCommitId: !uuid '6f3d90ef0706cd49c9bf6d427cd0af96c4845322'
 renames: {
   }
-revisionId: 40
+revisionId: 41
