@@ -300,7 +300,7 @@ InnoDB 支持行级锁，表锁，而 MyISAM 支持表级锁
 InnoDB 支持 MVCC，而 MyISAM 不支持  
 InnoDB 支持外键，而 MyISAM 不支持  
 InnoDB5.7之前不支持全文索引，而 MyISAM 支持  
-nnoDB必须有主键，没有指定会默认生成一个隐藏列作为主键，而MyISAM可以没有  
+InnoDB必须有主键，没有指定会默认生成一个隐藏列作为主键，而MyISAM可以没有  
 
 ### 说一下MySQL是如何执行一条SQL的？具体步骤有哪些？
 Server层按顺序执行sql的步骤为：

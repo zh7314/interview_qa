@@ -342,7 +342,7 @@ Form中的get和post方法，在数据传输过程中分别对应了HTTP协议�
 
 二者主要区别如下：  
 
-a、Get是用来从服务器上获得数据，而Post是用来向服务器上传递数据。
+a、Get是用来从服务器上获得数据，而Post是用来向服务器上传递数据。  
 b、Get将表单中数据的按照variable=value的形式，添加到action所指向的URL后面，并且两者使用”?”连接，而各个变量之间使用”&”连接；Post是将表单中的数据放在form的数据体中，按照变量和值相对应的方式，传递到action所指向URL。
 
 c、Get是不安全的，因为在传输过程，数据被放在请求的URL中，而如今现有的很多服务器、代理服务器或者用户代理都会将请求URL记录到日志文件中，然后放在某个地方，这样就可能会有一些隐私的信息被第三方看到。另外，用户也可以在浏览器上直接看到提交的数据，一些系统内部消息将会一同显示在用户面前。Post的所有操作对用户来说都是不可见的。
@@ -389,6 +389,32 @@ function checkEmail($email)
 $pregEmail="/([a-z0-9]*[-_/.]?[a-z0-9]+)*@([a-z0-9]*[-_]?[a-z0-9]+)+[/.][a-z]{2,3}([/.][a-z]{2})?/i";
     return preg_match($pregEmail,$email);  
 }
+
+建议使用官方的过滤器 
+https://www.php.net/manual/zh/ref.filter.php
+
+官方支持的常用过滤器还是挺多的
+https://www.php.net/manual/zh/filter.filters.validate.php
+
+$emails = [
+    "bob@example.com",
+    "test@example.local",
+    "invalidemail"
+];
+
+var_dump(filter_var($emails, FILTER_VALIDATE_EMAIL, FILTER_REQUIRE_ARRAY));
+
+以上示例会输出：
+
+array(3) {
+  [0]=>
+  string(15) "bob@example.com"
+  [1]=>
+  string(18) "test@example.local"
+  [2]=>
+  bool(false)
+}
+
 ```
 
 ### 请写出PHP权限控制修饰符
@@ -489,7 +515,37 @@ Warning:  Cannot modify header information - headers already sent in Unknown on 
 
 
 ### 遍历所有目录
-建议使用SPL的库来实现
+建议使用SPL的库来实现  
+你可以使用PHP的SPL（Standard PHP Library）中的DirectoryIterator类来遍历目录。以下是一个简单的示例：
+
+```php
+$dir = new DirectoryIterator('/path/to/directory');
+
+foreach ($dir as $fileInfo) {
+    if (!$fileInfo->isDot()) {
+        echo $fileInfo->getFilename() . "\n";
+    }
+}
+```
+
+在这个示例中，我们首先实例化了一个DirectoryIterator对象，然后使用foreach循环遍历目录中的文件和子目录。在循环中，我们使用$fileInfo->getFilename()方法来获取文件或子目录的名称，并使用$fileInfo->isDot()方法来排除当前目录和父目录。
+
+你还可以使用RecursiveDirectoryIterator类来递归遍历目录及其子目录。示例代码如下：
+
+```php
+$dir = new RecursiveDirectoryIterator('/path/to/directory');
+$iterator = new RecursiveIteratorIterator($dir, RecursiveIteratorIterator::SELF_FIRST);
+
+foreach ($iterator as $fileInfo) {
+    if (!$fileInfo->isDot()) {
+        echo $fileInfo->getFilename() . "\n";
+    }
+}
+```
+
+在这个示例中，我们首先实例化了一个RecursiveDirectoryIterator对象，然后使用RecursiveIteratorIterator类来递归遍历目录及其子目录。其余部分和前面的示例类似。
+
+方案二：
 ```php
 function zx($dir){
     if(is_dir($dir)){
@@ -666,6 +722,12 @@ function is_json($string) {
             return (json_last_error() == JSON_ERROR_NONE);
         }
 define ('JSON_ERROR_NONE', 0);
+
+PHP 8.3
+json_validate(string $json, int $depth = 512, int $flags = 0): bool
+
+var_dump(json_validate('{ "test": { "foo": "bar" } }'));
+var_dump(json_validate('{ "": "": "" } }'));
 ```
 
 |  名字 |  说明 |
@@ -778,6 +840,12 @@ Options FollowSymLinks php_admin_value safe_mode 1
 
 ### zend optimizer是什么
 用优化代码的方法来提高php应用程序的执行速度，且可以解密Zend Guard加密过后代码，使之能够正常运行
+
+Zend Optimizer是一个用于PHP的免费应用程序，它可以提高PHP应用程序的性能。Zend Optimizer通过在运行时对PHP代码进行优化来加速脚本的执行。它可以对PHP代码进行解析和优化，从而提高脚本的执行速度，并且可以降低内存消耗。
+
+Zend Optimizer还可以提供一些额外的安全功能，比如对PHP代码进行加密和解密，以防止未经授权的访问和修改。它还能够检测和修复一些常见的PHP代码错误，提高应用程序的稳定性和安全性。
+
+需要注意的是，Zend Optimizer已经被Zend Guard替代，Zend Guard提供了更多的功能和更好的性能优化。
 
 ### 在PHP中，heredoc是一种特殊的字符串，作用是什么？
 heredoc的语法是用"<<<"加上自己定义成对的标签，在标签范围內的文字视为一个字符串
@@ -1303,6 +1371,9 @@ HOME=/
 
 正确的做法是
 crontab -e -u www
+
+或者
+* * * * * sudo -u www /usr/local/php/bin/php /wwwroot/weixin/artisan schedule:run >> /data/log/weixin.log
 ```
 
 ###  接口和抽象类的区别
