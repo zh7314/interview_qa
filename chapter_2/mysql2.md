@@ -253,6 +253,13 @@ exists和in的优化
 
 ### MERGE引擎
 参考：https://www.cnblogs.com/manmanblogs/p/16354381.html   
+
+什么是MERGE引擎？  
+MERGE存储引擎把一组MyISAM数据表当做一个逻辑单元来对待，让我们可以同时对他们进行查询。 
+
+应用场景   
+如果需要把日志纪录不停的录入MySQL数据库，并且每天、每周或者每个月都创建一个单一的表，而且要时常进行来自多个表的合计查询，MERGE表这时会非常简单有效。
+
 建立MERGE表
 
 ```
