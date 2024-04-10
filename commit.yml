@@ -3,12 +3,12 @@ branches: {
   }
 fileChange:
   /chapter_2:
-    newFile: !uuid '8003d56e1132d99761c0df3315711ae0dcd43239'
-    oldFile: !uuid '9ab993a1ad32dc267e07435cab86376562271c0f'
-  /chapter_2/mysql1.md:
-    newFile: !uuid 'f80b474c052bce24678cb23fda2bf47f304a2a0b'
-    oldFile: !uuid '220be2e209854ecce9028ef39e226d1f5b6afa0a'
-gitCommitId: !uuid '087984791c6b54179aba42f6c6f2d2a3f0bb462a'
+    newFile: !uuid '261137bf91face1c571bfa8583d1c98797e3a033'
+    oldFile: !uuid '8003d56e1132d99761c0df3315711ae0dcd43239'
+  /chapter_2/mysql2.md:
+    newFile: !uuid '7a8435372c2b4596cdeb6e876827f82441add3a4'
+    oldFile: !uuid '286b744039cb555e3ae1a7519349c3167704ab77'
+gitCommitId: !uuid '0174b814987828473e0fec23766e57708d7f269b'
 renames: {
   }
-revisionId: 45
+revisionId: 46
