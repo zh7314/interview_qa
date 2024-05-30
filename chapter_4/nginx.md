@@ -1,448 +1,899 @@
-### nginx启动脚本的为什么需要root权限的问题
-`/etc/systemd/system/nginx.service`
-增加user 和group的时候发现，启动会报错
+NGINX 备忘清单
+===
+
+这个 [nginx](https://nginx.org/en/) 快速参考备忘单显示了它的常用命和配置使用清单。
+
+入门
+----
+
+### 服务管理
+<!--rehype:wrap-class=row-span-2-->
+
+```bash
+sudo systemctl status nginx # nginx当前状态
+sudo systemctl reload nginx # 重新加载 nginx
+sudo systemctl restart nginx # 重启nginx
+
+sudo nginx -t   # 检查语法
+nginx           # 启动
+nginx -s reload # 重启
+nginx -s stop   # 关闭进程
+nginx -s quit   # 平滑关闭nginx
+nginx -V        # 查看nginx的安装状态，
 ```
-the "user" directive makes sense only if the master process runs with super-user privileges, ignored in /usr/local/nginx/nginx.conf:1
+
+### Docker 安装
+<!--rehype:wrap-class=col-span-2-->
+
+```bash
+docker run --name some-nginx -v /some/content:/usr/share/nginx/html:ro -d nginx
+```
+
+### 简单代理
+<!--rehype:wrap-class=col-span-2-->
+
+```nginx
+location / {
+  proxy_pass http://127.0.0.1:3000;
+  proxy_redirect      off;
+  proxy_set_header    Host $host;
+}
+```
+
+### 全局变量
+<!--rehype:wrap-class=col-span-2 row-span-4-->
+
+| 变量 | 说明
+:- | :-
+`$args` | 这个变量等于请求行中的参数，同 `$query_string`
+`$remote_port` | 客户端的端口
+`$content_length` | 请求头中的 `Content-length` 字段
+`$remote_user` | 已经经过 `Auth Basic Module` 验证的用户名
+`$content_type` | 请求头中的 `Content-Type` 字段
+`$request_filename` | 当前请求的文件路径，由 `root` 或alias指令与URI请求生成
+`$document_root` | 当前请求在 `root` 指令中指定的值
+`$scheme` | HTTP方法（如http，https）
+`$host` | 请求主机头字段，否则为服务器名称
+`$hostname` | 主机名
+`$http_user_agent` | 客户端`agent`信息
+`$http_cookie` | 客户端`cookie`信息
+`$server_protocol` | 请求使用的协议，通常是`HTTP/1.0`或`HTTP/1.1`
+`$server_addr` | 服务器地址，在完成一次系统调用后可以确定这个值
+`$server_name` | 服务器名称
+`$server_port` | 请求到达服务器的端口号
+`$limit_rate` | 这个变量可以限制连接速率
+`$request_method` | 客户端请求的动作，如 GET/POST
+`$request_uri` | 包含请求参数的原始URI，不包含主机名，如：`/foo/bar.php?arg=baz`
+`$remote_addr` | 客户端的IP地址
+`$uri` | 不带请求参数的当前URI，`$uri`不包含主机名，如 `/foo/bar.html`
+`$document_uri` | 与 `$uri` 相同
+`$nginx_version` | `nginx` 版本
+
+更多全局变量[查看官方文档](https://nginx.org/en/docs/varindex.html)
+
+### 监听端口
+
+```nginx
+server {
+  listen 80;      # 标准 HTTP 协议
+  listen 443 ssl; # 标准 HTTPS 协议
+  listen 443 ssl http2; # 对于 http2
+  listen [::]:80; # 使用 IPv6 在 80 上收听
+  # 仅收听使用 IPv6
+  listen [::]:80 ipv6only=on;
+}
+```
+
+### 域名 (server_name)
+
+```nginx
+server {
+  # 监听 example.com
+  server_name example.com;
+  # 监听多个域
+  server_name example.com www.example.com;
+  # 监听所有子域
+  server_name *.example.com;
+  # 监听所有顶级域
+  server_name example.*;
+  # 监听未指定的主机名（监听 IP 地址本身）
+  server_name "";
+}
+```
+
+### 负载均衡(简单实例)
+
+```nginx
+upstream node_js {
+  server 0.0.0.0:3000;
+  server 0.0.0.0:4000;
+  server 127.155.142.421;
+}
+```
+
+### 负载均衡(权重)
+
+```nginx
+upstream test {
+  server localhost:8080 weight=9;
+  server localhost:8081 weight=1;
+}
+```
+
+### upstream ip_hash
+
+```nginx {2}
+upstream test {
+  ip_hash;
+  server localhost:8080;
+  server localhost:8081;
+}
+```
+
+解决负载均衡 `session` 的问题
+
+### upstream fair
+
+```nginx {2}
+upstream backend {
+  fair;
+  server localhost:8080;
+  server localhost:8081;
+}
+```
+
+响应时间短的优先分配
+
+### server 可选参数
+<!--rehype:wrap-class=row-span-2-->
+
+:- | :-
+:- | :-
+`weight` | 访问权重数值越高，收到请求越多
+`fail_timeout` | 指定的时间内必须提供响应
+`max_fails` | 尝试失败服务器连接的最大次数
+`down` | 标记一个服务器不再接受任何请求
+`backup` | 有服务器宕机，标记的机器接收请求
+
+配置示例
+
+```nginx
+upstream test {
+  server 127.0.0.1:83 weight=9; # 权重
+  server 127.0.0.1:83 weight=1; # 权重
+  # 失败超时时间
+  server 127.0.0.1:83 max_fails=3;
+  server 127.0.0.1:83 weight=3 down;
+}
+```
+
+### upstream url_hash
+
+```nginx {2,3}
+upstream backend {
+  hash $request_uri;
+  hash_method crc32;
+  server localhost:8080;
+  server localhost:8081;
+}
+```
+
+按访问url的hash结果来分配请求
+
+### upstream keepalive
+
+```nginx {4}
+upstream memcached_backend {
+    server 127.0.0.1:11211;
+    server 10.0.0.2:11211;
+    keepalive 32;
+}
+```
+
+激活缓存以连接到上游服务器
+
+### 子文件夹中的代理
+<!--rehype:wrap-class=col-span-2-->
+
+```nginx {1,2}
+location /folder/ { # / 很重要！
+  proxy_pass http://127.0.0.1:3000/; # / 很重要！
+  proxy_redirect      off;
+  proxy_set_header    Host            $host;
+  proxy_set_header    X-Real-IP       $remote_addr;
+  proxy_set_header    X-Forwarded-For $proxy_add_x_forwarded_for;
+}
+```
+
+### 反向代理
+<!--rehype:wrap-class=row-span-3-->
+
+#### 基础
+
+```nginx
+server {
+  listen 80;
+  server_name example.com;
+  
+  location / {
+    proxy_pass http://0.0.0.0:3000;
+    # 其中 0.0.0.0:3000 是绑定在 
+    # 0.0.0.0端口3000 列表上的 Node.js 服务器
+  }
+}
+```
+
+#### 基础 + (upstream)
+
+```nginx
+upstream node_js {
+  server 0.0.0.0:3000;
+  # 其中 0.0.0.0:3000 是绑定在 
+  # 0.0.0.0端口3000 列表上的 Node.js 服务器
+}
+
+server {
+  listen 80;
+  server_name example.com;
+  
+  location / {
+    proxy_pass http://node_js;
+  }
+}
+```
+
+#### 升级连接（适用于支持 WebSockets 的应用程序）
+
+```nginx
+upstream node_js {
+  server 0.0.0.0:3000;
+}
+
+server {
+  listen 80;
+  server_name example.com;
+  
+  location / {
+    proxy_pass http://node_js;
+    proxy_redirect off;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_set_header Host $host;
  
-[Unit]
-Description=nginx
-After=network.target
- 
-[Service]
-Type=forking
-ExecStart=/usr/local/nginx/sbin/nginx -c /usr/local/nginx/nginx.conf
-ExecReload=/usr/local/nginx/sbin/nginx -s reload
-ExecStop=/usr/local/nginx/sbin/nginx -s quit
-PrivateTmp=true
-
-User=www
-Group=www
-[Install]
-WantedBy=multi-user.target
-```
-在配置nginx.conf文件的
-```
-user  www;
-worker_processes  1;
-其实设置的是nginx的worker线程的用户是www，不是master进程
-
-root     37796     1  0 09:50 ?        00:00:00 nginx: master process /usr/local/nginx/sbin/nginx -c /usr/local/nginx/nginx.conf
-www      37797 37796  0 09:50 ?        00:00:00 nginx: worker process
-root     38546 38413  0 10:09 pts/1    00:00:00 grep --color=auto nginx
-默认情况下Linux的1024以下端口是只有root用户才有权限占用，nginx一般使用80 443端口原因造成的
-即使你在 nginx.service 指定了你的www用户，还是会报错，因为无法启动使用80 443端口
-```
-你只需要把
-```
-#User=www  
-#Group=www  
-```
-注意掉就可以了，其他的服务基本直接加上就可以了，比如fpm es
-
-注意：修改了.service之后需要执行 systemctl daemon-reload
-
-es的启动脚本
-```
-[Service]
-Type=notify
-RuntimeDirectory=elasticsearch
-PrivateTmp=true
-Environment=ES_HOME=/usr/share/elasticsearch
-Environment=ES_PATH_CONF=/etc/elasticsearch
-Environment=PID_DIR=/var/run/elasticsearch
-Environment=ES_SD_NOTIFY=true
-EnvironmentFile=-/etc/sysconfig/elasticsearch
-
-WorkingDirectory=/usr/share/elasticsearch
-
-User=elasticsearch
-Group=elasticsearch
-
-ExecStart=/usr/share/elasticsearch/bin/systemd-entrypoint -p ${PID_DIR}/elasticsearch.pid --quiet
-# StandardOutput is configured to redirect to journalctl since
-# some error messages may be logged in standard output before
-# elasticsearch logging system is initialized. Elasticsearch
-# stores its logs in /var/log/elasticsearch and does not use
-# journalctl by default. If you also want to enable journalctl
-# logging, you can simply remove the "quiet" option from ExecStart.
-StandardOutput=journal
-StandardError=inherit
-
-# Specifies the maximum file descriptor number that can be opened by this process
-LimitNOFILE=65535
-
-# Specifies the maximum number of processes
-LimitNPROC=4096
-
-# Specifies the maximum size of virtual memory
-LimitAS=infinity
-
-# Specifies the maximum file size
-LimitFSIZE=infinity
-
-# Disable timeout logic and wait until process is stopped
-TimeoutStopSec=0
-
-# SIGTERM signal is used to stop the Java process
-KillSignal=SIGTERM
-
-# Send the signal only to the JVM rather than its control group
-KillMode=process
-
-# Java process is never killed
-SendSIGKILL=no
-
-# When a JVM receives a SIGTERM signal it exits with code 143
-SuccessExitStatus=143
-
-# Allow a slow startup before the systemd notifier module kicks in to extend the timeout
-TimeoutStartSec=75
-
-[Install]
-WantedBy=multi-user.target
-```
-php-fpm的启动脚本
-```
-[Unit]
-Description=php8-fpm
-After=syslog.target network.target
-
-[Service]
-Type=simple
-PIDFile=/usr/local/php8/php-fpm.pid
-ExecStart=/usr/local/php8/sbin/php-fpm -c /usr/local/php8/etc/php.ini -y /usr/local/php8/etc/php-fpm.conf
-ExecReload=/bin/kill -USR2 $MAINPID
-ExecStop=/bin/kill -SIGINT $MAINPID
-User=www
-Group=www
-
-[Install]
-WantedBy=multi-user.target
-```
-其他解决办法  
-```
-方法一： 
-所有用户都可以运行（因为是755权限，文件所有者：root，组所有者：root）
-
-chown root.root ./nginx/  
-chmod 755 ./nginx/  
-chmod u+s ./nginx/  
-
-方法二：  
-仅 root 用户和 wyq 用户可以运行（因为是750权限，文件所有者：root，组所有者：www）  
-
-chown root.www ./nginx/   
-chmod 750 ./nginx/  
-chmod u+s ./nginx/  
+  }
+}
 ```
 
-### 介绍下nginx特点与常用模块
-Nginx是一款高性能的开源Web服务软件，采用事件驱动的异步非阻塞处理机制，能够快速处理大量的并发连接。  
-其主要原理是基于事件驱动和异步非阻塞I/O处理机制。
+适用于 Node.js、Streamlit、Jupyter 等
 
-Nginx常用模块：
+### 静态资源（传统 Web 服务器）
+<!--rehype:wrap-class=col-span-2-->
 
-HTTP模块：实现HTTP服务器和反向代理。  
-Stream模块：实现TCP和UDP协议的代理和转发，支持四层负载均衡。  
-Mail模块：实现邮件代理和反向代理。  
-Event模块：实现事件驱动的异步非阻塞I/O机制。  
-Upstream模块：实现反向代理、负载均衡和故障转移等。  
-Rewrite模块：实现URL重写和HTTP头部修改等功能。  
-Cache模块：实现HTTP响应缓存功能。  
-SSL模块：实现HTTPS协议的支持和管理SSL证书。  
+```nginx
+server {
+  listen 80;
+  server_name example.com;
+  root /path/to/website;
+  # root /path/to/website/ 示例，如果里面没有'root'，它将寻找 /path/to/website/index.html
+  location / {
+  }
+  location /images/ { # 如果里面没有“root”，它将寻找 /path/to/website/images/index.html
+  }
+  location /videos/ { # 由于里面有“root”，它会寻找 /www/media/videos/index.html
+      root /www/media;
+  }
+}
+```
 
-### nginx特点详细
-内存占用非常少 ：一般情况下，10000 个非活跃的 HTTP Keep-Alive 连接在 Nginx 中仅消耗 2.5MB 的内存，这是 Nginx 支持高并发连接的基础。  
-高并发 : 单机支持 10 万以上的并发连接  
-跨平台 :可以运行在 Linux，Windows，FreeBSD，Solaris，AIX，Mac OS 等操作系统上。  
-扩展性好 ：第三方插件非常多！  
-安装使用简单 ：对于简单的应用场景，我们很快就能够上手使用。  
-稳定性好 ：bug 少，不会遇到各种奇葩的问题。  
-免费 ：开源软件，免费使用。  
+### HTTPS 协议
+<!--rehype:wrap-class=col-span-2-->
 
-###  反向代理和正向代理
-反向代理：客户端将请求发送到反向代理服务器，由反向代理服务器去选择目标服务器，获取数据后再返回给客户端。  
-对外暴露的是反向代理服务器地址，隐藏了真实服务器 IP 地址。反向代理“代理”的是目标服务器，这一个过程对于客户端而言是透明的。
+大多数 SSL 选项取决于您的应用程序做什么或需要什么
 
-正向代理：看作是一个位于客户端和目标服务器之间的代理服务器，其主要作用就是转达客户端请求从目标服务器上获取指定的内容。
+```nginx
+server {
+  listen 443 ssl http2;
+  server_name example.com;
+  ssl on;
+
+  ssl_certificate /path/to/cert.pem;
+  ssl_certificate_key /path/to/privkey.pem;
+
+  ssl_stapling on;
+  ssl_stapling_verify on;
+  ssl_trusted_certificate /path/to/fullchain.pem;
+
+  ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
+  ssl_session_timeout 1d;
+  ssl_session_cache shared:SSL:50m;
+  add_header Strict-Transport-Security max-age=15768000;
+}
+```
+
+您可以使用 Let's Encrypt 轻松保护您的网站/应用程序。去 [lets-encrypt](https://certbot.eff.org/lets-encrypt/ubuntuxenial-nginx.html) 获取更多信息
+
+### 重定向(301永久)
+<!--rehype:wrap-class=row-span-2-->
+
+将 <www.example.com> 重定向到 example.com
+
+```nginx
+server {
+  listen 80;
+  server_name www.example.com;
+  return 301 http://example.com$request_uri;
+}
+```
+
+将 http 重定向到 https
+
+```nginx
+server {
+  listen 80;
+  server_name example.com;
+  return 301 https://example.com$request_uri;
+}
+```
+
+### 重定向(302临时)
+
+```nginx
+server {
+  listen 80;
+  server_name yourdomain.com;
+  return 302 http://otherdomain.com;
+}
+```
+
+### 永久重定向到 HTTPS 安全域
+
+```nginx
+server {
+  listen 80;
+  server_name yourdomain.com;
+  return 301 https://$host$request_uri;
+}
+```
+
+### 重定向参数
+
+:- | :-
+:- | :-
+`permanent` | 永久性重定向。日志中的状态码为 `301`
+`redirect` | 临时重定向。日志中的状态码为 `302`
+
+### HTTP 请求端真实的IP
+
+```nginx
+location / {
+  proxy_set_header X-Forwarded-For $remote_addr;
+}
+```
+<!--rehype:className=wrap-text -->
+
+示例
+----
+<!--rehype:body-class=cols-6-->
+
+### websocket 的代理 keepalive
+<!--rehype:wrap-class=col-span-3-->
+
+```nginx
+# Upstreams
+upstream backend {
+    server 127.0.0.1:3000;
+    keepalive 5;
+}
+# HTTP Server
+server {
+  server_name your_hostname.com;
+  error_log /var/log/nginx/rocketchat.access.log;
+  location / {
+      proxy_pass http://backend;
+      proxy_http_version 1.1;
+      proxy_set_header Upgrade $http_upgrade;
+      proxy_set_header Connection "upgrade";
+      proxy_set_header Host $http_host;
+      proxy_set_header X-Real-IP $remote_addr;
+      proxy_set_header X-Forward-For $proxy_add_x_forwarded_for;
+      proxy_set_header X-Forward-Proto http;
+      proxy_set_header X-Nginx-Proxy true;
+      proxy_redirect off;
+  }
+}
+```
+<!--rehype:className=wrap-text -->
+
+### Apache 的反向代理
+<!--rehype:wrap-class=col-span-3-->
+
+```nginx
+server {
+  server_name domain.tld;
+
+  access_log /log/domain.tld.access.log;
+  error_log /log/domain.tld.error.log;
+  root /var/www/domain.tld/htdocs;
+
+  # 将请求传递给 Apache 后端
+  location / {
+      proxy_pass http://backend;
+  }
+  # 使用后备处理静态文件
+  location ~* \.(ogg|ogv|svg|svgz|eot|otf|woff|woff2|ttf|m4a|mp4|ttf|rss|atom|jpe?g|gif|cur|heic|png|tiff|ico|zip|webm|mp3|aac|tgz|gz|rar|bz2|doc|xls|exe|ppt|tar|mid|midi|wav|bmp|rtf|swf|webp)$ {
+      add_header "Access-Control-Allow-Origin" "*";
+      access_log off;
+      log_not_found off;
+      expires max;
+      try_files $uri @fallback;
+  }
+  # 如果找不到文件，则回退以将请求传递给 Apache
+  location @fallback {
+      proxy_pass http://backend;
+  }
+}
+```
+<!--rehype:className=wrap-text -->
+
+### Gitlab 的反向代理
+<!--rehype:wrap-class=col-span-4 row-span-3-->
+
+```nginx
+server {
+  #侦听的80端口
+  listen       80;
+  server_name  git.example.cn;
+  location / {
+    proxy_pass   http://localhost:3000;
+    # 以下是一些反向代理的配置可删除
+    proxy_redirect             off;
+    # 后端的Web服务器可以通过X-Forwarded-For获取用户真实IP
+    proxy_set_header           Host $host;
+    client_max_body_size       10m;  # 允许客户端请求的最大单文件字节数
+    client_body_buffer_size    128k; # 缓冲区代理缓冲用户端请求的最大字节数
+    proxy_connect_timeout      300;  # nginx跟后端服务器连接超时时间(代理连接超时)
+    proxy_send_timeout         300;  # 后端服务器数据回传时间(代理发送超时)
+    proxy_read_timeout         300;  # 连接成功后，后端服务器响应时间(代理接收超时)
+    # 设置代理服务器（nginx）保存用户头信息的缓冲区大小
+    proxy_buffer_size          4k;
+    # proxy_buffers缓冲区，网页平均在32k以下的话，这样设置
+    proxy_buffers              4 32k;
+    # 高负荷下缓冲大小（proxy_buffers*2）
+    proxy_busy_buffers_size    64k;
+  }
+}
+```
+
+### 重定向整个网站
+<!--rehype:wrap-class=col-span-2-->
+
+```nginx
+server {
+  server_name old-site.com;
+  return 301 $scheme://new-site.com$request_uri;
+}
+```
+<!--rehype:className=wrap-text -->
+
+### 重定向单页
+<!--rehype:wrap-class=col-span-2-->
+
+```nginx
+server {
+  location = /oldpage.html {
+    return 301 http://example.org/newpage.html;
+  }
+}
+```
+<!--rehype:className=wrap-text -->
+
+### 重定向整个子路径
+<!--rehype:wrap-class=col-span-2-->
+
+```nginx
+location /old-site {
+  rewrite ^/old-site/(.*) http://example.org/new-site/$1 permanent;
+}
+```
+<!--rehype:className=wrap-text -->
 
 ### 负载均衡
-Nginx 可以将接收到的客户端请求以一定的规则（负载均衡策略）均匀地分配到这个服务器集群中所有的服务器上，这个就叫做 负载均衡。
+<!--rehype:wrap-class=col-span-3-->
 
-除此之外，Nginx 还带有健康检查（服务器心跳检查）功能，会定期轮询向集群里的所有服务器发送健康检查请求，来检查集群中是否有服务器处于异常状态。
-
-常用的负载均衡策略：轮询，加权随机，IP哈希，最小连接数
-
-轮询（round-robin）：按顺序将请求分配给不同的服务器，保证每个服务器都平均分担负载。  
-IP hash：将相同的IP请求分配给同一台服务器，这样可以确保用户的请求始终发送给相同的服务器。  
-带权重的轮询（weighted round-robin）：根据服务器的配置权重，将请求分配给服务器。配置权重越高的服务器，处理请求的次数就越多。  
-最小连接数（least connections）：将请求分配给当前连接数最少的服务器，以确保客户端获得更快的响应。  
-URL hash：根据请求的URL的哈希值，将请求发送给特定的服务器，以实现特定的会话复制或者将特定请求路由到特定的服务器上。  
-会话保持（sticky session）：将来自同一客户端的请求路由到同一服务器上，这样可以确保客户端获得一致的体验。  
-需要注意的是，在选择负载均衡策略时，需要考虑到客户端请求的性质以及服务器的实际情况，以选择最适合的负载均衡策略。  
-
-###  Nginx如何实现动静分离？
-Nginx可以通过配置文件中的location指令来实现动静分离，具体实现方式为将静态资源（如图片、CSS、JS等）和动态资源（如PHP、ASP等）分别存放在不同的目录下，然后通过Nginx的location指令将请求分发到不同的服务器中处理。
-
-动静分离是指将静态资源和动态资源分开处理，提高Web应用程序的性能。
-```
-http {
-    # 配置静态资源路径
-    server {
-        listen 80;
-        server_name www.example.com;
-        root /var/www/static;
-        location / {
-            # 静态资源缓存
-            expires 5m;
-        }
-        # 配置日志
-        access_log /var/log/nginx/access.log;
-        error_log /var/log/nginx/error.log;
-    }
-    # 配置动态资源路径
-    server {
-        listen 80;
-        server_name api.example.com;
-        root /var/www/dynamic;
-        location / {
-            # 反向代理到后端服务器
-            proxy_pass http://localhost:8080;
-        }
-        # 配置日志
-        access_log /var/log/nginx/access.log;
-        error_log /var/log/nginx/error.log;
-    }
+```nginx
+upstream example {
+  ip_hash;
+  # upstream的负载均衡，weight是权重，可以根据机器配置定义权重。
+  # weigth参数表示权值，权值越高被分配到的几率越大。
+  server 192.168.122.11:8081 ;
+  server 127.0.0.1:82 weight=3;
+  server 127.0.0.1:83 weight=3 down;
+  server 127.0.0.1:84 weight=3; max_fails=3  fail_timeout=20s;
+  server 127.0.0.1:85 weight=4;
+  keepalive 32;
 }
-```
-上面的配置中，将静态资源存放在/var/www/static目录下，动态资源存放在/var/www/dynamic目录下。静态资源的访问路径是www.example.com，动态资源的访问路径是api.example.com。  
-在静态资源的配置中，使用expires指令设置了静态资源缓存时间为5分钟，在动态资源的配置中，使用proxy_pass指令反向代理到后端服务器。同时，还配置了访问日志和错误日志。
-
-### Nginx 常用命令有哪些？
-```
-启动 nginx .
-
-停止 nginx -s stop 或 nginx -s quit .
-
-重载配置 ./sbin/nginx -s reload(平滑重启) 或 service nginx reload .
-
-重载指定配置文件 .nginx -c /usr/local/nginx/conf/nginx.conf .
-
-查看 nginx 版本 nginx -v .
-
-检查配置文件是否正确 nginx -t .
-
-显示帮助信息 nginx -h .
-```
-
-### Nginx 进程模型
-Nginx 启动后，会产生一个 master 主进程，主进程执行一系列的工作后会产生一个或者多个工作进程 worker 进程。  
-master 进程用来管理 worker 进程， worker 进程负责处理网络请求。也就是说 Nginx 采用的是经典的 master-worker 模型的多进程模型 。
-
-### nginx是四层协议还是七层的
-在网络协议中，四层协议主要指传输层协议，如TCP、UDP等，而七层协议主要指应用层协议，如HTTP、HTTPS、SMTP、FTP等。因此，我们可以通过协议的特征来判断是四层还是七层协议。
-
-对于四层协议，其主要特征是对IP地址和端口号进行转发和负载均衡。例如，当我们使用Nginx作为TCP负载均衡服务器时，Nginx会根据客户端请求的IP地址和端口号，将请求转发到后端的服务器上。
-
-而对于七层协议，其主要特征是可以对应用层协议进行转发和负载均衡。例如，当我们使用Nginx作为HTTP反向代理服务器时，Nginx会根据客户端请求的HTTP头部信息，将请求转发到后端的Web服务器上。在这种情况下，Nginx不仅仅负责传输层的负载均衡，还可以对HTTP协议进行解析和转发。
-
-因此，我们可以通过观察负载均衡服务器的配置和行为来判断其是四层协议还是七层协议。如果只对IP地址和端口号进行负载均衡，则是四层协议；如果可以对应用层协议进行解析和转发，则是七层协议。
-
-
-
-### nginx如何自定义负载均衡
-在Nginx中，可以通过配置文件自定义负载均衡策略。具体步骤如下：
-
-首先，在Nginx配置文件中定义一个upstream模块，并设置负载均衡策略和后端服务器列表，例如：  
-```
-upstream myapp {
-    server backend1.example.com weight=3;
-    server backend2.example.com;
-    server backend3.example.com;
-    hash $remote_addr consistent;
-}
-```
-其中，myapp是一个自定义的upstream名称，backend1.example.com、backend2.example.com、backend3.example.com是后端服务器的地址或域名。  
-weight=3表示给backend1.example.com设置权重为3，而backend2.example.com和backend3.example.com的权重默认为1。  
-hash $remote_addr consistent表示采用基于客户端IP地址的一致性哈希算法进行负载均衡。
-
-2.然后，在server模块中配置具体的代理规则，将请求代理到upstream中定义的服务器列表中，例如：
-```
 server {
-    listen 80;
-    server_name example.com;
-    location / {
-        proxy_pass http://myapp;
-    }
+  #侦听的80端口
+  listen       80;
+  server_name  git.example.cn;
+  location / {
+    # 在这里设置一个代理，和 upstream 的名字一样
+    proxy_pass   http://example;
+  }
 }
 ```
-3.最后，重新加载Nginx配置文件，使其生效：
-```
-sudo nginx -s reload
-```
-Nginx支持多种负载均衡策略，例如轮询（默认）、IP哈希、URL哈希、加权轮询等。  
-可以根据实际情况选择不同的负载均衡策略，并根据需要调整后端服务器列表的权重等参数，以实现自定义的负载均衡策略。
 
+### 内容缓存
+<!--rehype:wrap-class=col-span-3-->
 
+允许浏览器基本上永久地缓存静态内容。 Nginx 将为您设置 Expires 和 Cache-Control 头信息
 
-### 如何自定义根据cpu的运行情况进行负载均衡配置
-可以使用Nginx的ngx_http_upstream_module模块和Lua脚本语言实现根据CPU的运行情况进行负载均衡配置。具体步骤如下：
-
-安装ngx_http_lua_module模块，该模块提供了在Nginx中运行Lua脚本的能力。  
-在Nginx配置文件中定义upstream模块，并设置负载均衡策略和后端服务器列表，例如：  
-```
-upstream myapp {
-    server backend1.example.com;
-    server backend2.example.com;
+```nginx {3}
+location /static {
+    root /data;
+    expires max;
 }
 ```
-3.在server模块中定义Lua脚本，并在其中编写根据CPU运行情况进行负载均衡的代码，例如：
+
+如果要求浏览器永远不会缓存响应（例如用于跟踪请求），请使用 `-1`
+
+```nginx {3}
+location = /empty.gif {
+    empty_gif;
+    expires -1;
+}
 ```
+
+### 跨域问题
+<!--rehype:wrap-class=col-span-3-->
+
+```nginx
 server {
-    listen 80;
-    server_name example.com;
-    location / {
-        access_by_lua_block {
-            local status = require "ngx.status"
-            local cpu = status.get_cpu()
-            local servers = ngx.shared.servers
-            local peer = servers:get(cpu)
-            if not peer then
-                local peers = {"backend1.example.com", "backend2.example.com"}
-                local index = cpu % #peers + 1
-                peer = peers[index]
-                servers:set(cpu, peer, 60 * 5) -- 缓存5分钟
-            end
-            ngx.var.backend = peer
-        }
-        proxy_pass http://$backend;
-    }
+  listen 80;
+  server_name api.xxx.com;
+    
+  add_header 'Access-Control-Allow-Origin' '*';
+  add_header 'Access-Control-Allow-Credentials' 'true';
+  add_header 'Access-Control-Allow-Methods' 'GET,POST,HEAD';
+
+  location / {
+    proxy_pass http://127.0.0.1:3000;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header Host  $http_host;    
+  } 
 }
 ```
 
-4.在Nginx配置文件中添加shared_dict指令，用于共享服务器列表和CPU状态信息：
-```
-http {
-    lua_shared_dict servers 1m;
-    lua_shared_dict status 1m;
-    ...
+### 重定向 URI 来解决跨域问题
+<!--rehype:wrap-class=col-span-3 row-span-2-->
+
+```nginx
+upstream test {
+  server 127.0.0.1:8080;
+  server localhost:8081;
+}
+server {
+  listen 80;
+  server_name api.xxx.com;
+  location / { 
+    root  html;                   # 去请求../html文件夹里的文件
+    index  index.html index.htm;  # 首页响应地址
+  }
+  # 用于拦截请求，匹配任何以 /api/开头的地址，
+  # 匹配符合以后，停止往下搜索正则。
+  location ^~/api/{ 
+    # 代表重写拦截进来的请求，并且只能对域名后边的除去传递的参数外的字符串起作用
+    # 例如www.a.com/api/msg?meth=1&par=2重写，只对/api/msg重写。
+    # rewrite后面的参数是一个简单的正则 ^/api/(.*)$，
+    # $1代表正则中的第一个()，$2代表第二个()的值，以此类推。
+    rewrite ^/api/(.*)$ /$1 break;
+    
+    # 把请求代理到其他主机 
+    # 其中 http://www.b.com/ 写法和 http://www.b.com写法的区别如下
+    # 如果你的请求地址是他 http://server/html/test.jsp
+    # 配置一： http://www.b.com/ 后面有“/” 
+    #         将反向代理成 http://www.b.com/html/test.jsp 访问
+    # 配置一： http://www.b.com 后面没有有“/” 
+    #         将反向代理成 http://www.b.com/test.jsp 访问
+    proxy_pass http://test;
+
+    # 如果 proxy_pass  URL 是 http://a.xx.com/platform/ 这种情况
+    # proxy_cookie_path应该设置成 /platform/ / (注意两个斜杠之间有空格)。
+    proxy_cookie_path /platfrom/ /;
+
+    # 设置 Cookie 头通过
+    proxy_pass_header Set-Cookie;
+  } 
 }
 ```
 
-5.最后，重新加载Nginx配置文件，使其生效：
+### 跳转到带 www 的域上面
+<!--rehype:wrap-class=col-span-3-->
+
+```nginx
+server {
+  listen 80;
+  # 配置正常的带www的域名
+  server_name www.wangchujiang.com;
+  root /home/www/wabg/download;
+  location / {
+      try_files $uri $uri/ /index.html =404;
+  }
+}
+
+server {
+  # 将不带 www 的 wangchujiang.com 
+  # 永久性重定向到 https://www.wangchujiang.com
+  server_name wangchujiang.com;
+  rewrite ^(.*) https://www.wangchujiang.com$1 permanent;
+}
 ```
-sudo nginx -s reload
+
+### 代理转发
+<!--rehype:wrap-class=col-span-2 row-span-2-->
+
+```nginx
+upstream server-api {
+  # api 代理服务地址
+  server 127.0.0.1:3110;    
+}
+upstream server-resource {
+  # 静态资源 代理服务地址
+  server 127.0.0.1:3120;
+}
+server {
+  listen       3111;
+  server_name  localhost; # 这里指定域名
+  root /home/www/server-statics;
+  # 匹配 api 路由的反向代理到API服务
+  location ^~/api/ {
+      rewrite ^/(.*)$ /$1 break;
+      proxy_pass http://server-api;
+  }
+  # 假设这里验证码也在API服务中
+  location ^~/captcha {
+      rewrite ^/(.*)$ /$1 break;
+      proxy_pass http://server-api;
+  }
+  # 假设你的图片资源全部在另外一个服务上面
+  location ^~/img/ {
+      rewrite ^/(.*)$ /$1 break;
+      proxy_pass http://server-resource;
+  }
+  # 路由在前端，后端没有真实路由，
+  # 路由不存在的 404 状态的页面返回 /index.html
+  # 使用场景，用在 React/Vue项目没有真实路由
+  location / {
+    try_files $uri $uri/ /index.html =404;
+    #                      空格很重要 ^
+  }
+}
 ```
-该方法仅仅是一个参考，真实场景下，CPU的负载情况并不是唯一的考虑因素，还需要考虑网络延迟、后端服务器的性能、负载均衡的稳定性等因素
 
-###  nginx负载均衡有哪些? 如果其中一台服务器挂掉,报警机制如何实现?
-
-###  不优化前提下,apache一般最大连接数为? nginx一般最大连接数为? mysql 每秒insert ? select ? update ? delete?
-
-###  nginx设置缓存js、css、图片等信息,缓存的实现原理是?
-
-
-### nginx使用哪种网络协议? 
-nginx是应用层 我觉得从下往上的话 传输层用的是tcp/ip 应用层用的是http 
-fastcgi负责调度进程
-
-
-###  会告诉你一个nginx日志例子,用你认为最佳的编程语言统计一下http响应时间超过1秒的前10个url?
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+### 屏蔽 IP
+<!--rehype:wrap-class=col-span-4-->
+
+可以放到 `http`, `server`, `location`, `limit_except` 语句块
+
+```nginx
+include blockip.conf;
+```
+
+在 `blockip.conf` 里面输入内容，如：
+
+```nginx
+deny 165.91.122.67;
+
+deny IP;            # 屏蔽单个 ip 访问
+allow IP;           # 允许单个 ip 访问
+deny all;           # 屏蔽所有 ip 访问
+allow all;          # 允许所有 ip 访问
+deny 123.0.0.0/8;   # 屏蔽整个段即从 123.0.0.1 到 123.255.255.254 访问的命令
+deny 124.45.0.0/16; # 屏蔽IP段即从 123.45.0.1 到 123.45.255.254 访问的命令
+deny 123.45.6.0/24; # 屏蔽IP段即从 123.45.6.1 到 123.45.6.254 访问的命令
+
+# 如果你想实现这样的应用，除了几个IP外，其他全部拒绝
+allow 1.1.1.1; 
+allow 1.1.1.2;
+deny all; 
+```
+
+### 强制将 http 重定向到 https
+<!--rehype:wrap-class=col-span-4-->
+
+```nginx
+server {
+  listen       80;
+  server_name  example.com;
+  rewrite ^ https://$http_host$request_uri? permanent; # 强制将 http 重定向到 https
+  # 在错误页面和“服务器”响应头字段中启用或禁用发射nginx版本。 防止黑客利用版本漏洞攻击
+  server_tokens off;
+}
+```
+
+### 代理转发连接替换
+<!--rehype:wrap-class=col-span-2-->
+
+```nginx
+location ^~/api/upload {
+  rewrite ^/(.*)$ /wfs/v1/upload break;
+  proxy_pass http://wfs-api;
+}
+```
+
+将地址 `/api/upload` 替换为 `/wfs/v1/upload`
+
+### 爬虫 User-Agent 过滤
+<!--rehype:wrap-class=col-span-4-->
+
+```nginx
+location / {
+  if ($http_user_agent ~* "python|curl|java|wget|httpclient|okhttp") {
+      return 503;
+  }
+  # 正常处理
+  # ...
+}
+```
+
+### 图片防盗链
+<!--rehype:wrap-class=col-span-2-->
+
+```nginx
+location ~* \.(gif|jpg|png|swf|flv)$ {
+  root html;
+
+  valid_referers none blocked *.nginx.com;
+
+  if ($invalid_referer) {
+    rewrite ^/ www.nginx.cn;
+    # return 404;
+  }
+}
+```
+
+### 虚拟目录配置
+<!--rehype:wrap-class=col-span-2-->
+
+```nginx
+location /img/ {
+  alias /var/www/image/;
+}
+# 访问 /img/ 目录里面的文件时，
+# 会自动去 /var/www/image/ 目录找文件
+location /img/ {
+  root /var/www/image;
+}
+# 访问 /img/ 目录下的文件时，
+# 会去 /var/www/image/img/ 目录下找文件
+```
+
+### 屏蔽文件目录
+<!--rehype:wrap-class=col-span-2 row-span-2-->
+
+通用备份和归档文件
+
+```nginx
+location ~* "\.(old|orig|original|php#|php~|php_bak|save|swo|aspx?|tpl|sh|bash|bak?|cfg|cgi|dll|exe|git|hg|ini|jsp|log|mdb|out|sql|svn|swp|tar|rdf)$" {
+    deny all;
+}
+```
+<!--rehype:className=wrap-text -->
+
+拒绝访问 `.git` 和 `.svn` 目录
+
+```nginx
+location ~ (.git|.svn) {
+    deny all;
+}
+```
+<!--rehype:className=wrap-text -->
+
+拒绝访问隐藏文件和目录
+
+```nginx
+location ~ /\.(?!well-known\/) {
+    deny all;
+}
+```
+
+### 防盗图配置
+<!--rehype:wrap-class=col-span-4-->
+
+```nginx
+location ~ \/public\/(css|js|img)\/.*\.(js|css|gif|jpg|jpeg|png|bmp|swf) {
+  valid_referers none blocked *.jslite.io;
+  if ($invalid_referer) {
+      rewrite ^/  http://wangchujiang.com/piratesp.png;
+  }
+}
+```
+
+### ulimit 不继承系统设置的问题
+<!--rehype:wrap-class=col-span-2-->
+
+- 执行 status 命令
+
+  ```bash
+  sudo service nginx status
+  ```
+
+  执行 status 命令，看到 Loaded: loaded (/lib/systemd/system/nginx.service;...) 这一行的nginx.service 文件位置
+
+- 打开 service 文件
+
+  ```bash
+  sudo vim /lib/systemd/system/nginx.service
+  ```
+
+- 修改 service 中的配置
+  找到 `[Service]` 部分，将 `LimitNOFILE=65535` 添加到该部分
+
+  ```bash
+  [Service]
+  ...
+  LimitNOFILE=65535
+  ...
+  ```
+<!--rehype:className=style-timeline-->
+
+解决 `systemctl` 管理的 ulimit 不继承系统设置的问题
+
+### Gzip 配置
+<!--rehype:wrap-class=col-span-4-->
+
+```nginx
+gzip  on;
+gzip_buffers 16 8k;
+gzip_comp_level 6;
+gzip_http_version 1.1;
+gzip_min_length 256;
+gzip_proxied any;
+gzip_vary on;
+gzip_types
+    text/xml application/xml application/atom+xml application/rss+xml application/xhtml+xml image/svg+xml
+    text/javascript application/javascript application/x-javascript
+    text/x-json application/json application/x-web-app-manifest+json
+    text/css text/plain text/x-component
+    font/opentype application/x-font-ttf application/vnd.ms-fontobject
+    image/x-icon;
+gzip_disable  "msie6";
+```
+
+### 阻止常见攻击
+<!--rehype:wrap-class=col-span-3-->
+
+#### base64编码的网址
+
+```nginx
+location ~* "(base64_encode)(.*)(\()" {
+    deny all;
+}
+```
+
+#### javascript eval() url
+
+```nginx
+location ~* "(eval\()" {
+    deny all;
+}
+```
+
+### 使网站不可索引
+<!--rehype:wrap-class=col-span-3-->
+
+```nginx
+add_header X-Robots-Tag "noindex";
+
+location = /robots.txt {
+  return 200 "User-agent: *\nDisallow: /\n";
+}
+```
+
+另见
+---
+
+- [Nginx 安装维护入门学习笔记](https://jaywcjlove.github.io/nginx-tutorial) _(jaywcjlove.github.io)_
+- [advanced-nginx-cheatsheet](https://virtubox.github.io/advanced-nginx-cheatsheet/) _(virtubox.github.io)_
