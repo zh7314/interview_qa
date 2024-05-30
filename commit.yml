@@ -2,13 +2,541 @@
 branches: {
   }
 fileChange:
+  /SUMMARY.md:
+    newFile: !uuid '6ad065f08ba089095759a4e70e3ef0f70a9352c8'
+    oldFile: !uuid 'e2d1b3357ae47323e3c25991dfab86a5b6de851c'
+  /chapter_1:
+    newFile: !uuid 'b11d762ff1501201d34e589ed14002a7dea27ae7'
+    oldFile: !uuid '4d9e6c7538b4ce800266f7dfd7aa57554ff866dc'
+  /chapter_1/php2.md:
+    newFile: !uuid 'e0e59da2ee28d9e40852ad62064772102e07a53f'
+    oldFile: !uuid '047aaf28f94ccbe368536607709f6d8cf76af1cb'
+  /chapter_1/zend_vm:
+    newFile: !uuid '1426cefac11bb963ec2a7d1e96929b88be34852e'
+    oldFile: null
+  /chapter_1/zend_vm/zendvm1.md:
+    newFile: !uuid '68668f7cb8a2b83d942db7494177ddae19483dd3'
+    oldFile: null
+  /chapter_1/zend_vm/zendvm2.md:
+    newFile: !uuid 'd4b9df7980750472238921ea6944e6b84cb54e8c'
+    oldFile: null
+  /chapter_1/zendvm.md:
+    newFile: null
+    oldFile: !uuid '68668f7cb8a2b83d942db7494177ddae19483dd3'
   /chapter_2:
-    newFile: !uuid '60fd5d65918f60c12666b27bde32d15dc537047a'
-    oldFile: !uuid 'df1b44e2eaba03df94db3ad1d0815cf3b78525ca'
-  /chapter_2/redis.md:
-    newFile: !uuid 'a1f93168e9b1674f955e944656fb7ff5a669d9b4'
-    oldFile: !uuid 'a359a924d8b494ea099bf8c0141f99caa6ebe74f'
-gitCommitId: !uuid '996e0b78235a1f9821b262fa53530355c8ac69eb'
-renames: {
-  }
-revisionId: 52
+    newFile: !uuid 'f8983539383d7220bbe08ec8db1f4e6d3f0544fd'
+    oldFile: !uuid '60fd5d65918f60c12666b27bde32d15dc537047a'
+  /chapter_2/nginx.md:
+    newFile: !uuid '0ef6cb09474a88bdaee553b4e43536e1378643bd'
+    oldFile: null
+  /chapter_4:
+    newFile: !uuid 'e006396f76929daca5782b2a50a6d6fc8eb361c1'
+    oldFile: !uuid '957edc6a0700be3d475fb3a4a3dd71068e1f993b'
+  /chapter_4/adb.md:
+    newFile: !uuid '99415a61b43c69d680fdfc85b237f891dc667e2a'
+    oldFile: null
+  /chapter_4/adobe-lightroom.md:
+    newFile: !uuid '331be2a17d7c685c37999f33a9e9bb2ba95f8474'
+    oldFile: null
+  /chapter_4/adobe-photoshop.md:
+    newFile: !uuid '7a74f939f9880092e3fc9d1f5381820a01d96259'
+    oldFile: null
+  /chapter_4/adobe-xd.md:
+    newFile: !uuid 'fd31f55d6942ceb5c59e5ec4fd39699008b14d4a'
+    oldFile: null
+  /chapter_4/android-studio.md:
+    newFile: !uuid 'c70f41d07ea26f03bf518e6ea51f89791d401942'
+    oldFile: null
+  /chapter_4/ansible.md:
+    newFile: !uuid '03e2a4686204f5256ed578481cc0117242810bc7'
+    oldFile: null
+  /chapter_4/apt.md:
+    newFile: !uuid '0e674bd56d3690daa6eba85af1b26d82831a8e0a'
+    oldFile: null
+  /chapter_4/ascii-code.md:
+    newFile: !uuid 'a7f4be0b194609c459c3f3009bcfb0a1da94b501'
+    oldFile: null
+  /chapter_4/aspect-ratio.md:
+    newFile: !uuid 'a0056bd536e7164b77ba847c0002bc8d1238d708'
+    oldFile: null
+  /chapter_4/awk.md:
+    newFile: !uuid '9bc3ad77cb8503b0c4e68a6230596e3205f852c6'
+    oldFile: null
+  /chapter_4/bash.md:
+    newFile: !uuid '60f9a1052270a9415dc964b66438cd3e7d7a40d0'
+    oldFile: null
+  /chapter_4/blender.md:
+    newFile: !uuid '0558c01ec33f6119478c9329d807ac67a9504caf'
+    oldFile: null
+  /chapter_4/c.md:
+    newFile: !uuid '846404d5af025c3cc8531e6b4b57af88912af15d'
+    oldFile: null
+  /chapter_4/cargo.md:
+    newFile: !uuid '8d6cd854ff8d252e4f81368e9b4fdbc4517d93bf'
+    oldFile: null
+  /chapter_4/chmod.md:
+    newFile: !uuid 'eea68c665ea5bda0f23dcc4566b2e6bbef594b38'
+    oldFile: null
+  /chapter_4/chown.md:
+    newFile: !uuid 'c97d0f32dbfab5d9135d6b024a155d59461b32ae'
+    oldFile: null
+  /chapter_4/cmake.md:
+    newFile: !uuid '1aa4a9ebf06d7d2e5f9e24bcfde188336781775f'
+    oldFile: null
+  /chapter_4/cmd.md:
+    newFile: !uuid 'b8c90202f1ff3a6c00aa8a9a849c8a3a998d6b01'
+    oldFile: null
+  /chapter_4/cocoapods.md:
+    newFile: !uuid '5ca9fa05694eebf65dfc42a2384e30ddd7b1119f'
+    oldFile: null
+  /chapter_4/colors-named.md:
+    newFile: !uuid 'a46745309575a18614b5db45abc8f8c18cb42327'
+    oldFile: null
+  /chapter_4/conan.md:
+    newFile: !uuid 'f1e2a9b868d86faba3f54a05aba037a7b2e22404'
+    oldFile: null
+  /chapter_4/conda.md:
+    newFile: !uuid '55990e5e350f00f02cdb47f270f70551b11a365d'
+    oldFile: null
+  /chapter_4/cpp.md:
+    newFile: !uuid '0e38ce1e14d28871d401e14d3ee3537b474e53a3'
+    oldFile: null
+  /chapter_4/cron.md:
+    newFile: !uuid '1b7498cd4059793370cecff96ea976a2c8bf7d46'
+    oldFile: null
+  /chapter_4/cs.md:
+    newFile: !uuid '7c7bc8a213ad17e02bc70515e887dfeb9b3cb884'
+    oldFile: null
+  /chapter_4/css.md:
+    newFile: !uuid 'fd4d49966108b0caa9c3fc58126e78fc49aa6a10'
+    oldFile: null
+  /chapter_4/curl.md:
+    newFile: !uuid '1a622d21fd086e87d4356692c6872a6593ec8f29'
+    oldFile: null
+  /chapter_4/dart.md:
+    newFile: !uuid '4a4c4a6bca01da373a9717dd7aed7f30cddfe6cf'
+    oldFile: null
+  /chapter_4/django.md:
+    newFile: !uuid '6dfb45c835d5fd75d2981c61f0784a29b223350c'
+    oldFile: null
+  /chapter_4/docker-compose.md:
+    newFile: !uuid '61af742a71d70924d7828fea2f4cc1d6907d61a3'
+    oldFile: null
+  /chapter_4/docker.md:
+    newFile: !uuid '4e9fc8d020c40ba5bfe4161a2450642d7df2ddfc'
+    oldFile: !uuid 'c1592acb92589970546035e7b6bd824cc47b943c'
+  /chapter_4/dockerfile.md:
+    newFile: !uuid 'd3d734195d1d9b98f2b6942d46dde090589f5d87'
+    oldFile: null
+  /chapter_4/ejs.md:
+    newFile: !uuid '32806a61bb8cd156009aceee13f6537c25d696b7'
+    oldFile: null
+  /chapter_4/elasticsearch.md:
+    newFile: !uuid 'f5e0f1ae9af111a41561b5962ddc93122a918bb6'
+    oldFile: null
+  /chapter_4/electron.md:
+    newFile: !uuid '0d1e888a3c4c99196e1d1c3848300ee0f4f983b4'
+    oldFile: null
+  /chapter_4/elixir.md:
+    newFile: !uuid '27b3a4019ab360a61d10c4cb70501a8ca0037c9a'
+    oldFile: null
+  /chapter_4/emacs.md:
+    newFile: !uuid 'ba3166e311963beab5d03f820550417e4782e324'
+    oldFile: null
+  /chapter_4/emmet.md:
+    newFile: !uuid 'd49b3d4bccd7a94bf1d887d4120f7826b8e8acf0'
+    oldFile: null
+  /chapter_4/emoji.md:
+    newFile: !uuid '0b01abd475ef7f867f3c3fda602a2ee8b699e3da'
+    oldFile: null
+  /chapter_4/es6.md:
+    newFile: !uuid '267fccee5335b41d4ed70b6d3a404b2c21269a1d'
+    oldFile: null
+  /chapter_4/expressjs.md:
+    newFile: !uuid '2bc1fafb5dd3ce39a11da5b0f44a9229dde518ce'
+    oldFile: null
+  /chapter_4/fastapi.md:
+    newFile: !uuid '0c4f6d40e3614edfc928db81aa0bdfca05b529ca'
+    oldFile: null
+  /chapter_4/feds.md:
+    newFile: !uuid '25b0596f9660a8190a33bab0ec3bb53f75292dae'
+    oldFile: null
+  /chapter_4/ffmpeg.md:
+    newFile: !uuid '75f9d08941e26ce1902622a08e25edca24b783a4'
+    oldFile: null
+  /chapter_4/figma.md:
+    newFile: !uuid 'f2243d81778e9088c0acb25866c260ab319fb533'
+    oldFile: null
+  /chapter_4/find.md:
+    newFile: !uuid '70245d53bd57a444976b0b63bd5fdd593bfb336e'
+    oldFile: null
+  /chapter_4/finder.md:
+    newFile: !uuid '78239dbb2d6bfe605196ad635423e130e7129c34'
+    oldFile: null
+  /chapter_4/firefox.md:
+    newFile: !uuid 'bee649cd487bf76bf0458820cdc110f9df9239e3'
+    oldFile: null
+  /chapter_4/flask.md:
+    newFile: !uuid '0c2eb14a73bbdef4a768c930252a400fa527c25b'
+    oldFile: null
+  /chapter_4/flutter.md:
+    newFile: !uuid '24c82da36c4bfd8600e3ad9e3f546f99cfce1214'
+    oldFile: null
+  /chapter_4/ftp.md:
+    newFile: !uuid '263985077aa354abc108cf39dbd8c51260268f90'
+    oldFile: null
+  /chapter_4/gdb.md:
+    newFile: !uuid '69434295735a4446eca604bb0ed24cb8cb7a4402'
+    oldFile: null
+  /chapter_4/git.md:
+    newFile: !uuid '2e9ea7a03da044e9cff9770aa783555638dec74c'
+    oldFile: null
+  /chapter_4/github-actions.md:
+    newFile: !uuid '8c1cb870d442fa51989b927dcbd01245ebf329cb'
+    oldFile: null
+  /chapter_4/github-copilot.md:
+    newFile: !uuid 'c9ae1196a3a5b25af06e24aa96c3e4a83dacb684'
+    oldFile: null
+  /chapter_4/github.md:
+    newFile: !uuid 'ac0eb82497fff5c9153183f501720c21724d4ea6'
+    oldFile: null
+  /chapter_4/gitlab-ci.md:
+    newFile: !uuid '87baa7bb895cd0b145a90562c1cb4876843a38b6'
+    oldFile: null
+  /chapter_4/gitlab.md:
+    newFile: !uuid 'bcd1653780ec2bac24eb7224fa4f2cb9503cbaf0'
+    oldFile: null
+  /chapter_4/gmail.md:
+    newFile: !uuid '9e1dcb5f3bdc50d471674f6d8eb782f13c5b6bb4'
+    oldFile: null
+  /chapter_4/golang.md:
+    newFile: !uuid '6427baae9fca9538192d47d0e30a0c0688a31d72'
+    oldFile: null
+  /chapter_4/google-chrome.md:
+    newFile: !uuid '938140649fce2a6c380608d5727b809be8b7a0f9'
+    oldFile: null
+  /chapter_4/graphql.md:
+    newFile: !uuid '2be61c5066d8ea718cc3c4f2991d72a4113f5913'
+    oldFile: null
+  /chapter_4/grep.md:
+    newFile: !uuid 'bc94eba7c2b5dada056c078b6f2191a9916a5246'
+    oldFile: null
+  /chapter_4/homebrew.md:
+    newFile: !uuid 'ebce39abf114c319e36eaf86ff45ad8485dff7fa'
+    oldFile: null
+  /chapter_4/html-char.md:
+    newFile: !uuid '9a297f34e25f96263360f72d8f18166014044637'
+    oldFile: null
+  /chapter_4/html.md:
+    newFile: !uuid 'bed317be4673d9b2446bfd4ab5b86f04fd7c367b'
+    oldFile: null
+  /chapter_4/htmx.md:
+    newFile: !uuid '227d202b6abcfa13594b7fcd2a4407922bacb64e'
+    oldFile: null
+  /chapter_4/htop.md:
+    newFile: !uuid '2a8bb9c404e72e7ef7c93868b5a1b85aa090b2aa'
+    oldFile: null
+  /chapter_4/http-status-code.md:
+    newFile: !uuid '99c73d0bb806796bb04c0945650b0e538bab9ec1'
+    oldFile: null
+  /chapter_4/ini.md:
+    newFile: !uuid '83e2a68ef18dc24d76754004091213456e5110e7'
+    oldFile: null
+  /chapter_4/intelli-j-idea.md:
+    newFile: !uuid '12597012656e1246b5a8c038ba1b8adfc61ef60d'
+    oldFile: null
+  /chapter_4/iptables.md:
+    newFile: !uuid '362f08443d33aa9d9b3ccf1e624a668b11cd11a5'
+    oldFile: null
+  /chapter_4/iso-3166-1.md:
+    newFile: !uuid 'fdc5539c5c2439834f18c4bd9c6b350b6d151a50'
+    oldFile: null
+  /chapter_4/iso-639-1.md:
+    newFile: !uuid '941dd5c2fc8b4b5ca040a1f1e4fdefc4712ff354'
+    oldFile: null
+  /chapter_4/java.md:
+    newFile: !uuid '9ab7749b568888f43c271cf571f9e70db3c894af'
+    oldFile: null
+  /chapter_4/javascript.md:
+    newFile: !uuid 'e46019917c5e3d216ceaffcf45207931c1285ebf'
+    oldFile: null
+  /chapter_4/jest.md:
+    newFile: !uuid 'ed06f7e53955ded580c54ce343f614874904fb42'
+    oldFile: null
+  /chapter_4/jq.md:
+    newFile: !uuid '2cb8693341fed5a03e2187de016eebe06d6e8906'
+    oldFile: null
+  /chapter_4/jquery.md:
+    newFile: !uuid '6de140f7cbcd13bcbac781d56776ef8dedc2fdf9'
+    oldFile: null
+  /chapter_4/json.md:
+    newFile: !uuid 'ad3592357fc3e53f762f08deadfddb8b01a90db4'
+    oldFile: null
+  /chapter_4/julia.md:
+    newFile: !uuid 'f5f9556c088354c88593bd574b649df8afa46dc4'
+    oldFile: null
+  /chapter_4/justfile.md:
+    newFile: !uuid 'a2de04f857d1ee02ec7aaea7d87860b5799d908d'
+    oldFile: null
+  /chapter_4/koajs.md:
+    newFile: !uuid '834d70315e661228ef6043db990c4e62850e1b28'
+    oldFile: null
+  /chapter_4/kotlin.md:
+    newFile: !uuid '6ff267a45ef1d8ec052dde1a7a533f30f3a7e6c0'
+    oldFile: null
+  /chapter_4/kubernetes.md:
+    newFile: !uuid '98562d3a4d91070ef61eaac8ee13dd381fb8bed1'
+    oldFile: null
+  /chapter_4/laravel.md:
+    newFile: !uuid '63f704d1978c3836df98bf97ad5ff04e5db67861'
+    oldFile: null
+  /chapter_4/latex.md:
+    newFile: !uuid 'ff3a57e1ec781063e22f09bcdd130cfd45492edf'
+    oldFile: null
+  /chapter_4/lerna.md:
+    newFile: !uuid '7f619238e917647a7eeada145fc89da7556ead4e'
+    oldFile: null
+  /chapter_4/lessjs.md:
+    newFile: !uuid 'e3076a581724bd4eb0dd1f402c3129cae5ab5186'
+    oldFile: null
+  /chapter_4/linux-command.md:
+    newFile: !uuid '0f5193c1032a408270364fcfd1d1e64c77eba729'
+    oldFile: null
+  /chapter_4/lsof.md:
+    newFile: !uuid '30c547b5618935b62793f1d70706a9845aa88119'
+    oldFile: null
+  /chapter_4/lua.md:
+    newFile: !uuid '14e53fed90de48923fd7c81f80bd8fa6d1de362e'
+    oldFile: null
+  /chapter_4/make.md:
+    newFile: !uuid 'e401a9ceccfafac73607b275c08ba1938756a7a4'
+    oldFile: null
+  /chapter_4/markdown.md:
+    newFile: !uuid '87aaaffe5ef19b03b10befe30e3f19da48416655'
+    oldFile: null
+  /chapter_4/matlab.md:
+    newFile: !uuid 'b982bf3f462276888a82f1cbd2a4f62141b46023'
+    oldFile: null
+  /chapter_4/mime.md:
+    newFile: !uuid '24354d5dfd620a504b3a9d1d1e76a4973aedcc1e'
+    oldFile: null
+  /chapter_4/mitmproxy.md:
+    newFile: !uuid '2e3487ea7e7dee7ef69e23f1ed50cf40fa6b0de2'
+    oldFile: null
+  /chapter_4/mongodb.md:
+    newFile: !uuid '787367de6d5bd2342c2cd358e414cc49ae98562e'
+    oldFile: null
+  /chapter_4/mysql.md:
+    newFile: !uuid 'ee2a4d4ac1c6bcc23b6f862e5f755e7fe6acd4a9'
+    oldFile: null
+  /chapter_4/neo4j.md:
+    newFile: !uuid 'a4f2dae21747146b0f988d3e59b6869b68cf01c1'
+    oldFile: null
+  /chapter_4/nestjs.md:
+    newFile: !uuid '38a7f7b4593c9b8b4b8780d8618b07314850791b'
+    oldFile: null
+  /chapter_4/netcat.md:
+    newFile: !uuid '22ceaa7d84b60ab6713cfe610e3fb564a072b6e5'
+    oldFile: null
+  /chapter_4/netstat.md:
+    newFile: !uuid '46e4d9fc351c42dc6fcf6b9704e0301e6e7edba5'
+    oldFile: null
+  /chapter_4/nextjs.md:
+    newFile: !uuid '86a0d497811488ac7554cb3fa574233adbc44853'
+    oldFile: null
+  /chapter_4/nginx.md:
+    newFile: !uuid '03508a64f80529e880b85e33a16726d11d91e3d9'
+    oldFile: !uuid '0ef6cb09474a88bdaee553b4e43536e1378643bd'
+  /chapter_4/npm.md:
+    newFile: !uuid '0d1dddca80aef1ba5d2efb2f597ac4cc89f824b9'
+    oldFile: null
+  /chapter_4/nvm.md:
+    newFile: !uuid 'c0d11742968baa04aee03ed93756e51f8473da7c'
+    oldFile: null
+  /chapter_4/openssl.md:
+    newFile: !uuid '04a9903656aed89ab9f87100d0b57789fd8a5849'
+    oldFile: null
+  /chapter_4/oracle.md:
+    newFile: !uuid 'e7c91c3cfba94f47c075cb5130327109e0cccb97'
+    oldFile: null
+  /chapter_4/package.json.md:
+    newFile: !uuid 'fec8c715dae02c29519723107f93984be94aace1'
+    oldFile: null
+  /chapter_4/pacman.md:
+    newFile: !uuid '71f744f494170bca43aeb4e65e91be5296bfeee2'
+    oldFile: null
+  /chapter_4/pandoc.md:
+    newFile: !uuid '82c1ff66cf0e5c98526e65fff6c582a8b8a70222'
+    oldFile: null
+  /chapter_4/php.md:
+    newFile: !uuid '14b6b676c7b89af409c52ca9f56f8d383c02e88c'
+    oldFile: null
+  /chapter_4/phpstorm.md:
+    newFile: !uuid 'e8ef4a4fb6df3cc953ec4efa600b1de1c394b709'
+    oldFile: null
+  /chapter_4/pm2.md:
+    newFile: !uuid 'e5d7b963a152efa3afce2c92b430e183203b8767'
+    oldFile: null
+  /chapter_4/postgres.md:
+    newFile: !uuid 'dd94fd4d657d229fbc38a955447ecab3b721e513'
+    oldFile: null
+  /chapter_4/ps.md:
+    newFile: !uuid '5814f0e3927a8e0e57369c7ae066311d69c51e7f'
+    oldFile: null
+  /chapter_4/pycharm.md:
+    newFile: !uuid '09592c3475be9828f4b7d436d6285ac888c4f5ef'
+    oldFile: null
+  /chapter_4/python.md:
+    newFile: !uuid 'af8477d79035b434603144be2d20c3e30b154d39'
+    oldFile: null
+  /chapter_4/pytorch.md:
+    newFile: !uuid '06234f87a32e2b60f2d183245b1d26daa413be42'
+    oldFile: null
+  /chapter_4/quickreference.md:
+    newFile: !uuid 'ba5b5f02cbd731f3a2db5ec9fe72ef53145371a0'
+    oldFile: null
+  /chapter_4/r.md:
+    newFile: !uuid 'c3274370ece4aec45f5c8c23044e79e0c5aa7cb7'
+    oldFile: null
+  /chapter_4/react-native.md:
+    newFile: !uuid '0b90b4415897cb998143464df0d5cba7c7df3470'
+    oldFile: null
+  /chapter_4/react.md:
+    newFile: !uuid '1d261ab4f3f18c7a7638a574ed0a044b6fbb0e73'
+    oldFile: null
+  /chapter_4/reactrouter.md:
+    newFile: !uuid '74f328f82d96e1c48e8365c70afbe718e2846295'
+    oldFile: null
+  /chapter_4/redis.md:
+    newFile: !uuid 'ee40183e05ad40bc07dab07090a20d64edf3dd82'
+    oldFile: null
+  /chapter_4/regex.md:
+    newFile: !uuid 'ec86a25bbae69ef21a8ce354e5b7cde3831e4c1f'
+    oldFile: null
+  /chapter_4/resolutions.md:
+    newFile: !uuid '2b3ed74a2189a853cdf144e7d8e8cfda6454f744'
+    oldFile: null
+  /chapter_4/ruby.md:
+    newFile: !uuid 'd77082dd6af4972771be1607a50e5ab12e529dcb'
+    oldFile: null
+  /chapter_4/rust.md:
+    newFile: !uuid '912dd44401c5a4d998221e48451c53558e3be9e4'
+    oldFile: null
+  /chapter_4/sass.md:
+    newFile: !uuid '62fd399bcaee96adc515fe7ac71facc6173900b5'
+    oldFile: null
+  /chapter_4/scala.md:
+    newFile: !uuid '41f764ea1dd2df6d3d71bd07946129c26fba1f82'
+    oldFile: null
+  /chapter_4/screen.md:
+    newFile: !uuid '128d1c538499fdc43ac2f8ec06b069fe813760c7'
+    oldFile: null
+  /chapter_4/sdkman.md:
+    newFile: !uuid 'd2d95cab0af8bbba959fcaa9767ee166feb52a99'
+    oldFile: null
+  /chapter_4/sed.md:
+    newFile: !uuid '13b8780e403c061ef6ded9c338379ea91067f847'
+    oldFile: null
+  /chapter_4/semver.md:
+    newFile: !uuid '403e9bf78372b6bcf8d74df6974411799cda3574'
+    oldFile: null
+  /chapter_4/sketch.md:
+    newFile: !uuid 'c17dc962a23f0123596bb89ba1ba5fdbbafdaf43'
+    oldFile: null
+  /chapter_4/ssh.md:
+    newFile: !uuid '88ee4eee10f08f350898eda142b74aa2e2760caf'
+    oldFile: null
+  /chapter_4/styled-components.md:
+    newFile: !uuid '8bd09001fee68e5f1982fcf6e01ea93b0b3eb93f'
+    oldFile: null
+  /chapter_4/stylus.md:
+    newFile: !uuid '354e06bb3ef607fa4700b3c9b2cb407227ea78b5'
+    oldFile: null
+  /chapter_4/sublime-text.md:
+    newFile: !uuid '3e0384b2dc91dcfc2308f2c85616f43e7d987b55'
+    oldFile: null
+  /chapter_4/subversion.md:
+    newFile: !uuid '15b4e0676b14997faa28dbe18e04550145adbb12'
+    oldFile: null
+  /chapter_4/swift.md:
+    newFile: !uuid '0a7b865c22aae68a847aa9a8fc383ac85fd6e790'
+    oldFile: null
+  /chapter_4/swiftui.md:
+    newFile: !uuid 'e116acc5c8feca3ed629a467ba1cdcc3c4fbe891'
+    oldFile: null
+  /chapter_4/symbol-code.md:
+    newFile: !uuid '1c50528c19a557a7633a71f5e2f31da3889e8976'
+    oldFile: null
+  /chapter_4/sysdig.md:
+    newFile: !uuid 'f2131e782e8893eab7a5039cc9b935c202e4b73d'
+    oldFile: null
+  /chapter_4/systemd.md:
+    newFile: !uuid '0a2d556c37b8f285656dbb21ab30c274ebd50a4a'
+    oldFile: null
+  /chapter_4/tailwindcss.md:
+    newFile: !uuid '70394dd35ec245b0548261e34ac67dc461e111a7'
+    oldFile: null
+  /chapter_4/tar.md:
+    newFile: !uuid 'f8577e5f4e2c5b3c01703017bdfb6ce51d468b5a'
+    oldFile: null
+  /chapter_4/taskset.md:
+    newFile: !uuid '494acef9f3da89b21a1ab587cf7f280034b97145'
+    oldFile: null
+  /chapter_4/tauri.md:
+    newFile: !uuid '077d790847a4db42fc93278de83c7937d24538a0'
+    oldFile: null
+  /chapter_4/tmux.md:
+    newFile: !uuid '7eb6f4ebbc9f5a2895135c2a83ca7ca94f98cecc'
+    oldFile: null
+  /chapter_4/toml.md:
+    newFile: !uuid '666b8ee93928c87b5b93c65ccf3ce00ca282c56f'
+    oldFile: null
+  /chapter_4/twitter.md:
+    newFile: !uuid 'd57cc71e1c64a24ad40317347ba530e6eab10c69'
+    oldFile: null
+  /chapter_4/typescript.md:
+    newFile: !uuid '1c9b262a746794f7e7f28ab0bb8fd8880c9612a4'
+    oldFile: null
+  /chapter_4/vim.md:
+    newFile: !uuid '410e3e7522640e329218abf3acc9026a525dee37'
+    oldFile: null
+  /chapter_4/vscode.md:
+    newFile: !uuid '2f8312842f33e7da1638e9604fc1c9e4f91caff4'
+    oldFile: null
+  /chapter_4/vue.md:
+    newFile: !uuid '2cf97c300a33b5682d691a09da25434e4255f8af'
+    oldFile: null
+  /chapter_4/vue2.md:
+    newFile: !uuid '2addbbf009be03d49edc7a375eb0a6eaecdad71f'
+    oldFile: null
+  /chapter_4/webstorm.md:
+    newFile: !uuid 'ddea137c518ad30b333de7a100c1b06b2158778e'
+    oldFile: null
+  /chapter_4/xcode.md:
+    newFile: !uuid 'dfb8b047856a39a0bfb16cf25544a1bf5a6c0204'
+    oldFile: null
+  /chapter_4/xpath.md:
+    newFile: !uuid '5d87645f28147bfaafe9e41534b8dd99853db808'
+    oldFile: null
+  /chapter_4/yaml.md:
+    newFile: !uuid 'd2de2eda560208fe95b9f70e2b3151d26fecc3e6'
+    oldFile: null
+  /chapter_4/yarn.md:
+    newFile: !uuid '0fd77d083f199497bcca426be1564556620ca876'
+    oldFile: null
+  /chapter_4/yum.md:
+    newFile: !uuid 'e79e3287554b6bdf19b6e8606a14517bd396a3ae'
+    oldFile: null
+  /chapter_4/zip.md:
+    newFile: !uuid 'ea08b43e382340f69c595fcae26238765dd56f68'
+    oldFile: null
+  /chapter_8:
+    newFile: !uuid '3053b5c9acae9620b643d456d6f80f3eba675c2e'
+    oldFile: null
+  /chapter_8/nginx.md:
+    newFile: !uuid '0ef6cb09474a88bdaee553b4e43536e1378643bd'
+    oldFile: null
+gitCommitId: !uuid '800fb0141da6a9e900d320d0f92ccb3fc0bed0dd'
+renames:
+  /chapter_1/zend_vm/zendvm1.md: /chapter_1/zendvm.md
+revisionId: 53
