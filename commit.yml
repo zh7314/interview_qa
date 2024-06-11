@@ -2,13 +2,78 @@
 branches: {
   }
 fileChange:
+  /SUMMARY.md:
+    newFile: !uuid '8745b1d13713b0abfb841abc5404b3605e0cf23b'
+    oldFile: !uuid '5466bc08df09f89041a39bf2a4b76e91a4204f65'
   /php:
-    newFile: !uuid '062dab0e97fc4c68e7d5c0485e6572e55daa00bb'
-    oldFile: !uuid '05f147209e802a870156f6f821cc4f8e5f047b8a'
-  /php/php3.md:
-    newFile: !uuid 'e9c131d6db701515fb23ff740902a5ae0ff71922'
-    oldFile: !uuid 'c251c9c24c3d644505d3b4114a6ee685cef11608'
-gitCommitId: !uuid 'b3c6c7b740b6662189e0306630e0d902148835bf'
-renames: {
-  }
-revisionId: 62
+    newFile: !uuid 'c59eb304ebae522837cf14199959154f6cc7223d'
+    oldFile: !uuid '062dab0e97fc4c68e7d5c0485e6572e55daa00bb'
+  /php/code_optimization.md:
+    newFile: null
+    oldFile: !uuid '38fb264dfaee19f58d5087ba688401079014a364'
+  /php/composer.md:
+    newFile: null
+    oldFile: !uuid '2bc959131e7906285bd27a5c0b69ae8011c29cb1'
+  /php/design_patterns.md:
+    newFile: null
+    oldFile: !uuid 'a8dcb2a2ba9ba9a287e1a87af1c0c69a699ecd43'
+  /php/fpm.md:
+    newFile: null
+    oldFile: !uuid 'a1deacdbe5ce207cff3e216499f4de17a11c4298'
+  /php/gc.md:
+    newFile: null
+    oldFile: !uuid 'd1f4f890354084cfc46d11f444c6fb618be83f2f'
+  /php/generator.md:
+    newFile: null
+    oldFile: !uuid '5464f625d93528b75afaa9f9928582adbba06a25'
+  /php/operating_mode.md:
+    newFile: null
+    oldFile: !uuid '84ee38382dffd12b6154011da41cdd3ee397388e'
+  /php/senior:
+    newFile: !uuid '7fe0490d0a39f6fdac2654b38f4947785e1ed22b'
+    oldFile: null
+  /php/senior/code_optimization.md:
+    newFile: !uuid '38fb264dfaee19f58d5087ba688401079014a364'
+    oldFile: null
+  /php/senior/composer.md:
+    newFile: !uuid '2bc959131e7906285bd27a5c0b69ae8011c29cb1'
+    oldFile: null
+  /php/senior/design_patterns.md:
+    newFile: !uuid 'a8dcb2a2ba9ba9a287e1a87af1c0c69a699ecd43'
+    oldFile: null
+  /php/senior/fpm.md:
+    newFile: !uuid 'a1deacdbe5ce207cff3e216499f4de17a11c4298'
+    oldFile: null
+  /php/senior/gc.md:
+    newFile: !uuid 'd1f4f890354084cfc46d11f444c6fb618be83f2f'
+    oldFile: null
+  /php/senior/generator.md:
+    newFile: !uuid '5464f625d93528b75afaa9f9928582adbba06a25'
+    oldFile: null
+  /php/senior/operating_mode.md:
+    newFile: !uuid '84ee38382dffd12b6154011da41cdd3ee397388e'
+    oldFile: null
+  /php/senior/swoole.md:
+    newFile: !uuid '2bc959131e7906285bd27a5c0b69ae8011c29cb1'
+    oldFile: null
+  /php/senior/workerman.md:
+    newFile: !uuid '2bc959131e7906285bd27a5c0b69ae8011c29cb1'
+    oldFile: null
+  /php/swoole.md:
+    newFile: null
+    oldFile: !uuid '2bc959131e7906285bd27a5c0b69ae8011c29cb1'
+  /php/workerman.md:
+    newFile: null
+    oldFile: !uuid '2bc959131e7906285bd27a5c0b69ae8011c29cb1'
+gitCommitId: !uuid '4c5ae88b308709644cb76c5564ca81da3ce0f4a2'
+renames:
+  /php/senior/code_optimization.md: /php/code_optimization.md
+  /php/senior/composer.md: /php/composer.md
+  /php/senior/design_patterns.md: /php/design_patterns.md
+  /php/senior/fpm.md: /php/fpm.md
+  /php/senior/gc.md: /php/gc.md
+  /php/senior/generator.md: /php/generator.md
+  /php/senior/operating_mode.md: /php/operating_mode.md
+  /php/senior/swoole.md: /php/swoole.md
+  /php/senior/workerman.md: /php/workerman.md
+revisionId: 63
