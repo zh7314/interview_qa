@@ -7,6 +7,7 @@
    * [基础面试题3](php/base/php3.md)
    * [基础面试题4](php/base/php4.md)
    * [PHP中高级面试题]()
+     * [php编译](php/senior/compile.md)
      * [composer](php/senior/composer.md)
      * [php-fpm详解](php/senior/fpm.md)
      * [生成器详解](php/senior/generator.md)
