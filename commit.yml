@@ -2,19 +2,10 @@
 branches: {
   }
 fileChange:
-  /SUMMARY.md:
-    newFile: !uuid 'e005555eeb06c8ab2d49646aaacf18777ad58f06'
-    oldFile: !uuid '8745b1d13713b0abfb841abc5404b3605e0cf23b'
-  /php:
-    newFile: !uuid '2995b6944c8342b4dcf4743ea6caa94be4ae0fe0'
-    oldFile: !uuid 'c59eb304ebae522837cf14199959154f6cc7223d'
-  /php/senior:
-    newFile: !uuid '42abdbb71dac3189713634e599a05e925d4f8013'
-    oldFile: !uuid '7fe0490d0a39f6fdac2654b38f4947785e1ed22b'
-  /php/senior/compile.md:
-    newFile: !uuid '3eaf2f03344624b95a3e463fa32e4ba173ad98b3'
-    oldFile: null
-gitCommitId: !uuid 'b385de21635878eebb60435a9509b26b089f6248'
+  /book.json:
+    newFile: !uuid 'eb0f51d21c05d3ba1091495ab7993a36336d3d53'
+    oldFile: !uuid 'e7cd507e0ce746579fb91989e8ae0ef11b051440'
+gitCommitId: !uuid 'ec85ba46dba3b28f4dfece81cc69ab2e1d484664'
 renames: {
   }
-revisionId: 64
+revisionId: 65
