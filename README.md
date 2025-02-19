@@ -33,4 +33,16 @@ $ gitbook build
 
 ### 导出pdf
 $ gitbook pdf
+
+### 安装所有插件 或者修改  book.json
+$ gitbook install
+
+### 安装单个插件
+$ npm i gitbook-plugin-anchor-navigation-ex
+
+### 设置nodejs镜像
+$ nvm node_mirror https://npmmirror.com/mirrors/node/
+
+### 设置npm镜像
+$ nvm npm_mirror https://npmmirror.com/mirrors/npm/
 ```
