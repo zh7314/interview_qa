@@ -2,10 +2,10 @@
 branches: {
   }
 fileChange:
-  /book.json:
-    newFile: !uuid 'eb0f51d21c05d3ba1091495ab7993a36336d3d53'
-    oldFile: !uuid 'e7cd507e0ce746579fb91989e8ae0ef11b051440'
-gitCommitId: !uuid 'ec85ba46dba3b28f4dfece81cc69ab2e1d484664'
+  /README.md:
+    newFile: !uuid 'e10577220066e481d7d453136a48ccf7b00c0984'
+    oldFile: !uuid '84fc7ce785b78e46ef19065b7864a12d8cc0b001'
+gitCommitId: !uuid '54227ef366cc2a2e1967c86dce09750a6305025c'
 renames: {
   }
-revisionId: 65
+revisionId: 66
