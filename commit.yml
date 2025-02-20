@@ -2,43 +2,13 @@
 branches: {
   }
 fileChange:
-  /SUMMARY.md:
-    newFile: !uuid 'b66b614e3878f3f41d303b03276d9a2893b87d90'
-    oldFile: !uuid 'e005555eeb06c8ab2d49646aaacf18777ad58f06'
   /php:
-    newFile: !uuid '2995b6944c8342b4dcf4743ea6caa94be4ae0fe0'
-    oldFile: !uuid '159024b215be17f0e3bafec7290a8a81aecd9bd9'
-  /php/base:
-    newFile: null
-    oldFile: !uuid 'c42faa33d91c74259c5c19e1ee6e6f0d4bc4323b'
-  /php/base/php1.md:
-    newFile: null
-    oldFile: !uuid '6d14a904be7aed1487129c84d5206a58b2f4ff3c'
-  /php/base/php2.md:
-    newFile: null
-    oldFile: !uuid '49001155fedd0a4e4db0390106ecd961921cb4c6'
-  /php/base/php3.md:
-    newFile: null
-    oldFile: !uuid 'e9c131d6db701515fb23ff740902a5ae0ff71922'
-  /php/base/php4.md:
-    newFile: null
-    oldFile: !uuid '24eb056da205c178dc7058ccc8c978ceb53ee52e'
-  /php/php1.md:
-    newFile: !uuid '6d14a904be7aed1487129c84d5206a58b2f4ff3c'
-    oldFile: null
+    newFile: !uuid '1580cac56f557e3e20288c3c2e390c71deee2bd2'
+    oldFile: !uuid '2995b6944c8342b4dcf4743ea6caa94be4ae0fe0'
   /php/php2.md:
-    newFile: !uuid '49001155fedd0a4e4db0390106ecd961921cb4c6'
-    oldFile: null
-  /php/php3.md:
-    newFile: !uuid 'e9c131d6db701515fb23ff740902a5ae0ff71922'
-    oldFile: null
-  /php/php4.md:
-    newFile: !uuid '24eb056da205c178dc7058ccc8c978ceb53ee52e'
-    oldFile: null
-gitCommitId: !uuid '59410380b0bfaac17fecb85f7ecf9e1583e420d7'
-renames:
-  /php/php1.md: /php/base/php1.md
-  /php/php2.md: /php/base/php2.md
-  /php/php3.md: /php/base/php3.md
-  /php/php4.md: /php/base/php4.md
-revisionId: 68
+    newFile: !uuid '7f56ba1edfc662cc8099228c3d1c839623770ff9'
+    oldFile: !uuid '49001155fedd0a4e4db0390106ecd961921cb4c6'
+gitCommitId: !uuid 'a267c7fe32c01f9e412abc6fd1991d718bbec855'
+renames: {
+  }
+revisionId: 69
