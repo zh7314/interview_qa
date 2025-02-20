@@ -35,6 +35,8 @@
 * [Java面试题]()
   * [基础面试题1](java/java1.md)
   * [基础面试题1](java/java2.md)
+* [项目管理面试题]()
+   * [基础面试题1](project/manage1.md)
 * [常用组件面试题]()
    * [MySQL面试题1](components/mysql1.md)
    * [MySQL面试题2](components/mysql2.md)
