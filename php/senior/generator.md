@@ -358,4 +358,4 @@ php代码的执行大概循序是：
 php代码->词法解析语法解析->生成抽象语法树AST->AST编译成opcodes指令->通过zend虚拟机执行。
 
 
-![image](../images/php/1.png)
+![image](../../images/php/1.png)
