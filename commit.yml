@@ -2,22 +2,16 @@
 branches: {
   }
 fileChange:
-  /SUMMARY.md:
-    newFile: !uuid '7ef8211531f5e8e6116b06c8d118e7a215b63f4e'
-    oldFile: !uuid 'b66b614e3878f3f41d303b03276d9a2893b87d90'
   /php:
-    newFile: !uuid '021321a044df8e0d7d703d0c42b658a57b2ca7f1'
-    oldFile: !uuid '2a5a174fc8b93cf3dbb7895a719d51f2398f4e1b'
-  /php/php4.md:
-    newFile: !uuid 'e28d58d3f6ec47468f97df85c0c4c03e99566533'
-    oldFile: !uuid 'fca962dd7deeee435c07a87f87851099a4719042'
-  /project:
-    newFile: !uuid 'c85901850cbbfa3dc134e8ada1c5080ccdd68020'
-    oldFile: null
-  /project/manage1.md:
-    newFile: !uuid '53e0b697551e2912f7e8e008986a2250132b2815'
-    oldFile: null
-gitCommitId: !uuid 'a39f575511bb341e0de18714c095c68cd7e1db51'
+    newFile: !uuid 'df808a8d083a8005cade5b33e3f42e963535fd0a'
+    oldFile: !uuid '021321a044df8e0d7d703d0c42b658a57b2ca7f1'
+  /php/senior:
+    newFile: !uuid '88f3cabeb16aa12020b1b022b9e548ac9d1ad736'
+    oldFile: !uuid '42abdbb71dac3189713634e599a05e925d4f8013'
+  /php/senior/generator.md:
+    newFile: !uuid '4af080d3f41dce4997875bb60bc001a00a0f9c0f'
+    oldFile: !uuid '5464f625d93528b75afaa9f9928582adbba06a25'
+gitCommitId: !uuid '5919367f30f2eb0e93428bd7eca98996c97bb6b8'
 renames: {
   }
-revisionId: 73
+revisionId: 74
