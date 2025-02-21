@@ -3,15 +3,15 @@ branches: {
   }
 fileChange:
   /SUMMARY.md:
-    newFile: !uuid 'fe7d0b5325b7c633addc3152547c547ebc6dc5f8'
-    oldFile: !uuid 'e8e24c47869e3782d5eb7e4452252032ae9c771e'
-  /components:
-    newFile: !uuid '146a4c9167aca0a15d8a3f130d7876bf0f12edcd'
-    oldFile: !uuid 'bc8164f3087122a86dfb8ada52a5005ec1616291'
-  /components/pgsql.md:
-    newFile: null
-    oldFile: !uuid '09f7bf642f4affac40751c6634d7ffc1a6fc580a'
-gitCommitId: !uuid '34e1ef6443939996ef535e5ba66d8a77a723aadf'
+    newFile: !uuid '1d45c238340263e169ac68bbe20536a927a39e4b'
+    oldFile: !uuid 'fe7d0b5325b7c633addc3152547c547ebc6dc5f8'
+  /database:
+    newFile: !uuid '85e6595ff401045b9d08d2ef7947e12cc8f76b35'
+    oldFile: !uuid '3bfb12e8875190bda4683463dc3162a2d00b7932'
+  /database/pgsql_middleware.md:
+    newFile: !uuid '80f1734ee3b99c26d7d09c1c321832b4ea33a957'
+    oldFile: null
+gitCommitId: !uuid '9605e58b73d283835d4547c472602950233c5e3e'
 renames: {
   }
-revisionId: 78
+revisionId: 79
