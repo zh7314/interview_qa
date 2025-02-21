@@ -3,7 +3,8 @@
 
 编撰者：Z.X  
 版本说明：基于部分网络+个人+部分群网友帮助集合而成。如果有错误的地方，请联系联系   
-qq：903464207  
+QQ：903464207  
+微信：zx903464207   
 个人博客：http://www.cnblogs.com/zx-admin/   
 gitee：https://gitee.com/open-php/interview_qa   
 github：https://github.com/zh7314/interview_qa 
