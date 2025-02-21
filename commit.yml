@@ -2,13 +2,46 @@
 branches: {
   }
 fileChange:
-  /project:
-    newFile: !uuid '995a1375aa73fb13fcbf594b0da9fb4b660e7b88'
-    oldFile: !uuid 'c85901850cbbfa3dc134e8ada1c5080ccdd68020'
-  /project/manage1.md:
-    newFile: !uuid '37fca74e11494f9588314f579f8678a3f4e730b7'
-    oldFile: !uuid '53e0b697551e2912f7e8e008986a2250132b2815'
-gitCommitId: !uuid 'a55835bd588a14878236dd0a024f2a6984143236'
-renames: {
-  }
-revisionId: 75
+  /SUMMARY.md:
+    newFile: !uuid 'e8e24c47869e3782d5eb7e4452252032ae9c771e'
+    oldFile: !uuid '7ef8211531f5e8e6116b06c8d118e7a215b63f4e'
+  /book.json:
+    newFile: !uuid '8f822398f115a346a87ef2d0bf9eaad0927ff907'
+    oldFile: !uuid 'eb0f51d21c05d3ba1091495ab7993a36336d3d53'
+  /components:
+    newFile: !uuid 'bc8164f3087122a86dfb8ada52a5005ec1616291'
+    oldFile: !uuid '02b4f94764a5d068c32413549ae1ab36f19f2c04'
+  /components/middleware.md:
+    newFile: null
+    oldFile: !uuid '80f1734ee3b99c26d7d09c1c321832b4ea33a957'
+  /components/mysql1.md:
+    newFile: null
+    oldFile: !uuid 'e6cd98bf6327764b6b81fc3021ad8ce1c047317a'
+  /components/mysql2.md:
+    newFile: null
+    oldFile: !uuid '4cdb8ae45f19cd609f18306875680fc0eb5c65a0'
+  /components/mysql3.md:
+    newFile: null
+    oldFile: !uuid 'ef00ec2afc5e21bb136e27f49bd9749a735302b8'
+  /database:
+    newFile: !uuid '5e77cf33e90936b52cb62b5f85b957f2d5b2d84f'
+    oldFile: null
+  /database/mysql1.md:
+    newFile: !uuid 'e6cd98bf6327764b6b81fc3021ad8ce1c047317a'
+    oldFile: null
+  /database/mysql2.md:
+    newFile: !uuid '4cdb8ae45f19cd609f18306875680fc0eb5c65a0'
+    oldFile: null
+  /database/mysql3.md:
+    newFile: !uuid 'ef00ec2afc5e21bb136e27f49bd9749a735302b8'
+    oldFile: null
+  /database/mysql_middleware.md:
+    newFile: !uuid '80f1734ee3b99c26d7d09c1c321832b4ea33a957'
+    oldFile: null
+gitCommitId: !uuid 'd68739ccd794b62ced410c26a7949ebfa3e14c62'
+renames:
+  /database/mysql1.md: /components/mysql1.md
+  /database/mysql2.md: /components/mysql2.md
+  /database/mysql3.md: /components/mysql3.md
+  /database/mysql_middleware.md: /components/middleware.md
+revisionId: 76
