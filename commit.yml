@@ -2,10 +2,19 @@
 branches: {
   }
 fileChange:
-  /README.md:
-    newFile: !uuid '965ad149864913c5c84d8bdc30d2a1eb431ecba2'
-    oldFile: !uuid 'e10577220066e481d7d453136a48ccf7b00c0984'
-gitCommitId: !uuid 'ca1ff1a9c9405eaa6346654ab620222582921b9e'
+  /SUMMARY.md:
+    newFile: !uuid 'd2d229eca9534d7f07b474a34aafff4085e33f91'
+    oldFile: !uuid '1d45c238340263e169ac68bbe20536a927a39e4b'
+  /project:
+    newFile: !uuid '4a3a6c3075689069cf50623353dcc74e1e4f0741'
+    oldFile: !uuid '995a1375aa73fb13fcbf594b0da9fb4b660e7b88'
+  /project/manage2.md:
+    newFile: !uuid '37fca74e11494f9588314f579f8678a3f4e730b7'
+    oldFile: null
+  /project/manage3.md:
+    newFile: !uuid '37fca74e11494f9588314f579f8678a3f4e730b7'
+    oldFile: null
+gitCommitId: !uuid 'a6e61f88b08112dfe3dd9f808773145a4e9150f7'
 renames: {
   }
-revisionId: 80
+revisionId: 81
