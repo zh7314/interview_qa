@@ -51,6 +51,7 @@
    * [基础面试题1](project/manage1.md)
    * [基础面试题2](project/manage2.md)
    * [基础面试题3](project/manage3.md)
+   * [基础面试题4](project/manage4.md)
 * [常用算法面试题]()
    * [基础面试题](algorithm/base.md)
 * [Linux网络编程]()
