@@ -3,18 +3,24 @@ branches: {
   }
 fileChange:
   /SUMMARY.md:
-    newFile: !uuid 'd2d229eca9534d7f07b474a34aafff4085e33f91'
-    oldFile: !uuid '1d45c238340263e169ac68bbe20536a927a39e4b'
+    newFile: !uuid 'f15f45447461135aee92e7719f9d777ade46e9a5'
+    oldFile: !uuid 'd2d229eca9534d7f07b474a34aafff4085e33f91'
   /project:
-    newFile: !uuid '4a3a6c3075689069cf50623353dcc74e1e4f0741'
-    oldFile: !uuid '995a1375aa73fb13fcbf594b0da9fb4b660e7b88'
+    newFile: !uuid '5a610154f1cf17ff6008a76ad204e9ae331e5562'
+    oldFile: !uuid '4a3a6c3075689069cf50623353dcc74e1e4f0741'
+  /project/manage1.md:
+    newFile: !uuid '0a08e15ffbfa974277745eb56cc916c1c01959d8'
+    oldFile: !uuid '37fca74e11494f9588314f579f8678a3f4e730b7'
   /project/manage2.md:
-    newFile: !uuid '37fca74e11494f9588314f579f8678a3f4e730b7'
-    oldFile: null
+    newFile: !uuid '6b731d01afae6b4af15c4330679c0cea0451c791'
+    oldFile: !uuid '37fca74e11494f9588314f579f8678a3f4e730b7'
   /project/manage3.md:
-    newFile: !uuid '37fca74e11494f9588314f579f8678a3f4e730b7'
+    newFile: !uuid '8a9ebcb8eacc9d5f9a05a8746ea0e76e1fa12ccb'
+    oldFile: !uuid '37fca74e11494f9588314f579f8678a3f4e730b7'
+  /project/manage4.md:
+    newFile: !uuid '0a8f5624cf346f246d1a1f5a333182233856e7b2'
     oldFile: null
-gitCommitId: !uuid 'a6e61f88b08112dfe3dd9f808773145a4e9150f7'
+gitCommitId: !uuid '01084f067b1fb76db00011bc0ca4f35e9794fc17'
 renames: {
   }
-revisionId: 81
+revisionId: 82
