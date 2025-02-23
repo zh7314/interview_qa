@@ -8,7 +8,8 @@
         "emphasize",
         "back-to-top-button",
         "page-toc-button",
-        "popup"
+        "popup",
+        "theme-comscore"
     ],
     "pluginsConfig": {
         "tbfed-pagefooter": {
