@@ -2,16 +2,13 @@
 branches: {
   }
 fileChange:
-  /book.json:
-    newFile: !uuid '1aa7dd653ccb9a67ec22ac0948a43c5aa6c5fbe2'
-    oldFile: !uuid '8f822398f115a346a87ef2d0bf9eaad0927ff907'
   /project:
-    newFile: !uuid '087d5679204c8da38bfd54d759e0fcc4f8c0b31a'
-    oldFile: !uuid '37e293a011ffa150662ef735a1bc58a7ebe6b223'
+    newFile: !uuid 'ba325e5ab49502c1c6195f7679eeb629bb9ca498'
+    oldFile: !uuid '087d5679204c8da38bfd54d759e0fcc4f8c0b31a'
   /project/manage1.md:
-    newFile: !uuid 'd98718ef4d97e0597ed6ae9f55fa385c77be882f'
-    oldFile: !uuid '1490c04bdeb114b7e655b3beda0d5345e0018d46'
-gitCommitId: !uuid '684b9ae926f5764f715164759f4406a5eed43260'
+    newFile: !uuid 'e6e88b9b19204d4ebba0c50fbbaf2a0772104e38'
+    oldFile: !uuid 'd98718ef4d97e0597ed6ae9f55fa385c77be882f'
+gitCommitId: !uuid '629c7f27245da26e3e9a8188abba7535dad9e9d2'
 renames: {
   }
-revisionId: 84
+revisionId: 85
