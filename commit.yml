@@ -2,13 +2,13 @@
 branches: {
   }
 fileChange:
-  /project:
-    newFile: !uuid '4bdf74b9936f668cdd08a4cc02694c04863de2c5'
-    oldFile: !uuid 'ba325e5ab49502c1c6195f7679eeb629bb9ca498'
-  /project/manage1.md:
-    newFile: !uuid 'ca0baa18de21b0c0db8b92d2b405a4e3ffe8efaf'
-    oldFile: !uuid 'e6e88b9b19204d4ebba0c50fbbaf2a0772104e38'
-gitCommitId: !uuid '19c3c1f4db0bf60171f35eb4f9cb9620e8f38084'
+  /components:
+    newFile: !uuid '1fd191893137f18c961261902125e4a2a32d90f2'
+    oldFile: !uuid '146a4c9167aca0a15d8a3f130d7876bf0f12edcd'
+  /components/redis.md:
+    newFile: !uuid '193579c301c18c80a60a7bf96ad8b215b9e66ee4'
+    oldFile: !uuid '7f790c699f7be12d321f23c00cde6f33554a7b9e'
+gitCommitId: !uuid '4d40acb8a6f3968a879e722af23ae4d2a2227cc6'
 renames: {
   }
-revisionId: 86
+revisionId: 87
